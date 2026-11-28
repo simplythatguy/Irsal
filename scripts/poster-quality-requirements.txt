@@ -1,5 +1,5 @@
 # Optional offline dataset tooling; not application runtime dependencies.
-Pillow==12.3.0
+Pillow==13.0.0
 numpy==2.4.3
 imageio-ffmpeg==0.6.0
 scikit-learn==1.9.0
