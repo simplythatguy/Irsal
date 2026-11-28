@@ -1,0 +1,377 @@
+/* Share as a full screen: each step centred between the top bar and the
+   composer, the chooser on the 720px column (Studio commit 768a8cd). */
+.share {
+  --column-share: 560px;
+  --poster-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: 100%;
+  padding: 24px 32px 92px;
+}
+.stage {
+  width: min(100%, var(--column-tool));
+  margin: 0 auto;
+}
+.head > .back {
+  right: calc(100% + 8px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.head > span {
+  color: var(--ink-2);
+}
+.choose > button {
+  padding: 0 25px;
+}
+.choose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.choose > h4 {
+  margin-top: 32px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: var(--track-xl);
+}
+.platforms {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  /* The bottom padding keeps each name's tooltip inside the chooser. */
+  margin-top: 38px;
+  padding-bottom: 32px;
+}
+.platforms li:first-child [role='tooltip'] {
+  left: 0;
+  --tooltip-x: 0%;
+}
+.platforms li:last-child [role='tooltip'] {
+  right: 0;
+  left: auto;
+  --tooltip-x: 0%;
+}
+.platforms button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  background: var(--fill-1);
+  transition: background-color 160ms var(--ease);
+}
+.avatar img {
+  display: block;
+}
+.platforms [aria-pressed='true'] .avatar {
+  background: var(--fill-2);
+}
+.check {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  box-shadow: 0 0 0 2px var(--surface);
+  animation: pop 240ms var(--ease-pop);
+}
+
+/* The review follows Studio's redone review (design/v2-share-review-redo): one 560px column with
+   one left edge. The account is named beside the pager, the post is one card in the order it will
+   appear (caption, link, poster with its corner actions, then the caption's footer), and one 48px
+   action row: Skip, Schedule as an icon, and Share filling the rest. */
+.share[data-step='review'] .stage {
+  width: min(100%, var(--column-share));
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.account {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fill-1);
+}
+.who > p {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.name,
+.type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name {
+  font-weight: 500;
+  line-height: 20px;
+}
+.type {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+/* The arrows keep 44px targets that hang into the gutter, so the "›" ends on the column's edge. */
+.pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-inline: -12px -14px;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pager > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+.pager > button:disabled {
+  color: var(--ink-disabled);
+  cursor: default;
+}
+.pager > output {
+  white-space: nowrap;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 16px 4px;
+  border-radius: 20px;
+  background: var(--fill-2);
+}
+.card > * {
+  max-width: 100%;
+}
+.caption {
+  align-self: stretch;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 18px;
+}
+.link > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.poster {
+  position: relative;
+  display: block;
+  width: calc(var(--poster-height) * 0.8);
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+/* Replace and Download are 32px circles on the poster's corner, on a dark scrim so they read on
+   any artwork; each is a 44px target 4px from the next. */
+.posterActions {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: 4px;
+}
+.posterActions > span {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #fff;
+}
+.posterActions > span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+}
+/* The caption's tools are the card's footer: Rewrite and Copy on its inner edge, the count on its
+   right edge. */
+.footer {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* A post taller than the screen scrolls under the action row, which stays over the composer on
+   the surface, as Studio's pinned row does. */
+.actions {
+  position: sticky;
+  z-index: 4;
+  bottom: 84px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 0 var(--surface);
+}
+.actions::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: 16px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+.skip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  height: 48px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.schedule {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+.actions > .send {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin-left: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise 220ms var(--ease-out) both;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 699px) {
+  .share {
+    justify-content: flex-start;
+    padding: 16px 20px 92px;
+  }
+  /* The chooser centres its question, logos and Continue under the title. */
+  .share[data-step='choose'] > .stage {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+  .share[data-step='choose'] .choose {
+    flex: 1;
+    justify-content: center;
+    padding-bottom: 56px;
+  }
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(4, 44px);
+    gap: 16px 20px;
+    margin-top: 32px;
+    padding-bottom: 32px;
+  }
+  .platforms li:nth-child(4n + 1) [role='tooltip'] {
+    right: auto;
+    left: 0;
+    --tooltip-x: 0%;
+  }
+  .platforms li:nth-child(4n) [role='tooltip'] {
+    right: 0;
+    left: auto;
+    --tooltip-x: 0%;
+  }
+  .platforms li:nth-child(4n + 2) [role='tooltip'],
+  .platforms li:nth-child(4n + 3) [role='tooltip'] {
+    right: auto;
+    left: 50%;
+    --tooltip-x: -50%;
+  }
+  .platforms button {
+    width: 44px;
+    height: 44px;
+  }
+  .avatar {
+    width: 42px;
+    height: 42px;
+  }
+  .share {
+    --poster-height: 250px;
+  }
+  .review {
+    margin-top: 16px;
+  }
+  /* A feed poster is 200px wide. */
+  .actions {
+    bottom: 80px;
+  }
+}

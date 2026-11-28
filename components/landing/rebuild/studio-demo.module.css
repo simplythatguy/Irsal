@@ -1,0 +1,660 @@
+/* Landing-only replica of Studio v2. The landing also ships where Studio's own
+   tokens do not exist, so the replica carries its palette, type, radii and
+   elevations here in light mode. Values follow app/tokens.css. Each scene's
+   layout lives in its own module beside this one. */
+.demo {
+  --chat-panel-width: 360px;
+  --chrome: #f4f3ef;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --overlay: #ffffff;
+  --fill-1: rgb(26 25 21 / 0.04);
+  --fill-2: rgb(26 25 21 / 0.07);
+  --fill-3: rgb(26 25 21 / 0.11);
+  --line: rgb(26 25 21 / 0.09);
+  --line-strong: rgb(26 25 21 / 0.18);
+  --ink: #1a1915;
+  --ink-2: #5f5c55;
+  --ink-3: #8c887f;
+  --ink-hint: #716d66;
+  --ink-disabled: rgb(26 25 21 / 0.32);
+  --brand-ink: #4558e0;
+  --brand: #5266eb;
+  --brand-hover: #4558e0;
+  --brand-soft: rgb(82 102 235 / 0.08);
+  --scrim: rgb(20 19 16 / 0.32);
+  --elev-1: 0 1px 2px rgb(30 24 16 / 0.06), 0 2px 6px rgb(30 24 16 / 0.05);
+  --elev-2: 0 2px 4px rgb(30 24 16 / 0.05), 0 10px 28px rgb(30 24 16 / 0.11);
+  --elev-3: 0 4px 10px rgb(30 24 16 / 0.06), 0 24px 64px rgb(30 24 16 / 0.18);
+  --edge: inset 0 0 0 1px rgb(26 25 21 / 0.06);
+  --segment-selected: var(--raised);
+  --segment-shadow: var(--elev-1);
+  --glow-opacity: 0.55;
+  --glow-tone: saturate(1.3);
+  --glow-blur: 20px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --track-md: -0.011em;
+  --track-xl: -0.02em;
+  --track-display: -0.024em;
+  --column-tool: 720px;
+  --column-event: 1040px;
+  --demo-width: 1200px;
+  --demo-ratio: 16 / 10;
+  position: relative;
+  aspect-ratio: var(--demo-ratio);
+  overflow: hidden;
+  /* The frame scales down with the page, so its corner does too; a fixed
+     12px corner would clip the top bar's first control on phones. */
+  border-radius: min(12px, 2.4vw);
+  container: studio-demo / inline-size;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-family:
+    'Irsal Landing Inter', 'Inter Variable', Inter, ui-sans-serif, system-ui,
+    sans-serif;
+}
+/* The replica carries the landing's font and icon stroke on its own root, so
+   it renders the same wherever it is placed. */
+:where(.demo svg[class~='lucide']) {
+  stroke-width: 1.75;
+}
+.demo *,
+.demo *::before,
+.demo *::after {
+  box-sizing: border-box;
+}
+.demo :where(h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+}
+.demo :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.demo :where(fieldset) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.demo :where(button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.demo :is(button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.demo svg {
+  flex-shrink: 0;
+}
+.visuallyHidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--demo-width);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  transition: grid-template-columns 320ms var(--ease-out);
+  aspect-ratio: var(--demo-ratio);
+  min-height: 0;
+  /* clip, not hidden: focus inside a sheet must never scroll the frame. */
+  overflow: clip;
+  background: var(--chrome);
+  /* tan(atan2(a, b)) is a / b as a number; dividing two lengths directly
+     needs Safari 26 or Chrome 140. */
+  transform: scale(tan(atan2(100cqw, var(--demo-width))));
+  transform-origin: top left;
+}
+.frame[data-demo-chat-panel] {
+  /* One track keeps the event and panel edges together throughout the move. */
+  grid-template-columns: minmax(0, 1fr) calc(var(--chat-panel-width) + 8px);
+}
+.demo[data-chrome='false'] .frame {
+  display: block;
+  background: var(--surface);
+}
+
+/* Shell: one 56px top bar on the chrome, the screen in a surface whose top
+   corners are 20px, and the composer docked at its bottom. */
+.topBar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 16px 0 12px;
+}
+.barTitle {
+  flex: 1;
+  min-width: 0;
+  margin-left: 4px;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 21px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.desktopOnly {
+  display: contents;
+}
+.phoneOnly {
+  display: none;
+}
+.icon,
+.mark,
+.avatar,
+.composerAction,
+.send,
+.back {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: background-color 160ms var(--ease);
+}
+.icon[data-ink] {
+  color: var(--ink);
+}
+.mark {
+}
+.mark img {
+  display: block;
+  width: 28px;
+  height: auto;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 220px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-radius: 10px;
+  background: var(--fill-1);
+  color: var(--ink-2);
+  line-height: 21px;
+}
+.search > span {
+  flex: 1;
+}
+/* Studio prints ⌘K in ink-3; on the search fill that is 2.9:1, so the
+   replica uses ink-2 to keep its text at 4.5:1. */
+.search kbd {
+  padding: 0 4px;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  line-height: 18px;
+}
+.search + * {
+  margin-left: 8px;
+}
+.avatar {
+}
+.avatar > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--fill-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.content {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+}
+.content[data-screen='event'] {
+  container: studio-demo-event / inline-size;
+}
+.demo[data-chrome='false'] .content {
+  height: 100%;
+  border-radius: 0;
+}
+.screen {
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* The composer: one 52px pill whose 44px circular actions sit 4px inside it,
+   as wide as the column above it. Content fades out under it. */
+.dock {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  padding: 36px 32px 20px;
+  background: linear-gradient(to bottom, transparent, var(--surface) 36px);
+  pointer-events: none;
+}
+.composer {
+  display: flex;
+  align-items: center;
+  width: min(100%, var(--column, var(--column-tool)));
+  height: 52px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--elev-1);
+  pointer-events: auto;
+}
+/* Share's review and the composer share Studio's 560px review column. */
+.frame:has([data-step='review']) .composer {
+  width: min(100%, 560px);
+}
+.composer[data-raised] {
+  box-shadow: var(--elev-2);
+}
+.composerAction {
+  width: 44px;
+  height: 44px;
+}
+.composerField {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 4px;
+  color: var(--ink-hint);
+  font-size: 16px;
+  line-height: 44px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.send {
+  width: 44px;
+  height: 44px;
+  background: var(--fill-2);
+  color: var(--ink-3);
+}
+.composerField[data-typed] {
+  color: var(--ink);
+}
+.send:disabled {
+  cursor: default;
+}
+.send[data-ready] {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Buttons: one filled blue action per screen, outlined secondaries, quiet text. */
+.primary,
+.outlined,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.primary {
+  background: var(--brand);
+  color: #fff;
+}
+.primary[aria-disabled='true'],
+.primary:disabled {
+  background: var(--fill-2);
+  color: var(--ink-disabled);
+  cursor: default;
+}
+.outlined {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.quiet {
+  padding: 0 8px;
+  color: var(--ink-2);
+}
+.small {
+  height: 36px;
+  padding: 0 12px;
+}
+
+/* Tool screens: Back hangs left of a 720px column, the title at 28px, actions on its right. */
+.toolScreen {
+  width: min(100% - 64px, var(--column-tool));
+  margin: 0 auto;
+  padding: 40px 0 120px;
+}
+.screenHead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+.screenHead > h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: var(--track-xl);
+}
+.screenHead > .back {
+  position: absolute;
+  right: calc(100% + 8px);
+}
+.headActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* A segmented control: a 14px track with its selected segment 2px inside. */
+.segmented {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 14px;
+  background: var(--fill-1);
+}
+.segmented > :is(button, span) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--ink-2);
+  font-weight: 500;
+  line-height: 21px;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.segmented > [aria-pressed='true'],
+.segmented > [data-active] {
+  background: var(--segment-selected);
+  box-shadow: var(--segment-shadow);
+  color: var(--ink);
+}
+
+.track {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fill-2);
+}
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: width 600ms var(--ease-out);
+}
+.count {
+  display: inline-block;
+}
+
+/* Poster artwork with its own light behind it. */
+.glow {
+  position: relative;
+  isolation: isolate;
+}
+.glow > .glowLight {
+  position: absolute;
+  top: var(--glow-blur);
+  left: var(--glow-blur);
+  z-index: -1;
+  width: calc(100% - 2 * var(--glow-blur));
+  height: calc(100% - var(--glow-blur));
+  border-radius: inherit;
+  filter: blur(var(--glow-blur)) var(--glow-tone);
+  opacity: var(--glow-opacity);
+  pointer-events: none;
+}
+.glowLight :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Icon-only buttons name themselves in a tooltip on hover and focus. */
+.tipHost {
+  position: relative;
+}
+.tooltip {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 6px);
+  left: 50%;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: var(--tooltip-x, -50%) -2px;
+  transition:
+    opacity 150ms,
+    translate 150ms var(--ease);
+}
+.tooltip[data-side='top'] {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.tipHost:focus-visible > .tooltip {
+  opacity: 1;
+  translate: var(--tooltip-x, -50%) 0;
+}
+
+/* Sheets: a scrim over the content frame (or the whole window for dialogs). */
+.scrim {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  background: var(--scrim);
+}
+.scrim[data-under-bar] {
+  top: 56px;
+  border-radius: 20px 20px 0 0;
+}
+
+@media (hover: hover) {
+  :is(.icon, .mark, .avatar, .composerAction, .back):is(button):hover,
+  .quiet:hover {
+    background: var(--fill-1);
+  }
+  .quiet:hover {
+    background: none;
+    color: var(--ink);
+  }
+  .primary:not([aria-disabled='true'], :disabled):hover,
+  .send[data-ready]:hover {
+    background: var(--brand-hover);
+  }
+  .outlined:is(button):hover {
+    background: var(--fill-1);
+  }
+  .segmented > button:hover {
+    color: var(--ink);
+  }
+  .tipHost:enabled:hover > .tooltip {
+    opacity: 1;
+    translate: var(--tooltip-x, -50%) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    animation: screen-in 240ms var(--ease-out) both;
+  }
+  .scrim {
+    animation: fade-in 160ms ease-out both;
+  }
+}
+/* Opacity only: a transform here would trap the fixed sheets inside the screen. */
+@keyframes screen-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::before,
+  .demo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones show Studio's phone layout: a 56px header with Back, the centred
+   title, Search and More, square content corners and 44px targets. */
+@media (max-width: 699px) {
+  .frame[data-demo-chat-panel] {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+  .demo {
+    --demo-width: 390px;
+    --demo-ratio: 390 / 720;
+    --glow-blur: 12px;
+  }
+  .desktopOnly {
+    display: none;
+  }
+  .phoneOnly {
+    display: contents;
+  }
+  .topBar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 0 4px;
+  }
+  .phoneOnly > :first-child {
+    justify-self: start;
+  }
+  .barTitle {
+    margin: 0;
+    text-align: center;
+  }
+  .barEnd {
+    display: flex;
+    justify-self: end;
+    gap: 4px;
+  }
+  .barEnd[data-home] {
+    gap: 8px;
+  }
+  .icon,
+  .mark,
+  .avatar,
+  .back {
+    width: 44px;
+    height: 44px;
+  }
+  .avatar > span {
+    width: 32px;
+    height: 32px;
+  }
+  .newEvent > span {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--fill-2);
+    color: var(--ink);
+  }
+  .content {
+    border-radius: 0;
+  }
+  .dock {
+    padding: 36px 20px 20px;
+  }
+  .composerField {
+    font-size: 16px;
+  }
+  .primary,
+  .outlined,
+  .quiet {
+    height: 44px;
+  }
+  .toolScreen {
+    width: auto;
+    padding: 16px 20px 120px;
+  }
+  .screenHead > h3 {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+  }
+  .back {
+    display: none;
+  }
+  .segmented > :is(button, span) {
+    height: 44px;
+  }
+  .scrim[data-under-bar] {
+    top: 0;
+    border-radius: 0;
+  }
+}

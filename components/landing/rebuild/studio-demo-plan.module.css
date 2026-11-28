@@ -1,0 +1,371 @@
+/* Plan's checklist board, with the measures of app/event-product.css. The
+   board scrolls inside the fixed replica, so a held card can reach every slot
+   and a swipe past its end scrolls the page. */
+.plan {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 64px, var(--column-tool));
+  height: 100%;
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+[data-chrome='false'] .plan {
+  padding-bottom: 0;
+}
+/* Without the composer's fade, a board taller than the window passes its
+   cards under a fade in its own bottom padding instead of cutting them at a
+   hard edge; a board that fits ends above it. */
+[data-chrome='false'] .board {
+  padding-bottom: 24px;
+  mask-image: linear-gradient(to top, transparent, #000 24px);
+}
+.plan > * {
+  flex: none;
+}
+.tabs {
+  align-self: flex-start;
+  margin-top: 32px;
+}
+.doneCount {
+  margin-top: 32px;
+  color: var(--ink-2);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: -0.017em;
+}
+.doneCount > b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.track {
+  margin: 12px 0 16px;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters > button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.filters > button[aria-pressed='true'] {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.filters svg {
+  color: var(--brand-ink);
+}
+.plan > .board {
+  flex: 1;
+}
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(208px, 1fr));
+  /* A column always holds all its cards, filling the board when it has few;
+     the board, not the column, scrolls. */
+  grid-auto-rows: minmax(max-content, 1fr);
+  gap: 12px;
+  min-height: 0;
+  margin-top: 16px;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+/* A touch swipe up or down scrolls the landing page, never the board; moves
+   and keyboard focus still scroll it. */
+@media (pointer: coarse) {
+  .board {
+    overflow-y: hidden;
+  }
+}
+.board[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 240px;
+  padding: 0 8px 8px;
+  border-radius: 20px;
+  background: var(--fill-1);
+  transition: background-color 160ms var(--ease);
+}
+.column[data-over] {
+  background: var(--fill-2);
+}
+.column > header {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+}
+.column h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.column h5 > svg,
+.columnCount {
+  color: var(--ink-3);
+}
+.columnCount {
+  font-size: 12px;
+}
+.column > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card {
+  position: relative;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--overlay);
+  touch-action: pan-y;
+  cursor: grab;
+  transition:
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease),
+    opacity 160ms var(--ease);
+}
+.card[data-dragging] {
+  z-index: 3;
+  border-color: var(--line-strong);
+  box-shadow: var(--elev-2);
+  cursor: grabbing;
+  transition: none;
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tick {
+  flex: none;
+  color: var(--brand-ink);
+}
+.cardTitle {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  border-radius: 6px;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  cursor: inherit;
+}
+.column[data-column='done'] .cardTitle {
+  color: var(--ink-2);
+}
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 0 12px 12px 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.cardMeta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.empty {
+  margin: auto 0;
+  padding: 32px 12px;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-align: center;
+}
+.menuHost {
+  position: relative;
+  flex: none;
+}
+/* The card's name tooltip opens up and leftward, so it never widens the board. */
+.menuHost [role='tooltip'] {
+  right: 0;
+  left: auto;
+  --tooltip-x: 0%;
+}
+.menu {
+  position: absolute;
+  z-index: 7;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  min-width: 184px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--overlay);
+  box-shadow: var(--edge), var(--elev-2);
+}
+.menu > button {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.menu > button:disabled {
+  color: var(--ink-disabled);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--elev-1);
+  }
+  .filters > button:hover,
+  .menu > button:enabled:hover {
+    background: var(--fill-1);
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 699px) {
+  .plan {
+    width: auto;
+    padding: 16px 20px 72px;
+  }
+  .desktopMore {
+    display: none;
+  }
+  .tabs {
+    margin-top: 24px;
+  }
+  .filters > button {
+    min-height: 44px;
+  }
+  /* The stage filters scroll; the ones past the edge pass under a fade
+     instead of being cut mid-word. */
+  .filters {
+    margin-right: -20px;
+    padding-right: 32px;
+    mask-image: linear-gradient(to left, transparent, #000 40px);
+  }
+  /* As in Studio, the board runs to the screen's edges so the next column
+     shows 12px of its edge. */
+  .board {
+    grid-template-columns: repeat(3, calc(100% - 4px));
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+  }
+}
+
+/* Switching to Run of show hides the board, which keeps its own state. */
+.plan [hidden] {
+  display: none;
+}
+
+/* Run of show, as Studio's agenda: a 60px time column, a timeline with a dot
+   per item, the item with its end and owner over a hairline, then its circle. */
+.agenda {
+  margin-top: 32px;
+}
+.agenda > li {
+  display: grid;
+  grid-template-columns: 72px 24px minmax(0, 1fr) 40px;
+  gap: 16px;
+  min-height: 76px;
+}
+.agenda time {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding-top: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.agenda time > span {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.agendaLine {
+  position: relative;
+  width: 1px;
+  margin: 0 auto;
+  background: var(--line);
+}
+.agendaLine::after {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 2px solid var(--brand);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.agendaText {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.agendaText > strong {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.agendaText > small {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+/* An item's facts wrap only between whole facts; a fact that starts a line
+   pushes its "·" into the clipped gutter. */
+.agendaText > small > span {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -1.25em;
+}
+.agendaText > small > span > span {
+  white-space: nowrap;
+}
+.agendaText > small > span > span::before {
+  content: '·' / '';
+  display: inline-block;
+  width: 1.25em;
+  text-align: center;
+}
+.agenda > li > :last-child {
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+.agenda > li[data-done] strong {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}

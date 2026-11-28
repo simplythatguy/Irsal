@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-09-09",
+  "status": "scoped_runtime_guidance_with_development_evaluation",
+  "report": "DESIGN-QUALITY-RESEARCH.md",
+  "purpose": "Contextual guidance selected by lib/design-guidance.ts for direction, composition and visual selection. These are original Irsal applications of the cited sources, not copied brand templates, training data or validated performance guarantees.",
+  "use": [
+    "Select guidance relevant to the brief, script, medium and brand. Do not concatenate this file into every model request.",
+    "Keep factual event requirements separate from creative choices.",
+    "Treat numerical brand settings as examples for their own fonts and surfaces, not universal poster constants.",
+    "Preserve conflicting guidance with its scope rather than averaging it into one style.",
+    "Evaluate experimental changes against actual rendered designs and independent judgments before promoting them.",
+    "Public access to a reference does not establish permission to train on, bundle or redistribute its assets."
+  ],
+  "sources": [
+    {
+      "id": "apple_type",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "kind": "official_interface_guidance",
+      "read": "Main typography guidance."
+    },
+    {
+      "id": "notion_type",
+      "url": "https://notion.notion.site/Typography-55a8984fad2f472eb14287b98d84010c",
+      "kind": "official_brand_guidance",
+      "read": "Typography page in browser."
+    },
+    {
+      "id": "github_type",
+      "url": "https://brand.github.com/foundations/typography",
+      "kind": "official_brand_guidance",
+      "read": "Current HTML typography toolkit."
+    },
+    {
+      "id": "google_identity",
+      "url": "https://design.google/library/staying-true-to-your-identity-material-branding",
+      "kind": "official_brand_guidance",
+      "read": "Branding principles."
+    },
+    {
+      "id": "ibm_grid",
+      "url": "https://www.ibm.com/design/language/2x-grid/",
+      "kind": "official_brand_guidance",
+      "read": "Cross-media grid guidance."
+    },
+    {
+      "id": "ibm_color",
+      "url": "https://www.ibm.com/design/language/color/",
+      "kind": "official_brand_guidance",
+      "read": "Palette roles and contrast guidance."
+    },
+    {
+      "id": "microsoft_images",
+      "url": "https://microsoft.design/articles/humanity-in-focus/",
+      "kind": "official_case_study",
+      "read": "Relevant campaign-system text; source-described examples."
+    },
+    {
+      "id": "notion_voice",
+      "url": "https://notion.notion.site/Voice-Tone-695f52ca68a249778d8f93ff0ef3e3a9",
+      "kind": "official_brand_guidance",
+      "read": "Voice and tone page."
+    },
+    {
+      "id": "mailchimp_voice",
+      "url": "https://styleguide.mailchimp.com/voice-and-tone/",
+      "kind": "official_brand_guidance",
+      "read": "Public voice and tone chapter."
+    },
+    {
+      "id": "vignelli",
+      "url": "https://www.rit.edu/vignellicenter/sites/rit.edu.vignellicenter/files/documents/The%20Vignelli%20Canon.pdf",
+      "kind": "author_book",
+      "read": "Selected meaning, structure, typography, color, space and identity/diversity chapters; selected spreads visually inspected."
+    },
+    {
+      "id": "butterick_kerning",
+      "url": "https://practicaltypography.com/kerning.html",
+      "kind": "author_book_chapter",
+      "read": "Online chapter."
+    },
+    {
+      "id": "butterick_tracking",
+      "url": "https://practicaltypography.com/letterspacing.html",
+      "kind": "author_book_chapter",
+      "read": "Online chapter."
+    },
+    {
+      "id": "albers",
+      "url": "https://www.albersfoundation.org/alberses/teaching/interaction-of-color",
+      "kind": "foundation_book_excerpt",
+      "read": "Teaching essay and book-opening excerpt, not full book."
+    },
+    {
+      "id": "pieters_2010",
+      "url": "https://www.researchgate.net/publication/247837253_The_Stopping_Power_of_Advertising_Measures_and_Effects_of_Visual_Complexity",
+      "kind": "peer_reviewed_study",
+      "read": "Author-uploaded introduction, definitions, methods and results."
+    },
+    {
+      "id": "reber_2004",
+      "url": "https://dornsife.usc.edu/norbert-schwarz/wp-content/uploads/sites/231/2023/11/04_pspr_reber_et_al_beauty.pdf",
+      "kind": "peer_reviewed_review",
+      "read": "Theory, contrast, complexity and expertise sections."
+    },
+    {
+      "id": "hekkert_2003",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12648393/",
+      "kind": "peer_reviewed_study",
+      "read": "Abstract only."
+    },
+    {
+      "id": "mcquarrie_1999",
+      "url": "https://dgmick.weebly.com/uploads/2/5/1/0/25106811/mcquarrie_and_mick_1999_visual_rhetoric.pdf",
+      "kind": "peer_reviewed_study",
+      "read": "Abstract and conceptual framework; full experimental detail not independently audited."
+    },
+    {
+      "id": "shulman_2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11152133/",
+      "kind": "peer_reviewed_study",
+      "read": "Indexed abstract and author publication record; full text access blocked."
+    },
+    {
+      "id": "elliot_2015",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2015.00368/full",
+      "kind": "peer_reviewed_review",
+      "read": "Theoretical and empirical review sections."
+    },
+    {
+      "id": "wcag_contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "kind": "standards_explanation",
+      "read": "Requirements, size interpretation and thin-font caveats."
+    },
+    {
+      "id": "arabic_layout",
+      "url": "https://www.w3.org/TR/alreq/",
+      "kind": "group_draft_note",
+      "read": "Direction, bidi, text-spacing, baseline and status sections; work in progress, not a W3C Recommendation."
+    },
+    {
+      "id": "adobe_print",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/print-production-and-file-creation/produce-print-ready-pdf-files.html",
+      "kind": "official_production_guidance",
+      "read": "Preflight, resources, export, bleed and color-profile instructions."
+    },
+    {
+      "id": "accordion_2025",
+      "url": "https://arxiv.org/html/2507.05601v1",
+      "kind": "research_paper",
+      "read": "Abstract, architecture and evaluation sections."
+    },
+    {
+      "id": "designsense_2026",
+      "url": "https://arxiv.org/html/2602.23438v1",
+      "kind": "preprint",
+      "read": "Data, annotation, selection experiment and limitations."
+    },
+    {
+      "id": "taste_2026",
+      "url": "https://arxiv.org/html/2605.20731v1",
+      "kind": "preprint",
+      "read": "Benchmark, judge comparison, limitations and conditional release plan."
+    }
+  ],
+  "rules": [
+    {
+      "id": "hierarchy_from_message",
+      "stage": ["brief", "composition"],
+      "principle": "Choose the intended order of reading and give information groups distinct roles.",
+      "applies_when": "Any composition with competing content.",
+      "action": "Identify the main invitation, supporting image or statement, essential logistics and genuine next action before arranging layers.",
+      "avoid": "Uniform emphasis, a box for every field, or deleting essential information to manufacture simplicity.",
+      "exception": "A known speaker, product or image may deserve the first read instead of the event title.",
+      "evaluation": "Inspect a small preview, then verify every required detail at delivery size.",
+      "source_ids": ["vignelli", "apple_type"],
+      "evidence_limit": "Craft and interface guidance transferred to posters; no universal size ratio follows."
+    },
+    {
+      "id": "type_specific_spacing",
+      "stage": ["composition", "render"],
+      "principle": "Choose spacing for the actual font, size, script and role.",
+      "applies_when": "Setting or changing text.",
+      "action": "Use real glyph measurements, preserve kerning and shaping, and inspect line breaks and visible edges after font changes.",
+      "avoid": "One negative tracking value and one tight leading value for every face.",
+      "exception": "A verified brand specification can set role-specific defaults, subject to visible fit.",
+      "evaluation": "Check the rendered word silhouette, accents, collisions and small detail text.",
+      "source_ids": [
+        "apple_type",
+        "notion_type",
+        "github_type",
+        "butterick_kerning",
+        "butterick_tracking"
+      ],
+      "evidence_limit": "The source systems prescribe different behavior; their numbers are not interchangeable."
+    },
+    {
+      "id": "space_encodes_relationship",
+      "stage": ["composition"],
+      "principle": "Use spacing and alignment to communicate groups and visual balance.",
+      "applies_when": "Arranging related and unrelated content blocks.",
+      "action": "Establish meaningful axes and vary internal versus between-group gaps. Judge negative space as part of the composition.",
+      "avoid": "Equal spacing everywhere, accidental near-tangencies, or fixed coordinates reused regardless of content.",
+      "exception": "Deliberate repetition or an intentionally crowded composition may suit the brief if hierarchy survives.",
+      "evaluation": "Check whether grouping remains understandable without decorative boxes.",
+      "source_ids": ["vignelli", "ibm_grid"],
+      "evidence_limit": "A design application, not a validated universal spacing scale."
+    },
+    {
+      "id": "palette_in_context",
+      "stage": ["direction", "composition"],
+      "principle": "Compose colors by role and relationship in the actual image.",
+      "applies_when": "Choosing or adapting palettes.",
+      "action": "Judge luminance, saturation, area and neighboring colors alongside the subject and brand.",
+      "avoid": "Universal hue-to-emotion tables or a mandatory palette percentage formula.",
+      "exception": "Approved brand colors remain constraints; their placement can change to preserve clarity.",
+      "evaluation": "Inspect the complete palette against the actual artwork and text.",
+      "source_ids": ["albers", "elliot_2015"],
+      "evidence_limit": "Color effects depend on conditions; this is not a causal conversion model."
+    },
+    {
+      "id": "contrast_at_delivery",
+      "stage": ["render", "export"],
+      "principle": "Treat text contrast as a legibility floor at the delivered viewing size.",
+      "applies_when": "Digital essential text, including text over artwork.",
+      "action": "Use 4.5:1 for normal text and 3:1 only for qualifying large text; inspect the least favorable background beneath the glyphs.",
+      "avoid": "Using source-file pixel size to classify text or treating a numerical pass as beauty.",
+      "exception": "Decorative text and logos have different standard treatment; do not use that to hide essential event details.",
+      "evaluation": "Check actual delivery scale and thin strokes as well as computed contrast.",
+      "source_ids": ["wcag_contrast", "ibm_color"],
+      "evidence_limit": "Accessibility requirements do not establish aesthetic quality."
+    },
+    {
+      "id": "structured_interest",
+      "stage": ["direction", "selection"],
+      "principle": "Preserve meaningful visual interest while removing incidental noise.",
+      "applies_when": "Choosing between restrained and complex compositions.",
+      "action": "Keep detail that supports the visual relationship or message; quiet competing texture around essential content.",
+      "avoid": "Equating minimalism with quality or adding detail solely to look sophisticated.",
+      "exception": "Dense, expressive work can be appropriate when the reader can still find its structure.",
+      "evaluation": "Compare comprehension, focal attention and preference separately.",
+      "source_ids": ["pieters_2010", "reber_2004"],
+      "evidence_limit": "Print-ad associations and perceptual theory do not establish social-post conversion effects."
+    },
+    {
+      "id": "novelty_with_relevance",
+      "stage": ["direction", "selection"],
+      "principle": "Make an unexpected choice while preserving a usable connection to the event.",
+      "applies_when": "Developing a distinctive concept.",
+      "action": "Keep an interpretable subject or message signal while exploring a different visual relationship.",
+      "avoid": "Unrelated sculpture used as proof of originality, or literal clichés repeated across every campaign.",
+      "exception": "Established series and practical updates may benefit more from continuity than novelty.",
+      "evaluation": "Ask what the idea communicates before explaining the model's intention.",
+      "source_ids": ["hekkert_2003", "mcquarrie_1999"],
+      "evidence_limit": "Product-design findings and visual-rhetoric studies transfer only as hypotheses; cultural familiarity matters."
+    },
+    {
+      "id": "image_role_from_brief",
+      "stage": ["direction", "assets"],
+      "principle": "Let the brief determine whether imagery provides evidence, emotion, analogy, atmosphere or no added value.",
+      "applies_when": "Selecting the visual medium.",
+      "action": "Keep photography, people, illustration, graphic geometry, collage, abstraction and typography available.",
+      "avoid": "A default preference for one material treatment or replacing a supplied person's photograph with an invented identity.",
+      "exception": "A brand or user may deliberately require a narrow visual treatment.",
+      "evaluation": "Require a concrete reason why the medium helps this message.",
+      "source_ids": ["microsoft_images", "google_identity"],
+      "evidence_limit": "Brand examples demonstrate range; they do not rank media universally."
+    },
+    {
+      "id": "copy_from_truth",
+      "stage": ["brief", "copy"],
+      "principle": "Use familiar, concrete language grounded in supplied facts.",
+      "applies_when": "Headlines, benefit lines, captions and calls to action.",
+      "action": "Express one actual reason to care, preserve supplied titles and names, then state essential logistics and a real next step.",
+      "avoid": "Generic hype, unsupported scarcity, invented prices, vague superlatives and forced puns.",
+      "exception": "Specialist or ceremonial language can be appropriate to a known audience and purpose.",
+      "evaluation": "Read aloud and compare every factual claim with the brief.",
+      "source_ids": ["shulman_2024", "notion_voice"],
+      "evidence_limit": "Headline experiments support a language hypothesis; poster word counts and attendance gains remain unproven."
+    },
+    {
+      "id": "tone_follows_context",
+      "stage": ["copy"],
+      "principle": "Keep a brand's voice coherent while adapting tone to the occasion.",
+      "applies_when": "Writing for different audiences or emotional situations.",
+      "action": "Choose directness, warmth, formality and humor according to the event and reader.",
+      "avoid": "One cheerful sales voice for reflective lectures, practical notices and celebrations alike.",
+      "exception": "A supplied brand voice is a starting constraint, not permission to ignore the occasion.",
+      "evaluation": "Ask whether the invitation feels appropriate and understandable to its intended audience.",
+      "source_ids": ["mailchimp_voice", "notion_voice"],
+      "evidence_limit": "Practitioner guidance; effectiveness should be checked with actual users."
+    },
+    {
+      "id": "arabic_native_layout",
+      "stage": ["composition", "render", "export"],
+      "principle": "Compose Arabic and mixed-script text according to their shaping and directional behavior.",
+      "applies_when": "Arabic or mixed Arabic/Latin text.",
+      "action": "Preserve joining, logical text order, bidi runs, numeral order and diacritics; inspect baselines and line spacing in the chosen fonts.",
+      "avoid": "Latin-style tracking between connected letters or forcing equivalent emphasis through identical numerical sizes.",
+      "exception": "Expert-directed Arabic stretching is not equivalent to uniform Latin letterspacing.",
+      "evaluation": "Inspect supplied names, times and mixed punctuation in canvas and exports with a competent reader.",
+      "source_ids": ["arabic_layout"],
+      "evidence_limit": "The cited Group Draft Note focuses on Standard Arabic and Persian; it is work in progress."
+    },
+    {
+      "id": "design_as_whole",
+      "stage": ["direction", "composition"],
+      "principle": "Evaluate the image and typography as one composition before committing to expensive final assets.",
+      "applies_when": "Exploring a new generation pipeline.",
+      "action": "Compare whole visual drafts with realistic copy density, then preserve the selected relationship while constructing editable layers.",
+      "avoid": "Scoring a standalone illustration as if it were the final poster.",
+      "exception": "The current artwork-first pipeline remains a valid baseline until a new route proves better.",
+      "evaluation": "Compare finished renders, editing fidelity, latency and cost.",
+      "source_ids": ["accordion_2025"],
+      "evidence_limit": "An architectural lead from a research system, not a drop-in implementation or proven Irsal gain."
+    },
+    {
+      "id": "brand_continuity_and_range",
+      "stage": ["references", "direction"],
+      "principle": "Keep approved identity anchors while varying concepts at the correct scope.",
+      "applies_when": "Repeated campaigns, series or brand work.",
+      "action": "Distinguish series continuity from repetition across unrelated events. Retrieve varied relevant craft references.",
+      "avoid": "Randomizing every campaign's identity or using one admired company's surface style as the default.",
+      "exception": "Recurring schedules and lineups may intentionally reuse a composition.",
+      "evaluation": "Review unrelated campaigns and intentional series on separate contact sheets.",
+      "source_ids": ["vignelli", "google_identity"],
+      "evidence_limit": "Concept memory and similarity checks are proposed Irsal mechanisms, not measured source results."
+    },
+    {
+      "id": "calibrated_visual_judgment",
+      "stage": ["selection", "evaluation"],
+      "principle": "Calibrate automatic preferences against independent judgments of actual renders.",
+      "applies_when": "Choosing or training a design judge.",
+      "action": "Gather blind comparisons, reasons, ties, disagreement and both-bad outcomes from designers and organizers.",
+      "avoid": "Treating an uncalibrated general model's score as proof of professional quality.",
+      "exception": "Deterministic checks still handle objective failures and should not wait for subjective consensus.",
+      "evaluation": "Measure agreement and acceptance on held-out briefs, including different scripts and brands.",
+      "source_ids": ["designsense_2026", "taste_2026"],
+      "evidence_limit": "Preprint benchmark results have limited scope and do not prove commercial readiness."
+    },
+    {
+      "id": "production_after_composition",
+      "stage": ["adaptation", "export"],
+      "principle": "Validate the delivered artifact, including its physical or digital context.",
+      "applies_when": "Format adaptation, printing and final delivery.",
+      "action": "Recompose for each ratio; inspect crops, exact copy, font behavior, image resolution and output settings appropriate to the destination.",
+      "avoid": "Calling an enlarged RGB image a complete commercial prepress package.",
+      "exception": "Everyday printing and professional press delivery have different requirements.",
+      "evaluation": "Inspect actual exported files and match print settings to the provider's requirements.",
+      "source_ids": ["adobe_print"],
+      "evidence_limit": "Irsal's current RGB exports do not implement a full CMYK/PDF-X workflow."
+    }
+  ],
+  "concept_signature": {
+    "status": "proposed_fields_not_implemented",
+    "scope": [
+      "workspace_id",
+      "brand_id",
+      "series_id",
+      "campaign_id",
+      "generation_id",
+      "candidate_id"
+    ],
+    "dimensions": {
+      "message_angle": "The truthful invitation or audience benefit.",
+      "visual_relationship": "The idea connecting the imagery, type and event, in plain language.",
+      "layout_arrangement": "Spatial organization and focal position; descriptive, not preset coordinates.",
+      "dominant_medium": "The principal image or type medium; allow new values.",
+      "type_behavior": "Voice, scale rhythm, width, case and integration with artwork.",
+      "palette_relationship": "Dominant color relationships and area balance.",
+      "density": "Amount and distribution of content and visual detail.",
+      "invariant_anchors": "Approved series elements that should persist.",
+      "change_from_recent": "Why the concept differs from or intentionally repeats recent accepted work."
+    },
+    "comparison": [
+      "Compare sibling candidates before selection and unrelated accepted campaigns over time.",
+      "Separate content similarity from idea and layout similarity.",
+      "A palette change alone does not establish a new concept.",
+      "Use descriptive tags initially; evaluate embedding or geometry supplements against human judgments.",
+      "Do not invent a numeric similarity threshold before calibration."
+    ]
+  },
+  "evaluation": {
+    "status": "proposed_pilot_not_run",
+    "essential_gates": [
+      "All required facts preserved without unsupported additions.",
+      "Supplied factual assets remain faithful.",
+      "Essential text readable at intended delivery size.",
+      "No severe clipping, unintended collision or malformed generated content.",
+      "Requested formats usable and editable text corrections dependable."
+    ],
+    "preference_dimensions": [
+      "Fit to the brief and audience",
+      "Clarity of the invitation",
+      "Strength and relevance of the visual idea",
+      "Typography and hierarchy",
+      "Composition and spacing",
+      "Color and image integration",
+      "Distinctiveness across unrelated campaigns",
+      "Continuity within an intentional series",
+      "Willingness to publish without further design work"
+    ],
+    "comparison_record": [
+      "brief_id",
+      "brand_id",
+      "script",
+      "format",
+      "left_render_id",
+      "right_render_id",
+      "randomized_display_order",
+      "rater_role",
+      "preference",
+      "both_publishable",
+      "neither_publishable",
+      "reason",
+      "confidence",
+      "essential_gate_failures"
+    ],
+    "preference_values": ["left", "right", "tie", "cannot_judge"],
+    "workflow_metrics": [
+      "First-attempt acceptance",
+      "Time to publishable result",
+      "Manual correction effort",
+      "Generation latency distribution",
+      "Cost per accepted campaign including failures and retries",
+      "Failure rates by brief category, script and format"
+    ],
+    "interpretation": [
+      "Do not average an essential failure away with aesthetic scores.",
+      "Keep designer craft ratings separate from organizer task judgments.",
+      "Split held-out evaluation by campaign or brand, not sibling formats.",
+      "Keep repairs and retries visible in the record.",
+      "Measure comprehension and audience response separately from visual preference.",
+      "No weights, passing score, sample-size guarantee or professional-quality success rate has been validated."
+    ]
+  }
+}

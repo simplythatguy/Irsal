@@ -1,0 +1,263 @@
+/* The studio owns the screen. Each page, canvas and sheet owns its scrolling. */
+html:has(.zen-shell),
+html:has(.zen-shell) body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.zen-shell {
+  position: fixed;
+  inset: var(--studio-viewport-top, 0px) 0 auto;
+  height: var(--studio-viewport-height, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+}
+.zen-shell .zen-workspace {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+/* Contain scrolling on the bounded page viewport, not its full-height content. */
+.zen-shell .zen-page-scroll {
+  overscroll-behavior: contain;
+}
+.zen-shell .zen-design,
+.zen-shell .zen-canvas {
+  min-height: 0;
+}
+
+@media (max-width: 1023px) {
+  .brand-export > span,
+  .brand-export > svg:last-child {
+    display: none;
+  }
+  .zen-design > .zen-canvas-toolbar {
+    display: none;
+  }
+  .zen-design[data-empty] {
+    padding: 0;
+    justify-content: flex-start;
+    overflow: hidden;
+  }
+  .zen-design[data-empty] > .zen-canvas {
+    flex: 1;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 24px;
+  }
+
+  .image-chat-composer {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-rows: auto minmax(0, auto) auto minmax(0, 1fr);
+    grid-template-areas: 'comments comments comments' 'queued queued queued' 'attachments attachments attachments' 'add input send';
+    align-items: end;
+    column-gap: 4px;
+    padding: 6px;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow: none;
+  }
+  .image-chat-input {
+    grid-area: input;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 9px 2px;
+  }
+  .image-chat-input textarea {
+    font-size: 16px;
+    max-height: min(24dvh, 180px);
+    padding-right: 0;
+  }
+  .image-chat-expand {
+    top: 3px;
+    right: 3px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+  }
+  .image-chat-actions {
+    display: contents;
+  }
+  .image-chat-add {
+    grid-area: add;
+  }
+  .image-chat-send {
+    grid-area: send;
+  }
+  .image-chat-add,
+  .image-chat-send {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .image-chat-comment-strip {
+    flex-shrink: 0;
+  }
+  .image-chat-comment-strip {
+    grid-area: comments;
+  }
+  .image-chat-comment-strip button,
+  .image-chat-comment-strip button:last-child,
+  .queued-image-comment button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .queued-image-comments {
+    grid-area: queued;
+    min-height: 0;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .image-chat-dock[data-expanded] .image-chat-input textarea {
+    min-height: 28dvh;
+    max-height: 50dvh;
+  }
+
+  [data-slot='sidebar'][data-mobile='true'] {
+    width: min(340px, calc(100vw - 32px));
+    max-width: none;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  [data-mobile='true'] :is(button, .nav-accounts-link) {
+    min-height: 44px;
+  }
+  [data-mobile='true']
+    :is(.nav-brand-row, .nav-create-row, .nav-scope-row)
+    > button[data-size^='icon'] {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  [data-mobile='true'] input {
+    font-size: 16px;
+  }
+  .zen-workspace .calm-page {
+    min-height: 0;
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+  .zen-page-scroll button:not([role='checkbox'], [role='switch']) {
+    min-height: 44px;
+  }
+  .writing-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .writing-actions .tone-choice {
+    flex: 1;
+    min-width: 120px;
+  }
+  .studio-dialog,
+  .calm-dialog,
+  .account-dialog,
+  .export-popover,
+  .canvas-ratio-popover {
+    max-width: calc(100vw - 24px);
+    max-height: min(
+      var(--available-height, 90dvh),
+      calc(var(--studio-viewport-height, 100dvh) - 24px)
+    );
+    overflow-y: auto;
+  }
+  .studio-dialog,
+  .calm-dialog,
+  .account-dialog {
+    top: calc(
+      var(--studio-viewport-top, 0px) + var(--studio-viewport-height, 100dvh) /
+        2
+    );
+  }
+  [data-slot='sidebar'][data-mobile='true'] {
+    top: var(--studio-viewport-top, 0px);
+    bottom: auto;
+    height: var(--studio-viewport-height, 100dvh);
+  }
+  .export-popover button,
+  .canvas-ratio-popover button {
+    min-height: 44px;
+  }
+  .studio-menu [role='menuitem'] {
+    min-height: 44px;
+  }
+  .image-comment-sheet {
+    top: auto;
+    bottom: max(
+      12px,
+      calc(
+        100dvh - var(--studio-viewport-height, 100dvh) -
+          var(--studio-viewport-top, 0px) + 12px
+      )
+    );
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 600px;
+    margin-inline: auto;
+    translate: none;
+    max-height: calc(var(--studio-viewport-height, 100dvh) - 24px);
+    overflow-y: auto;
+  }
+  .image-comment-sheet .image-comment-editor {
+    position: static;
+    width: 100%;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+  .image-comment-sheet .image-comment-editor textarea {
+    font-size: 16px;
+    flex-basis: 100%;
+    min-height: 96px;
+    max-height: min(150px, calc(var(--studio-viewport-height, 100dvh) - 160px));
+  }
+  .image-comment-sheet .image-comment-editor button[type='submit'] {
+    margin-left: auto;
+  }
+  .image-comment-sheet .image-comment-editor button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* In phone landscape, put the composer beside the canvas to keep a usable poster. */
+@media (max-width: 1023px) and (orientation: landscape) and (max-height: 500px) {
+  .zen-design {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(38vw, 320px);
+  }
+  .zen-design > .image-chat-dock {
+    height: 100%;
+    max-height: 100%;
+    justify-content: flex-end;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+  .zen-design > .image-chat-dock[data-expanded] {
+    max-height: 100%;
+  }
+  .image-chat-composer {
+    grid-template-areas: 'comments comments comments' 'queued queued queued' 'attachments attachments attachments' 'input input input' 'add . send';
+    grid-template-rows: auto minmax(0, auto) auto minmax(0, 1fr) 44px;
+  }
+  .image-chat-input {
+    padding: 9px 8px;
+  }
+  .image-chat-input textarea {
+    min-height: 48px;
+  }
+  .zen-shell[data-keyboard-open] .zen-design:has(#direction-prompt:focus) {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .zen-workspace :is(input, textarea, select),
+  :is(.studio-dialog, .studio-menu, .export-popover)
+    :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}

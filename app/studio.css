@@ -1,0 +1,428 @@
+.zen-shell {
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff;
+}
+.zen-workspace {
+  flex: 1;
+  min-width: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.studio-navigation {
+  padding: 0 14px;
+}
+.quiet-save {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #7a857b;
+  font-size: 12px;
+}
+.quiet-save[data-error] {
+  color: #a76451;
+}
+.unsaved-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9b9986;
+}
+.studio-select-trigger {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  gap: 10px;
+  border: 1px solid #dee4df;
+  border-radius: 8px;
+  background: #fff;
+  color: #36483c;
+  font-size: 14px;
+  box-shadow: 0 1px 2px #263c2c03;
+  transition:
+    border-color 120ms,
+    background 120ms;
+}
+.studio-select-trigger:hover:not(:disabled) {
+  border-color: #bdc9bf;
+  background: #f9faf9;
+}
+.studio-select-trigger:focus-visible,
+.studio-select-trigger[data-popup-open] {
+  border-color: #849c88;
+  outline: 2px solid #263c2c14;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.studio-select-trigger > svg {
+  width: 14px;
+  height: 14px;
+  color: #7b877e;
+}
+.studio-menu,
+.studio-select-menu {
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 12px 36px #213b2912,
+    0 2px 6px #213b2908;
+  max-width: calc(100vw - 24px);
+  scrollbar-width: thin;
+  scrollbar-color: #d4dcd5 transparent;
+}
+.studio-menu {
+  min-width: 205px;
+}
+.studio-select-menu {
+  min-width: min(200px, calc(100vw - 24px));
+}
+.studio-menu [role='menuitem'],
+.studio-menu [role='menuitemradio'],
+.studio-menu [role='menuitemcheckbox'],
+.studio-select-menu [role='option'] {
+  min-height: 38px;
+  padding: 8px 10px;
+  gap: 10px;
+  border-radius: 7px;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 100ms;
+}
+.studio-select-menu [role='option'] {
+  padding-right: 32px;
+}
+.studio-menu [role^='menuitem'][data-highlighted],
+.studio-menu [role^='menuitem']:focus,
+.studio-select-menu [role='option'][data-highlighted],
+.studio-select-menu [role='option']:focus {
+  color: var(--popover-foreground);
+  background: var(--muted);
+}
+.studio-menu [data-variant='destructive'] {
+  color: var(--studio-danger);
+}
+.studio-menu [data-variant='destructive'][data-highlighted],
+.studio-menu [data-variant='destructive']:focus {
+  color: var(--studio-danger);
+  background: var(--danger-soft);
+}
+.studio-menu [data-slot='dropdown-menu-separator'] {
+  margin: 5px 4px;
+  background: var(--border);
+}
+.studio-menu [role^='menuitem'][data-disabled],
+.studio-select-menu [role='option'][data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+@media (min-width: 1024px) {
+  .zen-design[data-inspector-open] .zen-canvas {
+    margin-right: 380px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-menu,
+  .studio-select-menu,
+  .studio-select-trigger {
+    animation: none;
+    transition: none;
+  }
+}
+.studio-menu [data-slot='dropdown-menu-item'] small {
+  display: block;
+  color: #7d867f;
+  font-size: 12px;
+  padding-top: 4px;
+}
+.zen-design {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f6f8f6;
+}
+.zen-canvas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 28px 0;
+  flex-shrink: 0;
+}
+.zen-canvas-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zen-canvas-toolbar button {
+  color: #657368;
+  font-size: 14px;
+}
+.zen-canvas {
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+.zen-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.calm-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 70px 36px 90px;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 42px;
+}
+.page-heading h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: #2f4235;
+}
+.page-heading button {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+.writing-surface {
+  border: 1px solid #e3e8e3;
+  border-radius: 12px;
+  background: white;
+  overflow: hidden;
+}
+.writing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 0;
+}
+.channel-choice {
+  width: 158px;
+}
+.channel-choice [data-slot='select-trigger'] {
+  border: 0;
+  box-shadow: none;
+  background: #f6f8f6;
+  font-size: 14px;
+}
+.writing-toolbar > button {
+  color: #7a887e;
+}
+.zen-caption {
+  width: 100%;
+  height: clamp(260px, 38dvh, 430px);
+  min-height: 200px;
+  padding: 25px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.zen-caption::placeholder {
+  color: #a2aaa4;
+}
+.writing-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 25px 20px;
+  color: #8b958d;
+  font-size: 12px;
+}
+.writing-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.tone-choice {
+  width: 180px;
+}
+.tone-choice [data-slot='select-trigger'] {
+  border-color: transparent;
+  box-shadow: none;
+  font-size: 14px;
+  color: #7a877d;
+}
+.writing-actions > button {
+  min-height: 41px;
+  padding: 0 18px;
+}
+
+.studio-dialog {
+  width: calc(100% - 32px) !important;
+  max-width: 500px !important;
+  max-height: 88dvh;
+  overflow: auto;
+  padding: 30px !important;
+  gap: 14px !important;
+}
+.studio-dialog [data-slot='dialog-title'] {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+}
+.studio-dialog [data-slot='dialog-description'] {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #8a998d;
+  margin-top: 6px;
+}
+.studio-dialog .field {
+  margin: 10px 0;
+}
+.studio-dialog .event-fields .field {
+  margin: 18px 0;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+.revision-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  overflow: auto;
+}
+.revision-list > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  text-align: left;
+  border-bottom: 1px solid #edf0eb;
+}
+.revision-list > button > svg {
+  color: #8a9c8c;
+}
+.revision-list > button > span:last-child {
+  margin-left: auto;
+  font-size: 14px;
+  color: #77927e;
+}
+.revision-list strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.revision-list small {
+  display: block;
+  font-size: 12px;
+  color: #8e9e91;
+  margin-top: 4px;
+}
+.revision-list > button:disabled {
+  opacity: 0.55;
+}
+
+@media (min-width: 1600px) {
+  .calm-page {
+    padding-top: 95px;
+  }
+}
+@media (max-width: 1020px) {
+  .zen-canvas-toolbar {
+    padding: 13px 18px 0;
+  }
+  .quiet-save > span {
+    display: none;
+  }
+  .calm-page {
+    padding: 48px 28px 60px;
+  }
+}
+@media (max-width: 767px) {
+  .quiet-save {
+    display: none;
+  }
+  .zen-canvas-toolbar {
+    padding: 10px 12px 0;
+    gap: 5px;
+  }
+  .zen-canvas-actions {
+    gap: 0;
+  }
+  .zen-canvas-actions button {
+    min-width: 34px;
+    padding: 0 8px;
+  }
+  .calm-page {
+    padding: 38px 23px 60px;
+  }
+  .page-heading {
+    margin-bottom: 30px;
+  }
+  .page-heading h1 {
+    font-size: 27px;
+  }
+  .writing-toolbar {
+    padding: 12px 12px 0;
+  }
+  .zen-caption {
+    padding: 22px 20px;
+    font-size: 16px;
+    height: 40dvh;
+  }
+  .writing-footer {
+    padding: 5px 20px 16px;
+  }
+  .writing-footer > span:last-child {
+    display: none;
+  }
+  .writing-actions {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .tone-choice {
+    width: 150px;
+  }
+  .tone-choice [data-slot='select-trigger'] {
+    font-size: 13px;
+    padding-left: 0;
+  }
+  .writing-actions > button {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .studio-dialog {
+    padding: 26px !important;
+  }
+}
+@media (max-height: 620px) {
+  .zen-shell,
+  .zen-workspace {
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+  .zen-design {
+    min-height: 650px;
+  }
+  .zen-canvas {
+    min-height: 390px;
+  }
+}

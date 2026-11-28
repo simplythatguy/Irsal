@@ -1,0 +1,373 @@
+/* Guests, with the measures of components/studio/event-guests.module.css. */
+.modes {
+  margin-left: 8px;
+}
+/* Studio's success title: it takes the title's place for 3.2s once the
+   card closes, on one line beside the header's controls. */
+.title {
+  display: block;
+  white-space: nowrap;
+}
+.progress {
+  display: grid;
+  gap: 8px;
+  margin: 32px 0 24px;
+}
+.progress p {
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.017em;
+}
+.progress b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 8px -10px;
+}
+.filters > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-weight: 500;
+  line-height: 21px;
+  white-space: nowrap;
+}
+.filters > button > span {
+  margin-left: 6px;
+  color: var(--ink-3);
+}
+.filters > button[aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.filters > button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+.list > li + li {
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% + 24px);
+  min-height: 68px;
+  margin-inline: -12px;
+  padding: 12px;
+  border-radius: 14px;
+  text-align: left;
+  transition: background-color 160ms var(--ease);
+}
+.initials,
+.cardInitials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--fill-2);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.who {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.who strong {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.who small {
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.state {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-2);
+  line-height: 21px;
+  text-align: right;
+}
+.state[data-tone='in'] {
+  color: var(--brand-ink);
+}
+
+/* Scan: a quiet well that starts its camera on request, then the code form,
+   both whole above the composer in the 1200x750 canvas. */
+.scan {
+  display: grid;
+  gap: 12px;
+}
+.scan > .progress {
+  margin-bottom: 12px;
+}
+.cameraSlot {
+  position: relative;
+  display: grid;
+}
+.camera {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--fill-1);
+  color: var(--ink-2);
+  box-shadow: var(--edge);
+  transition:
+    background-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+.camera[data-covered] {
+  background: transparent;
+  box-shadow: none;
+}
+.viewfinder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.viewfinder:disabled {
+  cursor: default;
+}
+.frame {
+  position: relative;
+  width: min(230px, 60%);
+  aspect-ratio: 1;
+  border-radius: 20px;
+  transition: opacity 160ms var(--ease);
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ink-3);
+  border-radius: 20px;
+  /* The cut-outs reach well past the 3px border, so no sliver of it is left
+     between the brackets when the canvas scales. */
+  clip-path: polygon(
+    0 0,
+    30% 0,
+    30% 8px,
+    70% 8px,
+    70% 0,
+    100% 0,
+    100% 30%,
+    calc(100% - 8px) 30%,
+    calc(100% - 8px) 70%,
+    100% 70%,
+    100% 100%,
+    70% 100%,
+    70% calc(100% - 8px),
+    30% calc(100% - 8px),
+    30% 100%,
+    0 100%,
+    0 70%,
+    8px 70%,
+    8px 30%,
+    0 30%
+  );
+}
+.frame[data-found]::before {
+  border-color: var(--brand);
+}
+.ticket {
+  position: absolute;
+  inset: 22%;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 6%, transparent 6% 12%) 50%
+      50% / 62% 62% no-repeat,
+    var(--surface);
+  box-shadow: var(--elev-2);
+  animation: ticket-in 420ms var(--ease-out) both;
+}
+.status {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: 20px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease);
+}
+.camera[data-covered] :is(.frame, .status) {
+  opacity: 0;
+}
+.codeForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.codeForm > [data-disabled] {
+  color: var(--ink-disabled);
+}
+.input {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink-hint);
+}
+
+/* A guest's card over the door, with the window dimmed behind it. A scanned
+   ticket's card sits over the scan well instead, with nothing dimmed. */
+.cardLayer {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--scrim);
+}
+.cameraSlot > .cardLayer {
+  position: absolute;
+  z-index: 2;
+  padding: 0;
+  background: none;
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 440px);
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--edge), var(--elev-3);
+  text-align: center;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+}
+.cardInitials {
+  width: 64px;
+  height: 64px;
+  margin: 8px auto 0;
+}
+.cardInitials[data-admitted] {
+  background: transparent;
+}
+.cardHead {
+  display: grid;
+  gap: 4px;
+}
+.cardHead > strong {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: var(--track-xl);
+}
+.cardHead > span,
+.note {
+  color: var(--ink-2);
+}
+.checkedLine {
+  font-weight: 500;
+}
+.cardActions {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-4deg);
+  }
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--fill-1);
+  }
+  .filters > button:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 699px) {
+  .title[data-toast] {
+    font-size: 18px;
+  }
+  .desktopMore {
+    display: none;
+  }
+  .modes {
+    margin: -2px 0 -2px 4px;
+  }
+  .modes > button {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+  .modeLabel {
+    display: none;
+  }
+  .progress {
+    margin-top: 24px;
+  }
+  .filters > button {
+    height: 44px;
+  }
+  .camera {
+    height: 317px;
+  }
+  .camera[data-covered] {
+    background: var(--fill-1);
+    box-shadow: var(--edge);
+  }
+  .codeForm > :last-child {
+    width: 44px;
+    padding: 0;
+  }
+  .cardLayer,
+  .cameraSlot > .cardLayer {
+    position: fixed;
+    z-index: 9;
+    place-items: end stretch;
+    padding: 0;
+    background: var(--scrim);
+  }
+  .card {
+    width: 100%;
+    padding: 24px 20px 28px;
+    border-radius: 20px 20px 0 0;
+  }
+  .cardHead > strong {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}

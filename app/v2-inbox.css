@@ -1,0 +1,1387 @@
+/* Design v2: Inbox. Every view fills one wide column with one set of edges: Messages puts its list
+   beside the thread, Activity its month beside the posts, and Contacts its people in two columns.
+   See docs/DESIGN-SYSTEM.md. */
+
+/* ---------- Frame ---------- */
+/* The Inbox sits on the shared screen frame (.ds-screen) on the wide event column. Every view's
+   content spans that column, so the title, the views and the content share both edges and the
+   right edge never moves between views. The left pane is Messages' list width. */
+:root .studio-inbox {
+  --ibx-pane: 384px;
+}
+:root .studio-inbox-heading > .studio-segmented {
+  flex: 0 0 auto;
+  margin-block: -2px;
+}
+:root .studio-inbox > .calm-page {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+:root .studio-inbox :is(.ibx-activity, .audience-page) {
+  width: 100%;
+  margin: 0;
+}
+
+/* Shared row parts */
+.ibx-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-sm);
+}
+.ibx-avatar[data-size='lg'] {
+  width: 44px;
+  height: 44px;
+}
+.ibx-avatar-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+  color: var(--ds-ink);
+}
+.ibx-avatar-badge svg {
+  width: 12px;
+  height: 12px;
+}
+:root .studio-inbox :is(.inbox-empty, .inbox-zero p, .inbox-welcome p, .social-empty h3) {
+  margin: 0;
+  padding: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 400;
+  line-height: var(--ds-leading-sm);
+  text-align: center;
+}
+:root .studio-inbox :is(.inbox-zero, .social-empty) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-16) var(--ds-space-6);
+}
+:root .studio-inbox .inbox-empty {
+  padding: var(--ds-space-10) var(--ds-space-4);
+}
+/* On two panes the empty reason sits in the thread pane; phones show it in the list. */
+@media (min-width: 641px) {
+  :root .studio-inbox .inbox-empty[data-pane='list'] {
+    display: none;
+  }
+  /* With nothing to open there is no second pane: the reason stands alone in the column. */
+  :root .studio-inbox .inbox-layout[data-empty] {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+  :root .studio-inbox .inbox-layout[data-empty] > .inbox-sidebar {
+    padding: 0;
+    border-right: 0;
+  }
+  :root .studio-inbox .inbox-layout[data-empty] > .inbox-welcome {
+    display: none;
+  }
+  :root .studio-inbox .inbox-layout[data-empty] .inbox-empty[data-pane='list'] {
+    display: block;
+    padding-top: var(--ds-space-10);
+  }
+}
+:root .studio-inbox .inbox-layout[data-empty] .inbox-filters > .ds-search {
+  display: none;
+}
+:root .studio-inbox .inbox-earlier {
+  align-self: center;
+  margin: var(--ds-space-3) auto 0;
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .inbox-error {
+  margin: 0 0 var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root .studio-inbox .inbox-notice {
+  margin: 0 0 var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .studio-inbox :is(.inbox-conversation, .audience-row, .social-delivery-summary, .studio-inbox-notices a, .overview-attention-row):focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+
+/* ---------- Messages ---------- */
+/* The list and the thread fill the screen and scroll on their own. */
+:root .studio-inbox[data-view='messages'] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 0;
+}
+:root .studio-inbox[data-view='messages'] > .inbox-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+:root .studio-inbox .inbox-layout {
+  display: grid;
+  flex: 1;
+  grid-template-columns: var(--ibx-pane) minmax(0, 1fr);
+  min-height: 0;
+}
+:root .studio-inbox .inbox-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 var(--ds-space-4) 0 0;
+  border-right: 1px solid var(--ds-line);
+  background: transparent;
+}
+:root .studio-inbox .inbox-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: 0 0 var(--ds-space-4);
+}
+:root .studio-inbox .inbox-filters > .ds-search {
+  flex: 1 1 auto;
+  margin-right: var(--ds-space-1);
+}
+/* Open or Archived sits behind one quiet menu; showing Archived keeps it filled. */
+:root .studio-inbox .ibx-status {
+  flex: 0 0 auto;
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .ibx-status[data-active] {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+:root .studio-inbox .ibx-accounts {
+  flex: 0 1 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:root .studio-inbox .ibx-account {
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-ink);
+}
+:root .studio-inbox .ibx-account svg {
+  width: 18px;
+  height: 18px;
+}
+:root .studio-inbox .ibx-account[aria-pressed='true'] {
+  background: var(--ds-fill-2);
+  box-shadow: inset 0 0 0 1px var(--ds-line-strong);
+}
+/* Every Inbox tab keeps one left edge: day labels and avatars start on the column's edge, under the
+   search field, and the hover and selection fills bleed outward past it, as Activity and Contacts do. */
+:root .studio-inbox .inbox-conversations {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  min-height: 0;
+  margin-left: calc(-1 * var(--ds-space-3));
+  padding: 0 0 var(--ds-space-6) var(--ds-space-3);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ibx-conversation-group {
+  display: grid;
+  gap: 2px;
+}
+.ibx-conversation-group > .ibx-day-label {
+  padding: 0 0 var(--ds-space-1);
+}
+:root .studio-inbox .inbox-conversation {
+  display: grid;
+  position: relative;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: calc(100% + var(--ds-space-3));
+  margin: 0 0 0 calc(-1 * var(--ds-space-3));
+  min-height: 68px;
+  padding: var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-inbox .inbox-conversation:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .inbox-conversation[aria-pressed='true'] {
+  background: var(--ds-fill-2);
+}
+/* The avatar disc keeps its edge on the selected row's fill. */
+:root .studio-inbox .inbox-conversation[aria-pressed='true'] .ibx-avatar {
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+:root .studio-inbox .inbox-conversation-copy {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+.ibx-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+:root .studio-inbox .ibx-row-top > strong {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: var(--ds-track-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .ibx-row-top > time {
+  flex: 0 0 auto;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  font-variant-numeric: tabular-nums;
+}
+:root .studio-inbox .ibx-row-preview {
+  overflow: hidden;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .inbox-conversation[data-unread] .ibx-row-top > strong {
+  font-weight: 600;
+}
+:root .studio-inbox .inbox-conversation[data-unread] .ibx-row-top > time {
+  color: var(--studio-brand-text);
+  font-weight: 600;
+}
+:root .studio-inbox .inbox-conversation[data-unread] .ibx-row-preview {
+  color: var(--ds-ink);
+}
+/* Unread reads from the bold name and the blue time; the count stays for screen readers only,
+   so read and unread rows end their times on one edge. */
+:root .studio-inbox .inbox-unread {
+  position: absolute;
+}
+
+/* Thread */
+:root .studio-inbox .inbox-thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 0 var(--ds-space-6);
+  border: 0;
+  background: transparent;
+}
+/* The thread's head shares its line with the list's search: both 40px tall from the column top. */
+:root .studio-inbox .inbox-thread-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 56px;
+  padding: 0 0 var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-line);
+}
+:root .studio-inbox .inbox-back {
+  display: none;
+}
+.inbox-thread-who {
+  flex: 1;
+  min-width: 0;
+}
+:root .studio-inbox .inbox-thread-who h2 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: var(--ds-track-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .inbox-thread-who p {
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .inbox-thread-tools {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:root .studio-inbox .inbox-thread-tools [data-slot='button'] {
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .inbox-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-height: 0;
+  padding: var(--ds-space-6) 0 var(--ds-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root .studio-inbox .inbox-messages > :first-child {
+  margin-top: auto;
+}
+.ibx-day {
+  margin: var(--ds-space-4) 0 var(--ds-space-2);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  line-height: var(--ds-leading-xs);
+  text-align: center;
+}
+:root .studio-inbox .inbox-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(72%, 560px);
+  margin: 0;
+}
+:root .studio-inbox .inbox-message.outgoing {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+:root .studio-inbox .inbox-message[data-run-end] {
+  margin-bottom: var(--ds-space-2);
+}
+:root .studio-inbox .inbox-bubble {
+  display: grid;
+  gap: var(--ds-space-1);
+  padding: 10px var(--ds-space-4);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  overflow-wrap: anywhere;
+}
+:root .studio-inbox .inbox-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+:root .studio-inbox .inbox-message.incoming[data-run-end] .inbox-bubble {
+  border-bottom-left-radius: var(--ds-radius-xs);
+}
+:root .studio-inbox .inbox-message.outgoing .inbox-bubble {
+  background: var(--studio-brand-fill);
+  color: var(--studio-brand-foreground);
+}
+:root .studio-inbox .inbox-message.outgoing[data-run-end] .inbox-bubble {
+  border-bottom-right-radius: var(--ds-radius-xs);
+}
+:root .studio-inbox .inbox-bubble a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* The time starts on its bubble's text edge (the bubble's inline padding). */
+:root .studio-inbox .inbox-message > small {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: var(--ds-space-1) var(--ds-space-4) 0;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  font-variant-numeric: tabular-nums;
+}
+:root .studio-inbox .inbox-message > small span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  text-transform: capitalize;
+}
+:root .studio-inbox .inbox-welcome {
+  display: grid;
+  place-items: center;
+  padding: var(--ds-space-8);
+}
+/* Where a platform does not take replies, its reason stands where the field would be. */
+.ibx-reply-blocked {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  margin: 0;
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+.ibx-reply-blocked > p {
+  flex: 1 1 auto;
+  margin: 0;
+}
+.ibx-reply-blocked > [data-slot='button'] {
+  flex: 0 0 auto;
+}
+
+/* Composer: one rounded box that names where the reply goes. */
+:root .studio-inbox .inbox-composer {
+  display: grid;
+  gap: var(--ds-space-2);
+  /* The composer's own bottom inset (app/v2-shell.css), as on every host screen. */
+  padding: var(--ds-space-2) 0 var(--ds-composer-bottom, var(--ds-space-5));
+  border: 0;
+  background: transparent;
+}
+:root .studio-inbox .inbox-composer > .inbox-notice,
+:root .studio-inbox .inbox-composer > .inbox-error {
+  margin: 0;
+}
+.ibx-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ds-space-1);
+  transition: border-color var(--ds-dur-2) var(--ds-ease), box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.ibx-compose[data-disabled] {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .ibx-compose textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--ds-composer-action);
+  max-height: var(--ds-composer-action);
+  margin-block: 0;
+  padding: calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2) var(--ds-space-1) calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2) 0;
+  overflow-y: auto;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+  outline: none;
+  resize: none;
+  field-sizing: content;
+  box-shadow: none;
+}
+:root .studio-inbox .ibx-compose [data-slot='button'] {
+  flex: 0 0 auto;
+}
+/* Composer actions share the quiet ink of every other composer's. */
+:root .studio-inbox .ibx-compose > button:is([data-variant='ghost'], :first-child):not(:disabled) {
+  color: var(--ds-ink-2);
+}
+.ibx-compose-status {
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .studio-inbox .inbox-attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  justify-self: start;
+  max-width: 100%;
+  padding: 0 0 0 var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+}
+:root .studio-inbox .inbox-attachment span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Activity ---------- */
+/* With room, the month sits in the list pane and the posts in the thread pane, divided like
+   Messages; a narrow window stacks them and switches between list and calendar. */
+.ibx-activity,
+.ibx-activity-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ds-space-8);
+  min-width: 0;
+}
+.ibx-activity[data-split] {
+  grid-template-columns: var(--ibx-pane) minmax(0, 1fr);
+  gap: 0;
+}
+.ibx-activity-month {
+  min-width: 0;
+  padding-right: var(--ds-space-4);
+  border-right: 1px solid var(--ds-line);
+}
+.ibx-activity-month > * {
+  position: sticky;
+  top: 0;
+}
+.ibx-activity[data-split] > .ibx-activity-main {
+  padding-left: var(--ds-space-6);
+}
+.ibx-activity :is(.ibx-timeline, .social-activity, .social-deliveries, .ibx-day-group, .social-delivery, .social-calendar, .social-calendar-day) {
+  min-width: 0;
+}
+/* Needs attention: one soft blue row each, its action and a separate dismiss. */
+:root .studio-inbox .overview-attention {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+}
+:root .studio-inbox .overview-attention-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding-right: var(--ds-space-2);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-brand-soft);
+}
+:root .studio-inbox .overview-attention-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--ds-space-3) var(--ds-space-2) var(--ds-space-3) var(--ds-space-4);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  text-decoration: none;
+}
+:root .studio-inbox .overview-attention-row:hover {
+  background: transparent;
+}
+:root .studio-inbox .overview-attention-row .overview-platform-mark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+}
+:root .studio-inbox .overview-attention-row .overview-row-copy {
+  display: grid;
+  flex: 1;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+:root .studio-inbox .overview-attention-row .overview-row-copy strong {
+  overflow: hidden;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .overview-attention-row .overview-row-detail {
+  overflow: hidden;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .overview-attention-symbol {
+  flex: 0 0 auto;
+  color: var(--studio-brand-text);
+}
+.overview-attention-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+.overview-attention-row:hover .overview-attention-action {
+  background: var(--ds-raised);
+  border-color: var(--ds-ink-3);
+}
+:root .studio-inbox .overview-attention-item > [data-slot='button'] {
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .overview-error {
+  color: var(--studio-danger-text);
+  font-size: var(--ds-text-sm);
+}
+
+/* Notifications */
+.ibx-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  margin-bottom: var(--ds-space-1);
+  padding-left: var(--ds-space-3);
+}
+:root .studio-inbox .ibx-section-heading h2,
+:root .studio-inbox .ibx-day-label {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: 0;
+}
+:root .studio-inbox .studio-inbox-notices {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root .studio-inbox .studio-inbox-notices > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+}
+:root .studio-inbox .studio-inbox-notices > li:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .studio-inbox-notices a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  min-height: 56px;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-decoration: none;
+}
+:root .studio-inbox .studio-inbox-notices a > span[data-kind] {
+  flex: 1;
+  min-width: 0;
+}
+:root .studio-inbox .ibx-notice-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .ibx-notice-icon[data-tone='error'] {
+  color: var(--studio-danger-text);
+}
+:root .studio-inbox .studio-inbox-notices a > span[data-kind='error'] {
+  color: var(--ds-ink);
+}
+:root .studio-inbox .studio-inbox-notices time {
+  flex: 0 0 auto;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Timeline */
+/* One filter row that never wraps or clips (it scrolls on narrow screens), and the
+   list/calendar switch as one icon at its end. */
+.ibx-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-4);
+}
+.ibx-toolbar > .ds-filters {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+  margin-left: -10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ibx-toolbar > .ds-filters::-webkit-scrollbar {
+  display: none;
+}
+.ibx-toolbar > .ds-filters > a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.ibx-layout {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-ink-2);
+  transition: background-color var(--ds-dur-2) var(--ds-ease), color var(--ds-dur-2) var(--ds-ease);
+}
+.ibx-layout:hover {
+  background: var(--ds-fill-1);
+  color: var(--ds-ink);
+}
+.ibx-layout:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 1px;
+}
+/* While removed posts are shown, their menu stays filled, as Messages' Open or Archived does. */
+.ibx-layout[data-active] {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+:root .studio-inbox .social-activity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+:root .studio-inbox .social-deliveries {
+  margin-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-6);
+}
+.ibx-day-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+:root .studio-inbox .ibx-day-label {
+  margin: 0 0 var(--ds-space-1);
+}
+:root .studio-inbox .social-delivery {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+:root .studio-inbox .social-delivery-summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-space-4);
+  width: calc(100% + 2 * var(--ds-space-3));
+  min-height: 68px;
+  margin: 0 calc(-1 * var(--ds-space-3));
+  padding: var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-inbox .social-delivery-summary:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .social-delivery-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.social-delivery-name > .social-delivery-title {
+  overflow: hidden;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: var(--ds-track-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* What happened, in secondary ink; only a scheduled clock or a failure carries a mark. */
+.social-delivery-sentence {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+.social-delivery-sentence > svg {
+  flex: 0 0 auto;
+  color: var(--ds-ink-3);
+}
+.social-delivery-sentence > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A failed post needs the host, so it takes the needs-you ink that Needs attention uses. */
+.social-delivery-sentence[data-tone='failed'] > svg,
+.social-delivery-sentence [data-tone='attention'] {
+  color: var(--studio-brand-text);
+}
+.social-delivery-time {
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* A group's outcomes and each grouped post's own: words in status ink, then the time. */
+.social-delivery-outcome {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ds-space-2);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  line-height: var(--ds-leading-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.social-delivery-outcome > [data-tone='attention'] {
+  color: var(--studio-brand-text);
+}
+.social-delivery-outcome > .social-delivery-time {
+  font-weight: 400;
+}
+.social-delivery-run-end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+.social-delivery-chevron {
+  color: var(--ds-ink-3);
+  transition: transform var(--ds-dur-2) var(--ds-ease);
+}
+.social-delivery-run[data-open] .social-delivery-chevron {
+  transform: rotate(180deg);
+}
+/* A collapsed run opens to its posts, each named by its caption, under a hairline. */
+.social-delivery-run-items {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 var(--ds-space-2) calc(20px + var(--ds-space-1));
+  padding-left: var(--ds-space-4);
+  border-left: 1px solid var(--ds-line);
+}
+:root .studio-inbox .social-delivery[data-nested] .social-delivery-summary {
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  min-height: 52px;
+  padding-block: var(--ds-space-2);
+}
+:root .studio-inbox .social-delivery[data-nested] .event-post-thumb {
+  width: 32px;
+  height: 32px;
+}
+.social-delivery-caption-line {
+  overflow: hidden;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .social-activity > .social-error {
+  margin: 0 0 var(--ds-space-4);
+}
+
+/* The post's own artwork carries a small platform badge, like an avatar. */
+:root .studio-inbox .social-delivery-summary .event-post-thumb[data-art] > .social-mark {
+  right: -5px;
+  bottom: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+:root .studio-inbox .social-delivery-summary .event-post-thumb > .social-mark svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Calendar: a compact month beside the chosen day's posts. Today is blue ink, the
+   chosen day a neutral fill, and a day with posts shows one neutral count. */
+:root .studio-inbox .social-calendar {
+  display: grid;
+  grid-template-columns: 308px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-10);
+}
+:root .studio-inbox .social-calendar[data-part='month'],
+:root .studio-inbox .social-calendar[data-part='day'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+:root .studio-inbox .social-calendar[data-part='month'] .social-calendar-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+:root .studio-inbox .social-calendar[data-part='month'] .social-calendar-grid button {
+  width: 100%;
+}
+:root .studio-inbox .social-calendar[data-part='day'] > .social-calendar-day {
+  padding-top: 0;
+}
+:root .studio-inbox .social-calendar-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin: 0 0 var(--ds-space-2);
+}
+:root .studio-inbox .social-calendar-heading h3 {
+  flex: 1;
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+  line-height: var(--ds-leading-md);
+  letter-spacing: var(--ds-track-sm);
+}
+.social-calendar-total {
+  color: var(--ds-ink-3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+:root .studio-inbox .social-calendar-heading [data-slot='button'] {
+  color: var(--ds-ink-2);
+}
+/* The month is a fieldset (a named group of day buttons) without a fieldset's box. */
+fieldset.social-calendar-grid {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:root .studio-inbox .social-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 44px);
+  gap: var(--ds-space-1);
+}
+:root .studio-inbox .social-calendar-weekday {
+  padding: 0 0 var(--ds-space-2);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  line-height: var(--ds-leading-xs);
+  text-align: center;
+}
+:root .studio-inbox .social-calendar-grid button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-inbox .social-calendar-grid button:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .social-calendar-grid button[aria-pressed='true'] {
+  background: var(--ds-fill-2);
+}
+:root .studio-inbox .social-calendar-grid button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+:root .studio-inbox .social-calendar-grid button > time {
+  display: grid;
+  place-items: center;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+:root .studio-inbox .social-calendar-grid button[aria-pressed='true'] > time {
+  font-weight: 600;
+}
+:root .studio-inbox .social-calendar-grid button[aria-current='date'] > time {
+  color: var(--studio-brand-text);
+  font-weight: 700;
+}
+:root .studio-inbox .social-calendar-grid button[data-outside] > time {
+  color: var(--ds-ink-3);
+  font-weight: 400;
+}
+/* One mark for posts: under the numeral, without moving it, a dot for each of the day's posts (up
+   to three), blue when one needs the host. An event's own day rings its date. */
+:root .studio-inbox .social-calendar-marks {
+  position: absolute;
+  inset: auto 0 var(--ds-space-1);
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+:root .studio-inbox .social-calendar-marks > span {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-ink-2);
+}
+:root .studio-inbox .social-calendar-grid button[data-attention] .social-calendar-marks > span {
+  background: var(--studio-brand-text);
+}
+:root .studio-inbox .social-calendar-grid button[data-event] > time {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ds-radius-full);
+  box-shadow: inset 0 0 0 1px var(--ds-line-strong);
+}
+:root .studio-inbox .social-calendar-coverage {
+  display: flex;
+  margin-top: var(--ds-space-2);
+}
+:root .studio-inbox .social-calendar-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  padding-top: var(--ds-space-2);
+}
+/* A chosen day's rows start where the whole list's rows do. */
+:root .studio-inbox .social-calendar-day > .ibx-day-label {
+  margin-bottom: var(--ds-space-1);
+}
+:root .studio-inbox .social-calendar-event {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  text-decoration: none;
+}
+:root .studio-inbox .social-calendar-event::after {
+  content: '\203A';
+  margin-left: var(--ds-space-2);
+  color: var(--ds-ink-3);
+}
+:root .studio-inbox .social-calendar-event:hover {
+  color: var(--ds-ink-2);
+}
+:root .studio-inbox .social-calendar-day .social-muted {
+  margin: 0;
+  padding: var(--ds-space-2) 0;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-sm);
+}
+
+/* ---------- Contacts ---------- */
+:root .studio-inbox .audience-page {
+  display: block;
+  padding: 0;
+}
+:root .studio-inbox .audience-page > .account-insights-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-4);
+}
+:root .studio-inbox .audience-page > .account-insights-toolbar > .audience-search {
+  flex: 1 1 0;
+}
+:root .studio-inbox .audience-page > .account-insights-toolbar > .ibx-accounts {
+  flex: 0 1 auto;
+  margin: 0;
+}
+.audience-toolbar-end {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin-left: auto;
+}
+.audience-toolbar-end > [data-slot='button']:last-child:not([data-size^='icon']) {
+  margin-left: var(--ds-space-2);
+}
+:root .studio-inbox .audience-list {
+  display: grid;
+  gap: var(--ds-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+:root .studio-inbox .audience-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: calc(100% + 2 * var(--ds-space-3));
+  min-height: 68px;
+  margin: 0 calc(-1 * var(--ds-space-3));
+  padding: var(--ds-space-3);
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-inbox .audience-row:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-inbox .audience-row-copy {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+:root .studio-inbox .audience-row-copy strong {
+  overflow: hidden;
+  color: var(--ds-ink);
+  letter-spacing: var(--ds-track-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-inbox .audience-row-detail {
+  overflow: hidden;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.audience-time {
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* With room, search takes Messages' search width and people fill two columns of the frame, read
+   down the first column and then the second, so recency reads in one order. */
+@media (min-width: 900px) {
+  :root .studio-inbox .audience-page > .account-insights-toolbar > .audience-search {
+    flex: 0 1 calc(var(--ibx-pane) - var(--ds-space-4) - 48px);
+  }
+  :root .studio-inbox .audience-list {
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--audience-rows, 1), auto);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(var(--ds-space-10) + 2 * var(--ds-space-3));
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  /* Like Home and Settings, the Inbox names itself once as the page title; the views span the
+     column under it. */
+  :root .studio-inbox-heading {
+    flex-wrap: wrap;
+    row-gap: var(--ds-space-4);
+  }
+  /* The title keeps the shared 44px head row, so it sits where Home's and Settings' do. */
+  :root .studio-inbox-heading > h1 {
+    display: flex;
+    flex: 1 0 100%;
+    align-items: center;
+    min-height: 44px;
+  }
+  :root .studio-inbox-heading > .studio-segmented {
+    flex: 1 0 100%;
+    margin-block: 0;
+  }
+  :root .studio-inbox-heading > .studio-segmented > a {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  /* The list fills the screen and an open thread replaces it, with Back. */
+  :root .studio-inbox[data-view='messages'] {
+    padding-bottom: 0;
+  }
+  /* An open thread takes the whole screen; its own Back returns to the list. */
+  :root .studio-shell:has(.inbox-layout.has-selection) > .studio-header,
+  :root .studio-inbox:has(.inbox-layout.has-selection) > .studio-inbox-heading {
+    display: none;
+  }
+  :root .studio-inbox:has(.inbox-layout.has-selection) {
+    padding-top: calc(var(--ds-space-3) + env(safe-area-inset-top));
+  }
+  :root .studio-inbox .inbox-layout {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+  :root .studio-inbox .inbox-sidebar {
+    padding: 0;
+    border-right: 0;
+  }
+  /* On phones rows run to both gutters, so names and times share every other screen's edges. */
+  :root .studio-inbox .inbox-conversations {
+    margin-inline: calc(-1 * var(--ds-space-3));
+    padding-inline: var(--ds-space-3);
+  }
+  :root .studio-inbox .inbox-conversation {
+    width: calc(100% + 2 * var(--ds-space-3));
+    margin-inline: calc(-1 * var(--ds-space-3));
+  }
+  :root .studio-inbox .inbox-layout.has-selection > .inbox-sidebar,
+  :root .studio-inbox .inbox-welcome {
+    display: none;
+  }
+  :root .studio-inbox .inbox-thread {
+    padding: 0;
+  }
+  :root .studio-inbox .inbox-thread-heading {
+    min-height: 64px;
+    margin: calc(-1 * var(--ds-space-2)) 0 0;
+    padding: 0 0 var(--ds-space-3);
+  }
+  :root .studio-inbox .inbox-back {
+    display: inline-flex;
+    margin-left: calc(-1 * var(--ds-space-2));
+  }
+  :root .studio-inbox .inbox-message {
+    max-width: 84%;
+  }
+  :root .studio-inbox .ibx-compose textarea {
+    font-size: var(--ds-text-md);
+  }
+  :root .studio-inbox .ibx-status {
+    width: 44px;
+    height: 44px;
+  }
+  .ibx-activity,
+  .ibx-activity-main {
+    gap: var(--ds-space-6);
+  }
+  :root .studio-inbox .overview-attention-row {
+    gap: var(--ds-space-3);
+    padding-left: var(--ds-space-3);
+  }
+  :root .studio-inbox .overview-attention-row .overview-attention-symbol {
+    display: none;
+  }
+  :root .studio-inbox .overview-attention-row .overview-platform-mark {
+    width: 32px;
+    height: 32px;
+  }
+  /* The whole row opens the post; phones drop the Review label to keep the reason whole. */
+  .overview-attention-action {
+    display: none;
+  }
+  /* The filters scroll under a soft edge instead of clipping a word. */
+  .ibx-toolbar > .ds-filters {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--ds-space-6)), transparent);
+  }
+  :root .studio-inbox .social-delivery-summary {
+    gap: var(--ds-space-3);
+  }
+  :root .studio-inbox .social-calendar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-4);
+  }
+  :root .studio-inbox .social-calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  :root .studio-inbox .social-calendar-grid button {
+    width: 100%;
+  }
+  :root .studio-inbox .social-calendar-day {
+    padding-top: 0;
+  }
+  :root .studio-inbox .audience-page > .account-insights-toolbar {
+    flex-wrap: wrap;
+  }
+  /* Search, More and New contact share one row; the account circles wrap under them. */
+  :root .studio-inbox .audience-page > .account-insights-toolbar > .audience-search {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  :root .studio-inbox .audience-page > .account-insights-toolbar > .ibx-accounts {
+    order: 1;
+    flex-basis: 100%;
+  }
+  :root .studio-inbox .audience-page > .account-insights-toolbar > .ibx-accounts {
+    margin-left: calc(-1 * var(--ds-space-1));
+  }
+  /* On phones New contact is a bare + beside the bare More, one style for both. */
+  :root .studio-inbox .audience-toolbar-end .audience-new {
+    width: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  :root .studio-inbox .audience-toolbar-end .audience-new:hover {
+    background: var(--ds-fill-1);
+  }
+  /* The button keeps its accessible name from aria-label. */
+  :root .studio-inbox .audience-toolbar-end .audience-new-label {
+    display: none;
+  }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .studio-inbox :is(.ds-filters > a, .ds-filters > button, .studio-inbox-notices a) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .studio-inbox :is(.inbox-conversation, .audience-row, .social-delivery-summary, .ibx-compose, .overview-attention-action) {
+    transition: none;
+  }
+}
+/* Messages fills the page to its bottom edge; its panes scroll on their own. */
+:root .studio-inbox-scroll:has(> .studio-inbox[data-view='messages']) {
+  padding-bottom: 0;
+}

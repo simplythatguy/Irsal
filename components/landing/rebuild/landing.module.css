@@ -1,0 +1,779 @@
+/* The public landing: one calm column of short statements, each beside a
+   cropped piece of the product set on a painting. See docs/LANDING-PAGE.md. */
+.page {
+  --page: #f7f7f4;
+  --card: #f0efeb;
+  --ink: #26251e;
+  --muted: #66655e;
+  --line: rgb(38 37 30 / 0.12);
+  --brand: #5266eb;
+  --accent-ink: #4558e0;
+  --gutter: clamp(20px, 4.9vw, 70px);
+  --measure: 1300px;
+  /* One gap between the page's sections; the four features, one group,
+     sit closer together. */
+  --section-gap: clamp(96px, 11vw, 160px);
+  --window-shadow:
+    0 28px 70px rgb(0 0 0 / 0.14), 0 14px 32px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(38 37 30 / 0.1);
+  min-height: 100svh;
+  background: var(--page);
+  color: var(--ink);
+  font-family:
+    'Irsal Landing Inter', 'Inter Variable', Inter, ui-sans-serif, system-ui,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lucide icons draw at Studio v2's 1.75 stroke wherever the landing ships;
+   zero specificity, so any icon's own stroke rule still wins. */
+:where(.page svg[class~='lucide']) {
+  stroke-width: 1.75;
+}
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+/* Overscroll and the areas around the page show the root background, so it
+   matches the landing rather than the app's default paper. */
+:global(html):has(.page),
+:global(html):has(.page) :global(body) {
+  background: #f7f7f4;
+  color-scheme: light;
+}
+:where(.page) :where(h1, h2, h3, p, figure, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+:where(.page) :where(ul, ol) {
+  list-style: none;
+}
+/* Resets carry no specificity, so component classes always win. */
+:where(.page) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.page) button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.page :is(a, button, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+.page :is(a, button, [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+/* Sections focused by in-page links are destinations, not controls; a ring
+   around a whole section would read as a stray line. */
+.page[tabindex='-1']:focus,
+.page [tabindex='-1']:focus {
+  outline: none;
+}
+.page :is(section, [id]) {
+  scroll-margin-top: 88px;
+}
+:where(.page) picture,
+:where(.page) img {
+  display: block;
+}
+:where(.page) img {
+  max-width: 100%;
+  height: auto;
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.anchor {
+  position: absolute;
+  top: 0;
+}
+
+.skip {
+  position: fixed;
+  z-index: 50;
+  top: 12px;
+  left: 16px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #5266eb;
+  color: #ffffff;
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  height: 64px;
+  padding-inline: max(var(--gutter), (100% - var(--measure)) / 2);
+  background: var(--page);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 44px;
+}
+.logo > img {
+  width: 25px;
+  height: auto;
+}
+.logo > span {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.logoDot {
+  color: var(--brand);
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  font-size: 14px;
+}
+.nav > a {
+  padding: 12px 12px;
+  border-radius: 10px;
+  transition: background-color 160ms;
+}
+.headerActions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Actions */
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background-color 160ms,
+    box-shadow 160ms;
+}
+.primary {
+  background: #5266eb;
+  color: #ffffff;
+}
+.secondary {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.headerActions .primary {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--accent-ink);
+}
+
+/* Hero */
+.hero {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: clamp(64px, 8.4vw, 120px) var(--gutter) 0;
+}
+.hero h1 {
+  max-width: 16.5em;
+  font-size: clamp(26px, 2.25vw, 32px);
+  font-weight: 450;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: clamp(44px, 4.4vw, 64px);
+  overflow: hidden;
+  padding: clamp(24px, 4.3%, 56px) clamp(16px, 8.5%, 110px);
+  border-radius: 6px;
+  isolation: isolate;
+}
+.stageHint {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* A painting fills its panel behind the product. */
+.painting {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.painting img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Product windows */
+.window {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: var(--window-shadow);
+}
+.window > [data-studio-demo] {
+  border-radius: 0;
+}
+/* The board alone needs less width than all of Studio, so its three columns
+   stay readable without cropping the Done column. */
+@media (min-width: 700px) {
+  .placed.planWindow {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .planWindow > [data-studio-demo] {
+    --demo-width: 900px;
+    --demo-ratio: 900 / 740;
+  }
+  /* In a narrower panel the board uses a slimmer canvas, tall enough for
+     every column's cards, sized by the panel's height and centred. */
+  @container (max-width: 759px) {
+    .placed.planWindow {
+      top: 16px;
+      left: 50%;
+      width: min(100% - 32px, (100cqh - 32px) * 760 / 748);
+      translate: -50% 0;
+    }
+    .planWindow > [data-studio-demo] {
+      --demo-width: 760px;
+      --demo-ratio: 760 / 748;
+    }
+  }
+}
+/* Tablets keep the desktop frame's proportions and never enlarge its canvas. */
+@media (min-width: 700px) and (max-width: 1279px) {
+  .stage {
+    padding: 24px;
+  }
+  .stage > .window {
+    max-width: 900px;
+  }
+  .stage > .window > [data-studio-demo] {
+    --demo-width: 900px;
+    --demo-ratio: 16 / 10;
+    --demo-poster-height: 320px;
+  }
+}
+.windowBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background: #efeeee;
+  color: #616161;
+  font-size: 12px;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.06);
+}
+.windowBar::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d6d5d2;
+  box-shadow:
+    16px 0 #d6d5d2,
+    32px 0 #d6d5d2;
+  translate: 0 -50%;
+}
+.windowBar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 34%;
+  justify-content: center;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: rgb(0 0 0 / 0.05);
+}
+
+/* Event artwork strip */
+.strip {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin: var(--section-gap) auto 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+.strip > p {
+  font-size: 14px;
+}
+.strip > ul {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 28px;
+}
+.strip li {
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.strip img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Feature cards: a short statement beside a cropped product view. */
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 18px;
+  max-width: var(--measure);
+  margin: var(--section-gap) auto 0;
+  padding: 18px;
+  border-radius: 6px;
+  background: var(--card);
+}
+.feature + .feature {
+  margin-top: clamp(72px, 8vw, 112px);
+}
+.features {
+  padding-inline: var(--gutter);
+}
+.feature[data-flip] {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.feature[data-flip] .featureText {
+  order: 2;
+}
+.featureText {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 12px 14px 14px;
+}
+.statement > p,
+.tile > p {
+  text-wrap: pretty;
+}
+.statement > h2,
+.tile > h3 {
+  text-wrap: balance;
+}
+.statement {
+  font-size: clamp(20px, 1.6vw, 22px);
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+}
+.statement > h2 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+.statement > p {
+  color: var(--muted);
+}
+.media {
+  position: relative;
+  /* An explicit height: Chromium reports 0 to container queries when a size
+     container's height comes only from min-height. */
+  height: clamp(560px, 46vw, 640px);
+  overflow: hidden;
+  /* Pictures size themselves to the panel, so nothing is cut mid-control. */
+  container-type: size;
+  border-radius: 4px;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--ink) 6%, var(--card));
+}
+.placed {
+  position: absolute;
+  /* Every feature window is centred on its painting. */
+  left: calc((100% - var(--w, 900px)) / 2);
+  top: var(--y, 11%);
+  width: var(--w, 900px);
+}
+/* Chat windows take the panel's height, like Studio Chat in its pane, and
+   end above the loop's Pause button rather than under it. */
+.placed[data-fill] {
+  bottom: max(var(--y, 11%), 58px);
+}
+.loopToggle {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--toggle, rgb(255 255 255 / 0.82));
+  color: var(--toggle-ink, #26251e);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+  backdrop-filter: blur(8px);
+  transition: background-color 160ms;
+}
+
+/* The rest, in a calm grid of small cards. */
+.summary {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin: var(--section-gap) auto 0;
+  padding-inline: var(--gutter);
+}
+.summary > h2 {
+  max-width: 18em;
+  margin-inline: auto;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 450;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 48px;
+}
+.tile {
+  grid-column: span 2;
+}
+.tile[data-wide] {
+  grid-column: span 3;
+}
+.tile {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border-radius: 6px;
+  background: var(--card);
+}
+.tile > h3 {
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+/* The text takes a row's spare height, so equal pictures share their top
+   and bottom edges while each description stays under its title. */
+.tile > p {
+  flex: 1 0 auto;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.tileMedia {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* Tall enough for the whole budget card, the tallest picture. */
+  height: 384px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--ink) 6%, var(--card));
+}
+
+/* The wide row's pictures are taller, for the check-in pair and the lane
+   under it for its Pause button. */
+.tile[data-wide] .tileMedia {
+  height: 432px;
+}
+
+/* A narrow check-in tile stacks its ticket above the check-in card. */
+@container (max-width: 479px) {
+  .tile[data-tall] .tileMedia {
+    height: 660px;
+  }
+}
+
+/* Closing */
+.closing {
+  padding: var(--section-gap) var(--gutter);
+  text-align: center;
+}
+.closing > h2 {
+  max-width: 13em;
+  margin-inline: auto;
+  font-size: clamp(40px, 5.4vw, 78px);
+  font-weight: 450;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.closing > .primary {
+  margin-top: 36px;
+}
+.closing > p {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer {
+  background: var(--card);
+}
+.footerInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 32px;
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: 48px var(--gutter) 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footerInner > .logo {
+  justify-self: start;
+  color: var(--ink);
+}
+.footerInner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  color: var(--ink);
+}
+.footerInner nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footerInner > small {
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+@media (hover: hover) {
+  .nav > a:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .primary:hover {
+    background: #4558e0;
+  }
+  .secondary:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .footerInner nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .loopToggle:hover {
+    background: var(--toggle-hover, #ffffff);
+  }
+}
+
+/* Touch screens get 44px targets; the loop control keeps its size visually. */
+@media (pointer: coarse) {
+  .headerActions .primary {
+    min-height: 44px;
+  }
+  .loopToggle::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 1179px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile,
+  .tile[data-wide] {
+    grid-column: span 1;
+  }
+  /* The check-in tile needs a full row here, so it closes the grid. */
+  .tile[data-tall] {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+  .tile[data-wide]:not([data-tall]) .tileMedia {
+    height: 384px;
+  }
+}
+
+@media (max-width: 899px) {
+  .feature,
+  .feature[data-flip] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature[data-flip] .featureText {
+    order: 0;
+  }
+  .featureText {
+    padding: 6px 6px 4px;
+  }
+  .media {
+    min-height: 0;
+    height: clamp(480px, 80vw, 560px);
+  }
+  .feature[data-tall] .media {
+    height: 560px;
+  }
+}
+
+@media (max-width: 699px) {
+  /* Explore events sits beside Talk to the team, where both fit. */
+  .header {
+    grid-template-columns: 1fr auto auto;
+    gap: 4px;
+    height: 56px;
+  }
+  .nav > a {
+    padding-inline: 10px;
+  }
+  .heroActions > a {
+    flex: 1 1 auto;
+  }
+  .stage {
+    container-type: inline-size;
+    padding: 28px 16px;
+  }
+  /* The phone's corner matches the composer's: 16 of the replica's 390
+     design pixels, scaled to the phone's width. */
+  .stage > .window {
+    max-width: 360px;
+    border-radius: calc(min(100cqw, 360px) * 16 / 390);
+  }
+  .stage .windowBar {
+    display: none;
+  }
+  .strip > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .feature {
+    padding: 12px;
+  }
+  .statement {
+    font-size: 20px;
+  }
+  .placed {
+    left: 16px;
+    top: 24px;
+    width: min(100% - 32px, var(--phone-w, 380px));
+  }
+  .placed[data-fill] {
+    bottom: 58px;
+  }
+  /* The phone board fits its tall panel whole, centred. */
+  .placed.planWindow {
+    left: 50%;
+    width: min(100% - 32px, (100cqh - 48px) * 390 / 720);
+    translate: -50% 0;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    padding: 14px;
+  }
+  .tile[data-tall] {
+    order: 0;
+  }
+  .tileMedia {
+    height: 320px;
+  }
+  /* The check-in pair side by side needs more than the phone tile. */
+  .tile[data-tall] .tileMedia {
+    height: 380px;
+  }
+  /* A card taller than the phone tile grows the tile, so no row is cut. */
+  .tile[data-fit] .tileMedia {
+    height: auto;
+    min-height: 320px;
+    padding-block: 18px;
+  }
+  .tile[data-fit] .tileMedia > figure {
+    position: relative;
+    inset: auto;
+  }
+
+  .footerInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .footerInner nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 40px;
+  }
+  .footerInner > small {
+    margin-top: 12px;
+  }
+}
+
+/* At the narrowest phones the hero's own Explore events, just below,
+   carries the link. */
+@media (max-width: 379px) {
+  .nav {
+    display: none;
+  }
+  .header {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Stacked, the check-in pair needs the tall tile; this follows the phone
+   rules so it wins over their side-by-side height. */
+@container (max-width: 479px) {
+  .tile[data-tall] .tileMedia {
+    height: 700px;
+  }
+}

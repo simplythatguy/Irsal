@@ -1,0 +1,77 @@
+.inbox-notice {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  padding: 10px 16px;
+  background: var(--muted);
+  margin: 10px;
+  border-radius: 12px;
+}
+.inbox-error {
+  font-size: var(--studio-text);
+  color: var(--studio-danger-text);
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.inbox-empty {
+  font-size: var(--studio-text);
+  color: var(--muted-foreground);
+  padding: 28px 16px;
+  text-align: center;
+}
+.inbox-template-preview {
+  padding: 18px;
+  background: var(--muted);
+  border-radius: 16px;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.inbox-template-preview small {
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.inbox-template-preview p {
+  margin-top: 8px;
+}
+
+.audience-dialog .field {
+  margin: 0;
+  gap: 8px;
+  font-size: var(--studio-text);
+}
+.inbox-template-dialog .field input,
+.inbox-template-dialog .field select,
+.audience-dialog .field input,
+.audience-dialog .field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--studio-control-radius);
+  background: var(--background);
+  color: var(--foreground);
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.inbox-template-dialog .field textarea,
+.audience-dialog .field textarea {
+  border-radius: 16px;
+  font-size: 14px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.inbox-template-dialog .share-dialog-body,
+.audience-dialog .share-dialog-body {
+  align-content: start;
+}
+@media (max-width: 600px) {
+  .inbox-template-dialog .field input,
+  .inbox-template-dialog .field select,
+  .audience-dialog .field input,
+  .audience-dialog .field select,
+  .audience-dialog .field textarea {
+    font-size: 16px;
+  }
+}

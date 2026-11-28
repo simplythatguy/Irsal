@@ -1,0 +1,130 @@
+.audience-dialog {
+  max-width: 620px;
+}
+.audience-step {
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 16px;
+  margin: 12px 0;
+}
+.audience-step legend,
+.audience-step small {
+  font-size: var(--studio-text-small);
+  color: var(--muted-foreground);
+}
+.audience-step-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.audience-step-heading .field {
+  flex: 1;
+}
+.audience-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.audience-message {
+  white-space: pre-wrap;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.audience-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 18px 0;
+}
+.audience-counts span {
+  display: grid;
+  gap: 4px;
+  font-size: var(--studio-text-small);
+  color: var(--muted-foreground);
+}
+.audience-counts strong {
+  font-size: 22px;
+  font-weight: 450;
+  color: var(--foreground);
+}
+.audience-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.audience-delete {
+  color: var(--studio-danger-text) !important;
+}
+.audience-confirm {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.audience-confirm h3 {
+  font-size: 16px;
+}
+.audience-confirm > p {
+  font-size: var(--studio-text);
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin: 10px 0 18px;
+}
+.audience-recipient-picker {
+  max-height: 250px;
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+  padding: 6px;
+}
+.audience-recipient-picker small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.audience-receipts {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.audience-receipts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.audience-receipts small {
+  display: block;
+  color: var(--muted-foreground);
+  margin-top: 4px;
+}
+.audience-secondary {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.audience-secondary > button:not([data-slot]) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.audience-workflow-heading {
+  margin: 20px 0;
+}
+.audience-workflow-heading h2 {
+  font-size: 16px;
+}
+.audience-workflow-heading p {
+  font-size: var(--studio-text);
+  color: var(--muted-foreground);
+  margin-top: 6px;
+}

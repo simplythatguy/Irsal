@@ -1,0 +1,2 @@
+export const STUDIO_BASE_TURN_ROUNDS = 8;
+export const STUDIO_MAX_PARENT_TURN_ROUNDS = 32;

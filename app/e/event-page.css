@@ -1,0 +1,893 @@
+@import '../../components/event-page/event-page.css';
+.public-event-page {
+  /* No lone last word on a wrapped line, in the page and its sheets. */
+  text-wrap: pretty;
+  --invite-ink: var(--ep-ink);
+  --invite-paper: var(--ep-bg);
+  --invite-surface: var(--ep-bg);
+  --invite-soft: var(--ep-soft);
+  --invite-line: var(--ep-line);
+  --invite-muted: var(--ep-muted);
+  min-height: 100dvh;
+  background: var(--ep-bg);
+  color: var(--ep-ink);
+  color-scheme: light;
+}
+:root:has(.public-event-page) {
+  background: var(--ds-surface);
+  color-scheme: light;
+}
+.public-event-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  box-sizing: border-box;
+  max-width: calc(var(--ds-column-event) + 2 * var(--ds-gutter));
+  margin: 0 auto;
+  padding: 0 var(--ds-gutter);
+}
+.public-event-brand a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ep-muted);
+  text-decoration: none;
+}
+.public-event-brand a:hover {
+  color: var(--ep-ink);
+}
+.public-event-brand .public-event-home {
+  gap: 8px;
+  color: var(--invite-ink, var(--ep-ink));
+}
+.public-event-home > img {
+  flex: none;
+  width: 25px;
+  height: auto;
+}
+.public-event-wordmark {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.public-event-wordmark > span {
+  color: var(--studio-brand);
+}
+.public-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.public-event-rsvp {
+  min-width: 0;
+}
+.public-event-rsvp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.public-event-rsvp h2 {
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-lg);
+  line-height: var(--ds-leading-lg);
+}
+.public-event-rsvp p {
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  margin: var(--ds-space-2) 0 var(--ds-space-5);
+  color: var(--invite-muted);
+}
+.public-event-rsvp form {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--ds-space-2);
+}
+.public-event-rsvp label {
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  margin: 0 0 var(--ds-space-2);
+  font-weight: 500;
+}
+.public-event-rsvp input:not([type='checkbox'], [type='radio']),
+.public-event-rsvp select {
+  width: 100%;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  padding: 0 var(--ds-space-3);
+  margin-bottom: var(--ds-space-5);
+  font-size: var(--ds-text-sm);
+  background: transparent;
+  color: var(--invite-ink);
+  min-height: 40px;
+  outline: none;
+  transition: box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.public-event-rsvp input:not([type='checkbox'], [type='radio']):focus-visible,
+.public-event-rsvp select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-focus);
+}
+.public-event-page :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.public-event-page .public-event-primary:focus-visible {
+  outline-color: var(--ds-focus-on-brand);
+}
+.public-event-page button {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.public-event-page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.public-event-page .public-event-primary,
+.public-event-page .public-event-secondary,
+.public-event-page .public-event-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: var(--ds-radius-sm);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+}
+/* A disabled filled action is one neutral well with muted ink in both themes, never pale blue. */
+.public-event-page :is(.public-event-primary, .ep-primary):is([data-ready='false'], :disabled) {
+  opacity: 1;
+  border-color: transparent;
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-disabled);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .public-event-page :is(.public-event-primary, .public-event-secondary, .public-event-danger, .public-event-quiet) {
+    min-height: 44px;
+  }
+  .public-event-rsvp input:not([type='checkbox'], [type='radio']),
+  .public-event-rsvp select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+.public-event-primary {
+  background: var(--studio-brand-fill);
+  color: var(--primary-foreground);
+  border: 1px solid var(--studio-brand-fill);
+}
+.public-event-primary:hover {
+  background: var(--brand-hover);
+}
+.public-event-secondary {
+  color: var(--invite-ink);
+  border: 1px solid var(--invite-line);
+  background: transparent;
+}
+.public-event-danger {
+  background: #ff2c2c;
+  color: #18181b;
+  border: 1px solid #ff2c2c;
+}
+.public-event-danger:hover {
+  background: #ff2c2c;
+}
+.public-event-quiet {
+  display: block;
+  padding: 0 var(--ds-space-3);
+  margin: var(--ds-space-2) auto 0;
+  color: var(--invite-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-text-sm);
+  min-height: 40px;
+}
+.public-event-page button.public-event-quiet:hover:not(:disabled) {
+  color: var(--invite-ink);
+  background: var(--ds-fill-1);
+}
+.public-event-rsvp .public-event-disclosure {
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  margin: 0 0 var(--ds-space-4);
+}
+.public-event-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.public-event-footer {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: calc(var(--ds-column-event) + 2 * var(--ds-gutter));
+  margin: auto auto 0;
+  padding: var(--ds-space-6) var(--ds-gutter) var(--ds-space-8);
+  display: flex;
+  justify-content: flex-end;
+  font-size: var(--ds-text-xs);
+  color: var(--ds-ink-3);
+}
+.public-event-footer a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.public-event-receipt-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--invite-soft);
+  border-radius: 50%;
+  margin-bottom: 18px;
+}
+.public-event-confirmation-note {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid var(--invite-line);
+  padding-top: var(--ds-space-5);
+  margin: 0 0 var(--ds-space-5);
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--invite-muted);
+}
+.public-event-confirmation-note strong {
+  color: var(--invite-ink);
+  font-weight: 500;
+}
+.public-event-page .public-event-error {
+  font-size: 12px;
+  border-left: 2px solid #ff2c2c;
+  padding: 8px 12px;
+  color: var(--studio-danger-text);
+  margin: 14px 0 0;
+}
+.public-event-page .public-event-notice {
+  font-size: 12px;
+  color: var(--invite-ink);
+  margin-bottom: 0;
+}
+.public-event-cancel {
+  border-top: 1px solid var(--invite-line);
+  margin-top: 20px;
+  padding-top: 10px;
+}
+.public-event-unavailable {
+  padding: 100px 0;
+  margin: auto;
+  max-width: 550px;
+}
+.public-event-unavailable h1 {
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 20px 0;
+}
+.public-event-unavailable p {
+  color: var(--invite-muted);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .public-event-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (max-width: 760px) {
+  .public-event-rsvp :is(input, select) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-event-page button {
+    transition: none;
+  }
+}
+
+.public-registration-questions {
+  display: grid;
+  gap: 20px;
+  margin: 20px 0;
+}
+.public-registration-question {
+  display: grid;
+  gap: 8px;
+}
+.public-registration-question fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.public-registration-question legend {
+  margin-bottom: 12px;
+  font-weight: 550;
+}
+.public-event-jump-links a:focus-visible,
+.public-event-rsvp h2:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.public-event-page :is(#event-tickets, #event-about, #event-good-to-know) {
+  scroll-margin-top: 24px;
+}
+.public-payment-deadline time {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.public-registration-question textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+}
+.public-event-rsvp .public-registration-choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.public-event-rsvp .public-registration-choice input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+  margin: 3px 0 0;
+  accent-color: var(--studio-brand, #5266eb);
+}
+.public-ticket-code {
+  margin: 20px 0;
+}
+.public-ticket-code > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.public-event-page .public-ticket-code input {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+}
+.public-event-page .public-ticket-code button {
+  width: auto;
+  flex: 0 0 auto;
+}
+/* Inside its sheet the pass is the surface: no second border or shadow, and its rows share the
+   sheet's own gutter so the pass has one left edge. */
+.ep-sheet .public-attendee-ticket {
+  --public-ticket-inset: 0;
+  max-width: none;
+  margin-top: 0;
+  box-shadow: none;
+}
+/* A dark sheet keeps the white pass as its own card (the code scans best on white), so the
+   pass keeps its inset there. */
+.dark .ep-sheet .public-attendee-ticket,
+.ep-scope[data-theme='dark'] .ep-sheet .public-attendee-ticket {
+  --public-ticket-inset: var(--ds-space-5);
+}
+@media (prefers-color-scheme: dark) {
+  .ep-scope[data-theme='system'] .ep-sheet .public-attendee-ticket {
+    --public-ticket-inset: var(--ds-space-5);
+  }
+}
+.public-attendee-ticket {
+  margin-top: 0;
+  box-shadow: none;
+}
+.public-attendee-ticket {
+  --public-ticket-inset: var(--ds-space-6);
+  --ep-ink: #1a1915;
+  --ep-muted: #5f5c55;
+  --ep-line: rgb(26 25 21 / 0.1);
+  --ep-soft: rgb(26 25 21 / 0.04);
+  --ds-line-strong: rgb(26 25 21 / 0.18);
+  --ds-fill-2: rgb(26 25 21 / 0.07);
+  position: relative;
+  max-width: 360px;
+  margin: var(--ds-space-2) auto var(--ds-space-6);
+  border-radius: var(--ds-radius-lg);
+  background: #ffffff;
+  color: var(--ep-ink);
+  color-scheme: light;
+  box-shadow:
+    var(--ds-elev-2),
+    0 0 0 1px rgb(26 25 21 / 0.06);
+  animation: ds-rise var(--ds-dur-4) var(--ds-ease-out) both;
+}
+.public-ticket-top {
+  display: flex;
+  gap: var(--ds-space-4);
+  align-items: center;
+  padding: var(--ds-space-5) var(--public-ticket-inset);
+}
+.public-ticket-top img,
+.public-ticket-thumb {
+  flex: none;
+  width: 64px;
+  height: 80px;
+  border-radius: var(--ds-radius-xs);
+  object-fit: contain;
+  background: var(--ep-soft);
+  box-shadow: inset 0 0 0 1px rgb(26 25 21 / 0.06);
+}
+.public-ticket-thumb {
+  display: grid;
+  place-items: center;
+  color: var(--ep-muted);
+}
+.public-ticket-facts {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.public-ticket-facts strong {
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-lg);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-lg);
+  overflow-wrap: anywhere;
+}
+.public-ticket-facts span {
+  color: var(--ep-muted);
+}
+.public-ticket-top > .ep-menu-root {
+  flex: none;
+  align-self: flex-start;
+  margin-inline-end: calc(-1 * var(--ds-space-2));
+}
+.public-ticket-top .ep-menu {
+  left: auto;
+  right: 0;
+}
+/* A plain hairline between the event and its admission. */
+.public-ticket-admission {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-6) var(--public-ticket-inset) var(--ds-space-4);
+  border-top: 1px solid var(--ep-line);
+  container: ticket-admission / inline-size;
+  color: var(--ep-ink);
+}
+/* The QR is the ticket: the largest thing on the pass, on white, with its quiet code row under
+   the guest's name. */
+.public-ticket-admission img,
+.public-ticket-qr-space {
+  display: block;
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
+}
+.public-ticket-code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  justify-self: stretch;
+  min-height: 44px;
+  margin-top: var(--ds-space-1);
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--ep-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ep-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.public-ticket-code-label {
+  flex: 1 1 auto;
+  font-weight: 500;
+}
+.public-ticket-code-value {
+  color: var(--ep-muted);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.public-ticket-code-row > svg {
+  flex: none;
+  color: var(--ep-muted);
+}
+@media (hover: hover) {
+  .public-ticket-code-row:hover :is(.public-ticket-code-value, svg) {
+    color: var(--ep-ink);
+  }
+}
+.public-ticket-code-row:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+  border-radius: var(--ds-radius-sm);
+}
+/* The sheet's paragraph rule (.public-event-rsvp p) would grey the guest's own name. */
+.public-attendee-ticket .public-ticket-who {
+  display: flex;
+  color: var(--ep-ink);
+  justify-content: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0 var(--public-ticket-inset) var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+}
+.public-ticket-admission > .public-ticket-who {
+  padding: var(--ds-space-2) 0 0;
+  font-size: var(--ds-text-md);
+}
+.public-ticket-who span + span {
+  color: var(--ep-muted);
+  font-weight: 400;
+}
+.public-ticket-message {
+  margin: 0;
+  padding: 0 var(--public-ticket-inset) var(--ds-space-4);
+  color: var(--ep-muted);
+  text-align: center;
+  white-space: pre-wrap;
+}
+.public-arrival-guide {
+  container: arrival / inline-size;
+  padding: 0 var(--public-ticket-inset, 0) var(--ds-space-5);
+}
+.public-arrival-guide .ep-location-map {
+  height: 240px;
+  margin: 0 0 var(--ds-space-3);
+}
+/* One group of one width: the ticket's actions split its row evenly, and stack at its full width
+   only where two labels cannot sit side by side (under 300px, so a 390px phone keeps one row in
+   both themes, the dark sheet's inset white pass included). */
+.public-ticket-actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--ds-space-2);
+}
+.public-ticket-actions:has(> :nth-child(3)) {
+  grid-auto-flow: row;
+}
+@container arrival (max-width: 299px) {
+  .public-ticket-actions {
+    grid-auto-flow: row;
+  }
+}
+.public-ticket-actions > .ep-outline {
+  min-width: 0;
+  padding-inline: var(--ds-space-3);
+  border-color: var(--ds-line-strong);
+  white-space: nowrap;
+}
+.public-ticket-actions > .ep-outline > svg {
+  flex: none;
+}
+@media print {
+  .public-event-brand,
+  .public-event-footer,
+  .ep,
+  .ep-sheet-head,
+  .ep-sheet::backdrop,
+  .public-ticket-actions,
+  .public-ticket-top > .ep-menu-root,
+  .public-event-confirmation-note,
+  .public-event-cancel,
+  .public-event-rsvp form {
+    display: none !important;
+  }
+  .public-event-page {
+    color: #18181b !important;
+    background: white !important;
+  }
+  .ep-sheet {
+    position: static !important;
+    max-height: none !important;
+    box-shadow: none !important;
+  }
+  .public-ticket-admission {
+    break-inside: avoid;
+  }
+}
+.public-event-page button.public-event-quiet {
+  text-decoration: none;
+}
+
+.public-order-steps {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  color: var(--invite-muted);
+  font-size: 12px;
+}
+.public-order-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.public-order-steps [aria-current] {
+  color: var(--invite-ink);
+  font-weight: 600;
+}
+.public-order-ticket-types {
+  border-top: 1px solid var(--invite-line);
+}
+.public-order-ticket-type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 66px;
+  gap: 16px;
+  padding: 20px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--invite-line);
+}
+.public-order-ticket-type label {
+  font-weight: 600;
+}
+.public-order-ticket-type p {
+  margin: 6px 0;
+  font-size: 12px;
+}
+.public-order-ticket-type small {
+  color: var(--invite-muted);
+  font-size: 12px;
+}
+.public-order-ticket-type select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+/* A free single ticket's count: its label, then a quiet stepper on the field's right edge. */
+.public-order-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  min-width: 0;
+  margin: calc(-1 * var(--ds-space-2)) 0 var(--ds-space-3);
+  padding: 0;
+  border: 0;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+/* A floated legend joins the row as its label instead of sitting on the fieldset's border. */
+.public-order-quantity > legend {
+  float: left;
+  flex: 1;
+  padding: 0;
+  font-weight: 500;
+}
+.public-order-quantity > output {
+  min-width: var(--ds-space-8);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.public-order-quantity > button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: transparent;
+  color: var(--invite-ink);
+}
+.public-order-quantity > button:hover:not(:disabled) {
+  background: var(--ds-fill-1);
+}
+.public-order-quantity > button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+.public-order-quantity > button:disabled {
+  color: var(--ds-ink-disabled);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .public-order-quantity > button {
+    width: 44px;
+    height: 44px;
+  }
+}
+.public-order-total,
+.public-order-lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+.public-order-total {
+  padding: 20px 0;
+}
+.public-order-lines {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--invite-line);
+  margin-bottom: 20px;
+}
+.public-order-lines > div span {
+  overflow-wrap: anywhere;
+}
+.public-order-lines strong {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--invite-muted);
+}
+.public-order-attendees {
+  border: 0;
+  padding: 0;
+  margin: 20px 0 0;
+  min-width: 0;
+}
+.public-order-attendees legend {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.public-order-attendees:has(> .public-registration-questions:empty) {
+  display: none;
+}
+.public-order-person {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid var(--invite-line);
+}
+.public-order-person h3 {
+  font-size: 12px;
+  color: var(--invite-muted);
+  margin: 0 0 12px;
+  font-weight: 500;
+}
+.public-order-person label {
+  margin: 12px 0 6px;
+}
+.public-order-ticket-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--invite-muted);
+}
+.public-order-ticket-picker select {
+  width: 100%;
+  min-width: 0;
+}
+.public-order-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.public-order-checkout h2:focus {
+  outline: none;
+}
+@media print {
+  .public-order-utilities,
+  .public-order-ticket-picker,
+  .public-order-checkout > button {
+    display: none !important;
+  }
+}
+.public-order-payment {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+}
+.public-order-payment p {
+  margin: 0;
+}
+.public-refund-requests {
+  display: grid;
+  gap: 20px;
+}
+.public-refund-requests:empty {
+  display: none;
+}
+.public-refund-requests article {
+  display: grid;
+  gap: 10px;
+  padding-block: 20px;
+  border-top: 1px solid var(--public-event-border, #d9dbd4);
+}
+.refund-request-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.public-refund-requests h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.refund-request-reply {
+  border-left: 2px solid var(--public-event-border, #d9dbd4);
+  padding-left: 14px;
+}
+.public-order-payment .public-event-primary {
+  text-decoration: none;
+  text-align: center;
+}
+
+.public-event-rsvp .public-event-draft-note {
+  margin: 12px 0;
+  font-size: 12px;
+}
+.public-registration-errors {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--studio-danger-text);
+  border-radius: 10px;
+}
+.public-registration-errors p {
+  margin: 0 0 4px;
+  color: var(--studio-danger-text);
+}
+.public-registration-errors ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.public-registration-errors .public-event-quiet {
+  margin: 0;
+  width: 100%;
+  padding: 8px 0;
+  text-decoration: none;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+.public-event-recovery {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.public-event-recovery form {
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+}
+.public-event-recovery p { margin: 0; }
+.public-event-recovery input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--invite-ink);
+  background: var(--invite-surface);
+  border: 1px solid var(--invite-line);
+  border-radius: 10px;
+  font-size: 16px;
+}

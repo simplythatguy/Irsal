@@ -1,0 +1,489 @@
+/* Create is a sheet that hugs its content: the publish flow's centred 760px sheet over the shared
+   plain dim on desktop, a bottom sheet on phones. Its top stays put while it grows, the poster
+   slot and the rows end on one line, and the action row and composer follow one section gap
+   below. Past the window's height only the body scrolls. */
+.create-event {
+  --create-gap: var(--ds-space-5);
+  --create-close: 36px;
+  --create-row: 52px;
+}
+/* Its width, top and radius are the publish flow's shared sheet (.ds-flow-sheet, app/v2-shell.css). */
+.create-event[data-slot='dialog-content'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--create-gap);
+  overflow: hidden;
+}
+.create-event-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--ds-space-4);
+  flex: none;
+}
+.create-event .create-event-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+/* The × centres on the title's first line. */
+:root .create-event-head > .create-event-close[data-slot='button'] {
+  flex: none;
+  width: var(--create-close);
+  height: var(--create-close);
+  min-width: var(--create-close);
+  margin-block: calc((var(--ds-leading-2xl) - var(--create-close)) / 2);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-ink-2);
+}
+.create-event-body {
+  display: grid;
+  grid-template-columns: calc(6 * var(--create-row) * 4 / 5) minmax(0, 1fr);
+  gap: var(--ds-space-6);
+  align-items: start;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+/* Only a window too short for the sheet scrolls its body; otherwise the poster's light is free. */
+@media (min-width: 641px) and (max-height: 640px) {
+  .create-event-body {
+    overflow-y: auto;
+  }
+}
+/* Values keep to one line so six rows are exactly as tall as the 4:5 poster beside them. */
+.create-event-rows .ds-value-row {
+  min-height: var(--create-row);
+  height: var(--create-row);
+}
+.create-event-rows .ds-value-row-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The poster slot. Empty, it is a quiet typographic placeholder on the neutral fill: the name at
+   the top, the date and place at the foot, and Make poster as its one outlined action on the same
+   left edge. It sits flat and never outweighs the composer or Publish. Neutral in both themes, no
+   hue. A made poster replaces it at the same size and casts its own light. */
+.create-event-cover {
+  --cover-ink: var(--ds-ink);
+  --cover-ink-2: var(--ds-ink-2);
+  --cover-line: var(--ds-line-strong);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ds-space-6) var(--ds-space-5) var(--ds-space-5);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-fill-2);
+  color: var(--cover-ink);
+}
+.create-event-cover:not([data-state='ready']) {
+  overflow: hidden;
+}
+/* One type size for every name, so typing never makes the lettering jump; a long name wraps and
+   then clamps inside the slot. */
+.create-event-cover-name {
+  display: -webkit-box;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--ds-text-xl);
+  font-weight: 700;
+  letter-spacing: var(--ds-track-display);
+  /* Tight, but tall enough that the clamp never clips an ascender. */
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+/* Before there is a name the slot still lays out as a poster, its title in hint ink. */
+.create-event-cover-name[data-empty] {
+  color: var(--ds-ink-3);
+}
+/* The foot: a hairline, then the date and place as a poster prints them. */
+.create-event-cover-meta {
+  display: grid;
+  gap: 2px;
+  align-self: stretch;
+  margin: auto 0 0;
+  padding-top: var(--ds-space-3);
+  border-top: 1px solid var(--cover-line);
+  color: var(--cover-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.create-event-cover-meta > span {
+  overflow-wrap: anywhere;
+}
+.create-event-cover-date {
+  white-space: nowrap;
+  color: var(--cover-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Make poster: the slot's one action, an outlined small button in the poster's own ink. */
+.create-event-make {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  height: 40px;
+  max-width: 100%;
+  margin-top: var(--ds-space-4);
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--cover-line);
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--cover-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-1) var(--ds-ease),
+    border-color var(--ds-dur-1) var(--ds-ease);
+}
+@media (hover: hover) {
+  .create-event-make:not(:disabled):hover {
+    border-color: var(--cover-ink-2);
+    background: var(--ds-fill-1);
+  }
+}
+.create-event-make:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 2px;
+}
+.create-event-make:disabled {
+  cursor: default;
+}
+.create-event-cover[data-state='failed'] .create-event-make {
+  height: auto;
+  min-height: 40px;
+  padding-block: var(--ds-space-1);
+  white-space: normal;
+}
+.create-event-cover[data-state='ready'] {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: ds-rise var(--ds-dur-5) var(--ds-ease-out);
+}
+.create-event-cover-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: contain;
+  box-shadow: var(--ds-edge);
+}
+
+/* Posters to choose from widen the poster column so the pair stays large beside the rows. */
+.create-event-body {
+  transition: grid-template-columns var(--ds-dur-4) var(--ds-ease-out);
+}
+@media (min-width: 641px) {
+  .create-event-body:has(> .create-event-cover[data-state='choices']) {
+    grid-template-columns: 52% minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .create-event-body {
+    transition: none;
+  }
+}
+/* Posters to choose from share the slot: one row of frames on the rows' top edge. */
+.create-event-cover[data-state='choices'] {
+  aspect-ratio: auto;
+  justify-content: flex-start;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* The send button's spinner already shows the assistant at work, so "Filling in" is only announced;
+   on phones it would also push the last row out of view. */
+.create-event-filled[data-running] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The action row: what Irsal just filled on the left, Publish on the right edge, in line with
+   the rows' chevrons. */
+.create-event-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-4);
+  flex: none;
+  min-height: 40px;
+}
+.create-event-filled,
+.create-event-error {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-align: left;
+  text-wrap: pretty;
+}
+.create-event-filled {
+  color: var(--ds-ink-2);
+  animation: ds-fade var(--ds-dur-3) var(--ds-ease-out);
+}
+.create-event-reason {
+  color: var(--ds-ink-2);
+}
+.create-event-error {
+  color: var(--studio-danger-text);
+}
+.create-event-filled > :is([data-slot='spinner'], svg) {
+  display: inline-block;
+  margin-right: var(--ds-space-2);
+  vertical-align: -3px;
+}
+.create-event-primary {
+  flex: none;
+  background: var(--studio-brand-fill);
+  color: var(--studio-brand-foreground);
+}
+.create-event-primary:not(:disabled):hover,
+.create-event-send[data-ready]:hover {
+  background: var(--brand-hover);
+}
+
+/* The composer: the shared 52px pill (app/v2-shell.css), at the sheet's full inner width. */
+.create-event-field {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 0;
+  transition:
+    border-color var(--ds-dur-2) var(--ds-ease),
+    box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.create-event-field textarea {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-height: var(--ds-composer-action);
+  max-height: 180px;
+  padding: calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2) var(--ds-space-1) calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2) var(--ds-space-3);
+  field-sizing: content;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ds-ink);
+  caret-color: var(--studio-brand);
+  font: inherit;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+  letter-spacing: var(--ds-track-md);
+}
+.create-event-field-actions {
+  display: flex;
+  gap: var(--ds-space-1);
+}
+.create-event-send[data-ready] {
+  background: var(--studio-brand-fill);
+  color: var(--studio-brand-foreground);
+}
+.create-event[data-slot='dialog-content'] .create-event-send:not([data-ready]) {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-3);
+  opacity: 1;
+}
+
+/* The organization step and the published card sit centred in the same sheet. */
+.create-event[data-card] .create-event-head {
+  margin-bottom: calc(-1 * var(--create-gap) - var(--create-close));
+}
+.create-event-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(400px, 100%);
+  min-width: 0;
+  margin: 0 auto;
+  justify-items: center;
+  gap: var(--ds-space-3);
+  text-align: center;
+  padding: var(--ds-space-10) 0 var(--ds-space-4);
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.create-event .create-event-card-title {
+  padding-inline: 0;
+  font-size: var(--ds-text-2xl);
+  line-height: var(--ds-leading-2xl);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-xl);
+}
+.create-event-card p {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+}
+.create-event-card input {
+  max-width: 360px;
+}
+/* The published poster casts its own light, and the title starts past the light's reach. */
+.create-event-success-art {
+  position: relative;
+  display: block;
+  margin-bottom: var(--ds-space-8);
+  border-radius: var(--ds-radius-md);
+}
+.create-event-success-poster {
+  display: block;
+  max-width: 200px;
+  max-height: 250px;
+  border-radius: var(--ds-radius-md);
+  object-fit: contain;
+  box-shadow: var(--ds-edge);
+  animation: create-event-lift var(--ds-dur-5) var(--ds-ease-out) both;
+}
+@keyframes create-event-lift {
+  from {
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.create-event-success-art > .create-event-success-tick {
+  --success-check-delay: var(--ds-dur-3);
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  border-radius: var(--ds-radius-full);
+  box-shadow: 0 0 0 4px var(--ds-surface);
+}
+.create-event-success-art > .create-event-success-tick:only-child {
+  position: static;
+  box-shadow: none;
+}
+/* Full width at every size, like You're in and the publish review's card. */
+.create-event-success .create-event-actions {
+  justify-self: stretch;
+  margin-top: var(--ds-space-3);
+}
+.create-event-success .create-event-actions > * {
+  flex: 1;
+}
+.create-event-card .create-event-error {
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .create-event-success-poster,
+  .create-event-cover[data-state='ready'],
+  .create-event-filled {
+    animation: none;
+  }
+}
+[data-reduce-motion='true'] :is(.create-event-success-poster, .create-event-cover[data-state='ready'], .create-event-filled) {
+  animation: none;
+}
+
+/* Phones: a full-height bottom sheet. The head stays at the top, the body scrolls, and the
+   action row and composer stay at the bottom above the home indicator. */
+@media (max-width: 640px) {
+  .create-event {
+    --create-close: 44px;
+    --create-row: 56px;
+  }
+  /* A bottom sheet that hugs its content and grows upward, so no dead band opens above the
+     action row; past the window's height only the body scrolls. */
+  .create-event[data-slot='dialog-content'] {
+    inset: auto 0 0;
+    translate: none;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - env(safe-area-inset-top) - var(--ds-space-3));
+    padding: var(--ds-space-5) var(--ds-gutter) calc(env(safe-area-inset-bottom) + var(--ds-space-4));
+    border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  }
+  .create-event .create-event-name {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+  :root .create-event-head > .create-event-close[data-slot='button'] {
+    margin-block: calc((var(--ds-leading-xl) - var(--create-close)) / 2);
+    margin-right: calc(-1 * var(--ds-space-3));
+  }
+  /* Rows keep their content's height when the sheet runs short, so the body scrolls rather than
+     letting the poster slot (which clips its own overflow) slide over the rows. */
+  .create-event-body {
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: var(--ds-space-5);
+    overflow-y: auto;
+  }
+  .create-event-body > .create-event-cover {
+    width: 168px;
+    justify-self: center;
+  }
+  .create-event-cover-name {
+    font-size: var(--ds-text-lg);
+  }
+  .create-event-body > .create-event-cover:not([data-state='ready']) {
+    padding: var(--ds-space-4);
+  }
+  /* Posters to choose from take the column's width so each stays large enough to judge. */
+  .create-event-body > .create-event-cover[data-state='choices'] {
+    width: 100%;
+    aspect-ratio: auto;
+    padding: 0;
+  }
+  .create-event-make {
+    height: 44px;
+    margin-top: var(--ds-space-3);
+  }
+  /* One group, one width: Publish spans the column above the composer, and what it still needs
+     sits on its own line above it, as in the publish review's footer. */
+  .create-event-body ~ .create-event-actions {
+    flex-wrap: wrap;
+    row-gap: var(--ds-space-3);
+  }
+  .create-event-body ~ .create-event-actions > :is(.create-event-filled, .create-event-error) {
+    flex: 1 0 100%;
+  }
+  /* The line keeps its height when it has nothing to say, so the sheet holds its top while
+     Create fills it. */
+  .create-event-body ~ .create-event-actions > .create-event-filled {
+    min-height: var(--ds-leading-sm);
+  }
+  .create-event-body ~ .create-event-actions > .create-event-primary {
+    flex: 1 1 100%;
+  }
+  .create-event-actions > [data-slot='button'] {
+    min-height: 44px;
+  }
+  /* Like the host composer, the resting field stays one line even when its hint is cut. */
+  .create-event-field textarea:placeholder-shown {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .create-event-success .create-event-actions > * {
+    min-height: 44px;
+  }
+}

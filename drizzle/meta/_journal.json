@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1788844907541,
+      "tag": "0000_silly_phantom_reporter",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1788994507384,
+      "tag": "0001_violet_piledriver",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1789258004942,
+      "tag": "0002_lowly_brother_voodoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1789265418563,
+      "tag": "0003_nebulous_scarecrow",
+      "breakpoints": true
+    }
+  ]
+}

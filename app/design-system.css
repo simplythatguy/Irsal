@@ -1,0 +1,37 @@
+/* Studio surface roles, aliased to the v2 tokens in app/tokens.css.
+   Irsal blue remains the single action accent. */
+:root,
+.dark {
+  --design-canvas: var(--ds-surface);
+  --design-navigation: var(--ds-chrome);
+  --design-navigation-hover: var(--ds-fill-2);
+  --design-navigation-selected: var(--ds-fill-3);
+  --design-navigation-muted: var(--ds-ink-2);
+  --design-surface: var(--ds-fill-1);
+  --design-soft: var(--ds-surface);
+  --design-raised: var(--ds-raised);
+  --design-selected: var(--ds-fill-2);
+  --design-ink: var(--ds-ink);
+  --design-muted: var(--ds-ink-2);
+  --design-line: var(--ds-line);
+  --design-input: var(--ds-line-strong);
+  --design-success: var(--ds-success);
+  --design-edge: var(--ds-surface);
+  --studio-hairline: var(--ds-line-strong);
+}
+
+/* One person row across Guests, Invite and Contacts: beside a 40px face, the
+   name at 16px and its detail (email or relationship) at 14px. */
+.ds-person-name {
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+}
+.ds-person-detail {
+  overflow: hidden;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

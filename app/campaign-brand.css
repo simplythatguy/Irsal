@@ -1,0 +1,291 @@
+.campaign-dialog {
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  overflow: hidden;
+}
+.campaign-dialog form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.campaign-form-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.campaign-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.campaign-dialog .dialog-actions {
+  flex-shrink: 0;
+}
+.campaign-brand-fields {
+  border: 0;
+  margin: 20px 0;
+  padding: 0;
+  min-width: 0;
+}
+.campaign-brand-fields legend {
+  font-size: var(--studio-text);
+  font-weight: 600;
+}
+.campaign-brand-fields > p,
+.campaign-brand-fields > small {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.campaign-brand-fields > .campaign-brand-error {
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.campaign-palette {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 16px 0;
+}
+.campaign-palette > span {
+  font-size: 12px;
+}
+.campaign-color-list,
+.campaign-logo-uploads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.campaign-logo-section .campaign-logo-uploads {
+  padding: 4px;
+  margin: -4px;
+  margin-left: 0;
+}
+.campaign-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 999px;
+}
+.campaign-color input[type='color'] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.campaign-color input:not([type='color']) {
+  width: 78px;
+  min-width: 0;
+  border: 0;
+  padding: 3px;
+  font:
+    12px ui-monospace,
+    monospace;
+  background: transparent;
+  color: inherit;
+}
+.campaign-color button,
+.campaign-logos button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--muted-foreground);
+}
+.campaign-upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--studio-control-radius);
+  min-height: 40px;
+  font-size: var(--studio-text);
+  cursor: pointer;
+  overflow: hidden;
+}
+.campaign-upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.campaign-upload:focus-within {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 2px;
+}
+.campaign-brand-fields:disabled {
+  opacity: 0.55;
+}
+.campaign-logos {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.campaign-logos > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px;
+}
+.campaign-logos img {
+  object-fit: contain;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #212121 50%, #fff 50%);
+}
+.campaign-logos span {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.campaign-logos small {
+  display: block;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.campaign-logo-usage {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+}
+.campaign-logo-usage:focus-visible {
+  outline: 0;
+  border-bottom-color: var(--studio-brand-text);
+}
+.image-chat-dock[data-clarifying] {
+  display: flex;
+  flex-direction: column;
+  max-height: min(510px, calc(100% - 120px));
+}
+:root .image-chat-composer[hidden] {
+  display: none;
+}
+.image-chat-brand-question {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.brand-question-heading > span {
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.brand-question-panel {
+  padding: 2px;
+  animation: brand-question-arrive 180ms var(--studio-ease);
+}
+.brand-question-panel header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding-left: 12px;
+}
+.brand-question-heading {
+  min-width: 0;
+}
+.brand-question-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.brand-question-panel h2 {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.brand-question-options {
+  display: grid;
+  gap: 2px;
+}
+.brand-question-choice {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: normal;
+  text-align: left;
+}
+.brand-question-choice:hover {
+  color: var(--studio-brand-text);
+  background: color-mix(in srgb, var(--studio-brand) 6%, transparent);
+}
+.brand-question-choice:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: -2px;
+}
+.brand-question-choice small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+@keyframes brand-question-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-question-panel {
+    animation: none;
+  }
+}
+@media (pointer: coarse) {
+  .image-chat-dock[data-clarifying] {
+    max-height: min(65%, 480px);
+  }
+  .brand-question-choice {
+    min-height: 44px;
+  }
+  .brand-question-panel header [data-slot='button'] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .campaign-color button,
+  .campaign-logos button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .campaign-upload {
+    min-height: 44px;
+  }
+}

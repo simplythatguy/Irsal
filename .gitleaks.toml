@@ -1,0 +1,21 @@
+# Secret scanning for CI and pre-publish history scans. Allowlists stay narrow:
+# each one matches a known non-secret value shape, never a whole path.
+title = "Irsal gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 file hashes recorded in evidence manifests"
+# Path-scoped: a generated cookie password has the same shape elsewhere.
+condition = "AND"
+paths = ['''^docs/.+\.json$''']
+regexes = ['''^[0-9a-f]{64}$''']
+
+[[allowlists]]
+description = "Versioned browser storage key names"
+regexes = ['''^irsal\.[a-z0-9.-]+\.v[0-9]+$''']
+
+[[allowlists]]
+description = "Placeholder credentials in test fixtures"
+regexes = ['''^fixture[a-z0-9-]*$''', '''^test-only-[a-z0-9-]+$''']

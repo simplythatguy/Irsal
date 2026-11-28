@@ -1,0 +1,312 @@
+.status {
+  margin: var(--ds-space-1) 0 0;
+  color: var(--ds-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  display: inline-block;
+  animation: climb 240ms var(--studio-ease, ease-out);
+}
+@keyframes climb {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.composer {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+/* "To" is a value row: the label at left, the chosen audience as its value. */
+/* The message is a document, as Notes is: no box at reading size, so the composer below stays the
+   one writing box on screen. Its first line sits 8px into the field, 32px under the notice. */
+.text:global([data-slot='textarea']) {
+  min-height: 200px;
+  padding: var(--ds-space-2) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  resize: none;
+  field-sizing: content;
+  font-size: var(--ds-text-md);
+  line-height: 1.7;
+}
+.text:global([data-slot='textarea'])::placeholder {
+  color: var(--ds-ink-3);
+}
+.text:global([data-slot='textarea']):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.error {
+  margin: 0;
+}
+/* "Email · Off": one value row, one group gap above the tool it blocks. Its
+   popover says why and offers what still reaches people. */
+.blocked {
+  margin-bottom: var(--ds-space-6);
+}
+/* A tool form already spaces its children. */
+:global(.v2m-form) > .blocked {
+  margin-bottom: 0;
+}
+.offPopup {
+  gap: var(--ds-space-3);
+  width: 300px;
+  border-radius: var(--ds-radius-md);
+}
+.offPopup > p {
+  margin: 0;
+  color: var(--ds-ink-2);
+  line-height: var(--ds-leading-sm);
+  text-wrap: pretty;
+}
+.offAction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  align-self: flex-start;
+  min-height: 36px;
+  margin-inline: calc(-1 * var(--ds-space-2));
+  padding: 0 var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.offAction:hover {
+  background: var(--ds-fill-1);
+}
+.offAction:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .offAction {
+    min-height: 44px;
+  }
+}
+.error {
+  color: var(--studio-danger-text);
+}
+.muted {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+}
+.history {
+  display: grid;
+  margin: var(--ds-space-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  display: grid;
+  gap: 2px;
+  padding: var(--ds-space-3) 0;
+}
+.history li + li {
+  border-top: 1px solid var(--ds-line);
+}
+.excerpt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.people {
+  display: grid;
+  margin: 0 calc(-1 * var(--ds-space-3));
+  padding: 0;
+  list-style: none;
+}
+.people:empty {
+  display: none;
+}
+.person {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+label.person,
+button.person {
+  cursor: pointer;
+}
+/* One selection: a chosen person takes weight 600 and an ink check, never a filled well. */
+.person[data-on] .who > span:first-child {
+  font-weight: 600;
+}
+@media (hover: hover) {
+  label.person:hover,
+  button.person:hover {
+    background: var(--ds-fill-1);
+  }
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+}
+button.person:focus-visible,
+label.person:has(input:focus-visible) {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+.hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: auto;
+  border: 1.5px solid var(--ds-ink-3);
+  border-radius: var(--ds-radius-full);
+  color: var(--ds-ink-2);
+  transition:
+    background-color var(--ds-dur-1) var(--ds-ease),
+    border-color var(--ds-dur-1) var(--ds-ease);
+}
+.person[data-on] .mark {
+  border-color: var(--ds-ink);
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+}
+/* The shared person row: a 40px face, the name at 16px, its detail at 14px. */
+.who {
+  display: grid;
+  flex: 1;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+.who > span:first-child {
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+}
+.who > .muted {
+  font-size: var(--ds-text-sm);
+}
+.who > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.invited .who > span:first-child {
+  color: var(--ds-ink-2);
+}
+
+.review:global([data-slot='dialog-content']) {
+  max-width: min(480px, calc(100% - 2rem));
+}
+.reviewMessage {
+  max-height: min(200px, 28vh);
+  margin: 0;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.reviewLine {
+  margin: -12px 0 0;
+  color: var(--ds-ink-2);
+}
+.reviewPeople {
+  max-height: min(280px, 34vh);
+  margin-inline: -24px;
+  padding-inline: 24px;
+  overflow-y: auto;
+  border-block: 1px solid var(--ds-line);
+}
+.reviewPeople ul {
+  display: grid;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+.reviewPeople li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 6px 0;
+}
+.reviewPeople li > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.reviewPeople li > span:last-child:not(:first-child) {
+  flex: 0 1 auto;
+  text-align: right;
+}
+.excluded > span:first-child {
+  color: var(--ds-ink-2);
+  text-decoration: line-through;
+}
+.reviewActions {
+  gap: 8px;
+}
+/* The review's one button is its send; Cancel is quiet text, like Skip and Schedule in Share. */
+:global(:root) .reviewActions .quiet:global([data-slot='button']),
+:global(:root) .reviewActions .quiet:global([data-slot='button']):is(:hover, :focus-visible):not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+}
+:global(:root) .reviewActions .quiet:global([data-slot='button']) {
+  color: var(--ds-ink-2);
+}
+:global(:root) .reviewActions .quiet:global([data-slot='button']):is(:hover, :focus-visible):not(:disabled) {
+  color: var(--ds-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .count {
+    animation: none;
+  }
+}
+:global([data-reduce-motion='true']) .count {
+  animation: none;
+}
+@media (max-width: 640px) {
+  .reviewActions :global([data-slot='button']) {
+    min-height: 44px;
+  }
+}
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+.source {
+  flex: none;
+  margin-left: auto;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+}

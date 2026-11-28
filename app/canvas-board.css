@@ -1,0 +1,180 @@
+.board-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: none;
+  overscroll-behavior: contain;
+  background-image: radial-gradient(#c7c1ba 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  outline: none;
+}
+.board-viewport:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--brand-border);
+}
+.board-viewport[data-hand] {
+  cursor: grab;
+}
+.board-viewport[data-panning] {
+  cursor: grabbing;
+  user-select: none;
+}
+/* Match the sidebar overflow edge, fading posters into the composer surface. */
+.board-viewport::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: min(var(--board-clearance-bottom, 144px), 35%);
+  pointer-events: none;
+  background: linear-gradient(to bottom, #f5f3ef00, #f5f3ef 88%);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  mask-image: linear-gradient(to bottom, transparent, #000 85%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 85%);
+}
+.zen-design[data-board] > .zen-canvas {
+  min-height: 0;
+  padding: 0;
+}
+@keyframes board-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes board-chat-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes board-breathe {
+  50% {
+    opacity: 0.45;
+    transform: translateY(-4px) rotate(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zen-design[data-board] > .zen-canvas-toolbar {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-reduce-motion='true'] .zen-design[data-board] > .zen-canvas-toolbar {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Only the center stage participates; the surrounding navigation stays still. */
+.zen-design > .zen-canvas {
+  view-transition-name: irsal-stage;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-group(irsal-composer) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(irsal-stage) {
+  animation: board-stage-out 260ms ease both;
+}
+::view-transition-new(irsal-stage) {
+  animation: board-arrive 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-old(irsal-composer) {
+  animation: board-stage-out 240ms ease both;
+}
+::view-transition-new(irsal-composer) {
+  animation: board-chat-in 360ms ease 100ms both;
+}
+@keyframes board-stage-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Fullscreen presents the selected complete poster on the current theme. */
+.poster-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: transparent;
+  transition: background-color 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.poster-fullscreen[data-shown] {
+  background: var(--background);
+}
+.poster-fullscreen::backdrop {
+  background: var(--background);
+}
+.poster-fullscreen-frame {
+  position: absolute;
+  transform-origin: center;
+  transition:
+    left 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.poster-fullscreen-frame > .poster-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.poster-fullscreen-close {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(24px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--foreground);
+  background: transparent;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    background-color 160ms ease;
+}
+.poster-fullscreen[data-shown] .poster-fullscreen-close {
+  opacity: 1;
+}
+.poster-fullscreen-close:hover {
+  background: var(--muted);
+}
+.poster-fullscreen-close:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 4px;
+}
+[data-reduce-motion='true']
+  :is(.poster-fullscreen-frame, .poster-fullscreen-close),
+.poster-fullscreen[data-reduce-motion='true'] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-fullscreen,
+  .poster-fullscreen-frame,
+  .poster-fullscreen-close {
+    transition: none;
+  }
+}

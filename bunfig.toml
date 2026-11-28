@@ -1,0 +1,3 @@
+[test]
+root = "./tests"
+preload = ["./scripts/bun-test-preload.mjs"]

@@ -1,0 +1,168 @@
+@media (max-width: 640px) {
+  .event-shell .event-current-title {
+    font-size: var(--studio-text);
+  }
+  .event-shell .event-composer-container {
+    margin-top: auto;
+    padding: 6px max(10px, env(safe-area-inset-right, 0px)) 8px
+      max(10px, env(safe-area-inset-left, 0px));
+  }
+  .event-shell[data-keyboard-open] .event-composer-container,
+  .event-workspace[data-screen='overview'] .event-composer-container {
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Phone rhythm. Screens share one inset, one compact heading row and
+   edge-to-edge scrolling strips instead of shrinking the desktop layout. */
+@media (max-width: 640px) {
+  :root .event-shell {
+    --phone-inset: var(--ds-gutter);
+  }
+  :root
+    .event-shell
+    :is(.event-product, .event-monitoring, .event-settings, .event-home) {
+    padding: 16px var(--phone-inset) 32px;
+  }
+  :root
+    .event-shell
+    :is(
+      .event-product-heading,
+      .event-monitoring-heading,
+      .event-settings > .page-heading,
+      .event-home > .page-heading
+    ) {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  :root .event-shell .event-monitoring-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  :root .event-shell .event-monitoring-heading > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Subview tabs and filters run to the screen edges and scroll there,
+     so the selected pill, not a divider, marks the current view. */
+  :root
+    .event-shell
+    :is(
+      .event-product-tabs,
+      .event-monitoring > [data-slot='tabs'] > [data-slot='tabs-list'],
+      .event-settings .settings-tab-list,
+      .event-product .event-filter-row
+    ) {
+    width: auto;
+    max-width: none;
+    height: auto;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-inline: calc(var(--phone-inset) * -1);
+    padding: 0 var(--phone-inset);
+    border-bottom: 0;
+    border-radius: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--phone-inset);
+    scrollbar-width: none;
+  }
+  :root
+    .event-shell
+    :is(
+      .event-product-tabs,
+      .event-monitoring > [data-slot='tabs'] > [data-slot='tabs-list'],
+      .event-settings .settings-tab-list
+    ) {
+    margin-bottom: 20px;
+  }
+  :root
+    .event-shell
+    :is(
+      .event-product-tabs,
+      .event-monitoring > [data-slot='tabs'] > [data-slot='tabs-list'],
+      .event-settings .settings-tab-list
+    )
+    > :is(button, [data-slot='tabs-trigger']) {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+
+  /* Sections are separated by space; headings keep their actions. */
+  :root .event-shell .event-product-section > header {
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* Run of show: a compact clock column leaves room for the item. */
+  :root .event-shell .event-agenda-row {
+    grid-template-columns: 44px 12px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+
+  /* The resting composer stays one line even when its hint is truncated. */
+  :root .event-shell .event-composer textarea:placeholder-shown {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* Kanban columns fill the screen and snap; the next column shows only its edge, the
+     width of the gap, never a clipped word. */
+  :root .event-shell .event-task-board {
+    grid-template-columns: repeat(
+      3,
+      calc(100vw - var(--phone-inset) - 2 * var(--ds-space-3))
+    );
+    gap: var(--ds-space-3);
+    max-width: none;
+    margin: 0 calc(var(--phone-inset) * -1) 0;
+    padding: 0 var(--phone-inset);
+    scroll-padding-inline: var(--phone-inset);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Task cards keep their menu in the corner instead of a separate row. */
+  :root .event-shell .event-task-card {
+    position: relative;
+    padding: var(--ds-space-3) var(--ds-space-4) var(--ds-space-4);
+  }
+  :root .event-shell .event-task-card-top {
+    min-height: 20px;
+    margin: 0 0 4px;
+  }
+  /* The title sizes to its text; padding keeps a 44px+ tap area. */
+  :root .event-shell .event-task-card-title {
+    min-height: 0;
+    margin-block: -12px;
+    padding-block: 12px;
+  }
+  :root .event-shell .event-task-card-meta {
+    margin-top: 10px;
+  }
+
+  /* Monitoring posts: notes stay close to the list; metrics align in thirds. */
+  :root .event-shell .event-monitoring-posts {
+    gap: 12px;
+    padding-top: 0;
+  }
+  :root .event-shell .event-monitoring-posts > .social-sandbox {
+    margin-bottom: 0;
+  }
+  :root .event-shell .event-post-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

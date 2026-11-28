@@ -1,0 +1,93 @@
+/* Totals read as results: large tabular numerals over a quiet label. */
+.reportLead {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-6);
+}
+.reportLead > p {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-lg);
+  font-weight: 500;
+  line-height: var(--ds-leading-4xl);
+  font-variant-numeric: tabular-nums;
+}
+.reportLead > p > :first-child {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-4xl);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-display);
+}
+@media (max-width: 640px) {
+  .reportLead > p > :first-child {
+    font-size: var(--ds-text-3xl);
+  }
+}
+.reportLead > small {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  font-variant-numeric: tabular-nums;
+}
+.dailyChart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dailyChart rect {
+  fill: var(--studio-brand-fill);
+  transition: fill var(--ds-dur-2) var(--ds-ease);
+}
+.dailyChart rect:hover {
+  fill: var(--brand-hover);
+}
+.guestRow:global(.event-guest-row) {
+  grid-template-columns: minmax(130px, 1fr) 50px 100px minmax(130px, 170px);
+}
+.partyAction:global([data-slot='button']) {
+  white-space: normal;
+  height: auto;
+  min-height: 36px;
+  padding-block: 8px;
+  text-align: center;
+}
+.agendaRow:global(.event-agenda-row) {
+  grid-template-columns: 90px 24px minmax(0, 1fr) 36px;
+}
+@media (max-width: 700px) {
+  .guestRow:global(.event-guest-row) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .guestRow:global(.event-table-heading) {
+    display: none;
+  }
+  .guestRow :global(.event-guest-name) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .guestRow :global(.event-guest-party) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .guestRow :global(.event-status-chip) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .guestRow .partyAction {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 44px;
+    max-width: 160px;
+  }
+  .agendaRow:global(.event-agenda-row) {
+    grid-template-columns: 70px 8px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+}
+.reportPostMeta {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small, 12px);
+  font-weight: 400;
+}

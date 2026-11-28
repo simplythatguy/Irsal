@@ -1,0 +1,13 @@
+{
+  "name": "Irsal",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/bun:1": {}
+  },
+  "postCreateCommand": "bun install --frozen-lockfile",
+  "forwardPorts": [3100],
+  "portsAttributes": {
+    "3100": { "label": "Irsal (offline)", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": "echo 'Run npm run dev:offline, then open http://localhost:3100/#studio'"
+}

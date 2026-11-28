@@ -1,0 +1,1 @@
+ALTER TABLE `studio_users` ADD `avatar_key` text;

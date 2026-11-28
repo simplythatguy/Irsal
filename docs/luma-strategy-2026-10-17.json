@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-17",
+  "thesis": "Irsal’s best opening is helping a small team prepare, create, promote and run the event with less repeated work. Luma already makes invitations and community events easy. Match that guest experience, then demonstrate a better complete host workflow.",
+  "initialAudienceHypothesis": "Recurring clubs, community workshops and small event teams that need preparation and promotion in addition to a registration page. This is a proposed entry segment, not validated market evidence.",
+  "matrix": [
+    {
+      "id": "L01",
+      "feature": "First usable event and organizer access",
+      "position": "Match first",
+      "priority": "P0",
+      "wow": 1,
+      "luma": "Self-serve creation on web and mobile, with a free event product.",
+      "irsal": "Studio remains restricted to two seeded verified accounts. The public site currently routes prospects to contact.",
+      "action": "Decide the approved customer-access model, then make the first private event available with minimal setup. Preserve blank Chat and sensible organization defaults.",
+      "limit": "A host cannot switch to a product they cannot access. Access expansion is a policy decision, not an authorized change in this research.",
+      "irsalIds": [
+        "F136",
+        "X024"
+      ],
+      "sourceIds": [
+        "LUM1",
+        "LP01"
+      ],
+      "sourceCitations": [
+        "lib/auth.ts:69",
+        "components/studio/event-settings.tsx:135",
+        "lib/account-deletion.ts:6",
+        "components/studio/event-page-qr.tsx:17",
+        "components/studio/event-page-qr.tsx:28",
+        "lib/event-page-qr.ts:1",
+        "AGENTS.md:107"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L02",
+      "feature": "Guest registration on a phone",
+      "position": "Match first",
+      "priority": "P0",
+      "wow": 1,
+      "luma": "A compact guest registration flow with tickets, capacity and configurable questions.",
+      "irsal": "Native registration and individual admission records exist locally. Current phone, accessibility and deployed acceptance remain separate.",
+      "action": "Make the invitation-to-confirmation path fast, autofill-friendly and recoverable. Ask only questions needed for this guest.",
+      "limit": "Strong planning cannot compensate for a guest failing to register.",
+      "irsalIds": [
+        "F024",
+        "F049",
+        "F056",
+        "X023"
+      ],
+      "sourceIds": [
+        "LP01",
+        "LUM1"
+      ],
+      "sourceCitations": [
+        "lib/event-ticketing.ts:8",
+        "lib/event-ticketing.ts:72",
+        "lib/event-money.ts:4",
+        "lib/event-ticketing-store.ts:55",
+        "lib/event-ticketing.ts:48",
+        "lib/event-ticketing.ts:241",
+        "components/events/registration-questions.tsx:1",
+        "components/events/order-checkout.tsx:1",
+        "lib/event-order-store.ts:128",
+        "lib/registration-draft.ts:4",
+        "lib/registration-draft.ts:33",
+        "components/events/order-checkout.tsx:351",
+        "components/studio/studio-switcher.tsx:19",
+        "components/studio/event-settings.tsx:135",
+        "components/studio/date-field.tsx:1",
+        "lib/read-cache.ts:15",
+        "components/studio/screen-modules.ts:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L03",
+      "feature": "Confirmation, reminder and recovery email",
+      "position": "Match first",
+      "priority": "P0",
+      "wow": 1,
+      "luma": "Confirmations, reminders and guest communication are documented parts of the product.",
+      "irsal": "Transactional outbox, reviewed messages and recovery are present, but sending is disabled until verified provider setup and acceptance.",
+      "action": "Finish sender verification, real receipt recovery and truthful delivery states before inviting public hosts to depend on native registration.",
+      "limit": "This is a dependency of trust, not a WOW feature. Provider acceptance is distinct from inbox delivery.",
+      "irsalIds": [
+        "F060",
+        "F071",
+        "F127",
+        "N010"
+      ],
+      "sourceIds": [
+        "LP10",
+        "LUM1",
+        "LD11",
+        "LD13"
+      ],
+      "sourceCitations": [
+        "lib/email-provider.ts:21",
+        "lib/event-communications.ts:12",
+        "lib/event-communication-store.ts:388",
+        "lib/event-communication-store.ts:527",
+        "lib/event-email-dispatcher.ts:46",
+        "components/events/ticket-recovery.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L04",
+      "feature": "SMS, push and urgent guest updates",
+      "position": "Luma ahead",
+      "priority": "P1",
+      "wow": 2,
+      "luma": "Guest updates can use email, SMS and push with channel and recipient conditions.",
+      "irsal": "Attendee SMS/push delivery is not established. Owned eligible WhatsApp social messaging is a different workflow.",
+      "action": "Prioritize reviewed changed-time and arrival messages to an exact eligible segment, with consent, opt-outs and honest channel status.",
+      "limit": "Important for community and day-of use. Do not imply every guest receives every channel.",
+      "irsalIds": [
+        "N017",
+        "F100",
+        "F102"
+      ],
+      "sourceIds": [
+        "LUM1",
+        "LP10",
+        "LD09",
+        "LD10"
+      ],
+      "sourceCitations": [
+        "lib/event-communications.ts:12",
+        "lib/event-engagement.ts:42",
+        "lib/social-contract.ts:1",
+        "lib/email-provider.ts:21",
+        "lib/event-communication-store.ts:388",
+        "lib/event-communication-store.ts:527",
+        "lib/event-email-dispatcher.ts:46",
+        "components/events/ticket-recovery.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L05",
+      "feature": "Paid tickets, refunds and payout readiness",
+      "position": "Match first",
+      "priority": "P0",
+      "wow": 1,
+      "luma": "Paid ticketing, eligible payment methods and the organizer payment journey are documented.",
+      "irsal": "Stripe account/checkout/refund code exists, with real provider acceptance and required seller/tax behavior still open.",
+      "action": "Complete the original-account paid journey and accurate receipts before enabling real sales. Keep free events available independently.",
+      "limit": "A paid organizer needs the money path to work before evaluating additional features.",
+      "irsalIds": [
+        "F081",
+        "F086",
+        "F090",
+        "F084"
+      ],
+      "sourceIds": [
+        "LUM1",
+        "LD19",
+        "LD21"
+      ],
+      "sourceCitations": [
+        "lib/stripe-payments.ts:9",
+        "lib/event-payment-store.ts:45",
+        "lib/event-payment-store.ts:113",
+        "lib/event-payment-store.ts:576",
+        "components/studio/organizer-payments.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L06",
+      "feature": "Staff access and privacy at the door",
+      "position": "Build an advantage",
+      "priority": "P1",
+      "wow": 3,
+      "luma": "Plus has check-in staff and scan modes. Staff can see contact, payment and registration-answer fields; the document says these fields cannot be hidden.",
+      "irsal": "Named teams group the owner’s work. They do not provide staff identities or scoped shared access.",
+      "action": "After an approved access-policy change, give volunteers event-scoped access to the minimum necessary guest fields, with revocation and exact admission review.",
+      "limit": "This is a specific documented opening for privacy-conscious hosts. It is planned work, not a present Irsal win.",
+      "irsalIds": [
+        "F138",
+        "F139",
+        "F075"
+      ],
+      "sourceIds": [
+        "LP04",
+        "LD24"
+      ],
+      "sourceCitations": [
+        "components/studio/organization-manager.tsx:344",
+        "components/studio/event-navigation.tsx:299",
+        "lib/event-workspace.ts:1",
+        "components/studio/ticket-scanner.tsx:14",
+        "components/studio/ticket-scanner.tsx:94",
+        "lib/event-ticketing-store.ts:181",
+        "components/studio/event-guests.tsx:480"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L07",
+      "feature": "Public QR, tickets and reliable admission",
+      "position": "Match first",
+      "priority": "P0",
+      "wow": 1,
+      "luma": "Event-link QR and phone admission scanning are documented. Standard and express modes already exist.",
+      "irsal": "Admission QR and explicit lookup/admission exist. The selected public RSVP QR artwork has a declared standard-decoding blocker; offline admission is absent.",
+      "action": "Fix public QR compatibility through an approved design decision and prove real phone scanning. Design any offline sync with explicit conflict handling.",
+      "limit": "Keep public registration QR, private management capabilities and admission codes separate. Offline ticket display does not prove offline scanner validation.",
+      "irsalIds": [
+        "N003",
+        "F073",
+        "F075",
+        "F079"
+      ],
+      "sourceIds": [
+        "LP04",
+        "LP12"
+      ],
+      "sourceCitations": [
+        "components/studio/event-page-qr.tsx:17",
+        "components/studio/event-page-qr.tsx:28",
+        "lib/event-page-qr.ts:1",
+        "AGENTS.md:107",
+        "components/events/attendee-ticket.tsx:19",
+        "components/events/attendee-ticket.tsx:68",
+        "components/events/arrival-guide.tsx:1",
+        "lib/event-registration-store.ts:444",
+        "components/events/refund-request.tsx:1",
+        "components/studio/ticket-scanner.tsx:14",
+        "components/studio/ticket-scanner.tsx:94",
+        "lib/event-ticketing-store.ts:181",
+        "components/studio/event-guests.tsx:480"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L08",
+      "feature": "Apple and Google Wallet tickets",
+      "position": "Luma ahead",
+      "priority": "P2",
+      "wow": 2,
+      "luma": "Wallet passes provide ticket access, including without the guest’s internet connection.",
+      "irsal": "Phone/print tickets and images exist; signed wallet passes are not established.",
+      "action": "Add correct signed passes and cancellation/status updates after dependable receipt delivery and ticket recovery.",
+      "limit": "Useful mobile parity. A wallet pass is different from Apple Pay or Google Pay.",
+      "irsalIds": [
+        "F129",
+        "F128"
+      ],
+      "sourceIds": [
+        "LP04",
+        "LD25"
+      ],
+      "sourceCitations": [
+        "components/events/attendee-ticket.tsx:19",
+        "components/events/attendee-ticket.tsx:68",
+        "components/events/arrival-guide.tsx:1",
+        "lib/event-registration-store.ts:444",
+        "components/events/refund-request.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L09",
+      "feature": "Calendars, followers and community audience",
+      "position": "Luma ahead",
+      "priority": "P1",
+      "wow": 2,
+      "luma": "Calendar followers, contact audiences, newsletters and memberships support repeated community events.",
+      "irsal": "Organizer pages, collections and public series ICS/webcal subscriptions exist. Community follows and consent-based newsletter subscriptions are not established.",
+      "action": "Support the repeat host’s audience continuity. For existing Luma hosts, test an optional companion workflow before demanding audience migration.",
+      "limit": "The need depends on the segment. A directory UI does not recreate an existing audience.",
+      "irsalIds": [
+        "F125",
+        "X026",
+        "F101",
+        "F022",
+        "X047"
+      ],
+      "sourceIds": [
+        "LUM1",
+        "LUM2",
+        "LP13",
+        "LD14",
+        "LD15",
+        "LD13"
+      ],
+      "sourceCitations": [
+        "components/events/event-discovery.tsx:1",
+        "lib/event-discovery.ts:96",
+        "lib/event-discovery-store.ts:69",
+        "lib/event-discovery-store.ts:245",
+        "components/studio/organizer-profile.tsx:1",
+        "app/e/[slug]/public-event-page.tsx:871",
+        "components/events/event-public-series.tsx:1",
+        "lib/event-series-public.ts:1",
+        "lib/event-series-calendar.ts:15"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L10",
+      "feature": "Discovery and event distribution",
+      "position": "Preserve their strength",
+      "priority": "P2",
+      "wow": 2,
+      "luma": "Curated discovery, public search and personalized suggestions are documented, with no featuring guarantee.",
+      "irsal": "A local opt-in directory exists. No comparable real distribution reach is established.",
+      "action": "Win host workflow value first. An optional Luma bridge should keep main registration on Luma and send promoted guests to that one canonical link.",
+      "limit": "Luma requires main registration on its platform for eligibility for Luma featuring. Avoid duplicate RSVP and unsupported promises of featuring.",
+      "irsalIds": [
+        "F015",
+        "F105",
+        "F123"
+      ],
+      "sourceIds": [
+        "LP13",
+        "LD18"
+      ],
+      "sourceCitations": [
+        "components/events/event-discovery.tsx:1",
+        "lib/event-discovery.ts:96",
+        "lib/event-discovery-store.ts:69",
+        "lib/event-discovery-store.ts:245",
+        "components/studio/organizer-profile.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L11",
+      "feature": "Memberships and recurring benefits",
+      "position": "Luma ahead",
+      "priority": "P2",
+      "wow": 2,
+      "luma": "Free, one-time and recurring calendar membership tiers can restrict tickets and provide community benefits.",
+      "irsal": "Organizations are private organizer groupings. Attendee memberships and reusable passes are missing.",
+      "action": "Build entitlements only when targeting paid recurring communities or classes. Show included events, remaining uses and expiry clearly.",
+      "limit": "This can block that segment, but is not the first requirement for every club or meetup.",
+      "irsalIds": [
+        "X026",
+        "X039"
+      ],
+      "sourceIds": [
+        "LUM2"
+      ],
+      "sourceCitations": [],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L12",
+      "feature": "Conversational event operations",
+      "position": "Substantial overlap",
+      "priority": "Keep",
+      "wow": 3,
+      "luma": "Its free MCP connection lets external assistants create/update events, work with guests, tickets and blasts. iPhone shortcuts add voice convenience.",
+      "irsal": "Native event Chat, continuous voice, typed actions, read-only research and exact native review exist in source.",
+      "action": "Make the assistant complete useful work in the current event, show the saved result and ask fewer unnecessary questions. Preserve voice mute, stop and navigation control.",
+      "limit": "AI chat, human review and voice convenience alone are not exclusive claims.",
+      "irsalIds": [
+        "X005",
+        "X006",
+        "X007"
+      ],
+      "sourceIds": [
+        "LUM4",
+        "LP12"
+      ],
+      "sourceCitations": [
+        "lib/studio-tools.ts:96",
+        "lib/event-operations-agent-tools.ts:1",
+        "lib/studio-tools-server.ts:36",
+        "lib/studio-agent.ts:220",
+        "lib/studio-tools.ts:98",
+        "lib/studio-web-search.ts:42",
+        "lib/research-agent-adapter.ts:69",
+        "components/studio/studio-voice.tsx:23",
+        "lib/studio-navigation.ts:3",
+        "lib/studio-agent-grok-voice.ts:51",
+        "hooks/use-studio-voice.ts:1",
+        "lib/studio-tools.ts:102",
+        "lib/studio-agent-runs.ts:46",
+        "components/studio/running-activity.tsx:1",
+        "components/studio/agent-run-activity.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L13",
+      "feature": "Original complete artwork and guided edits",
+      "position": "Use the existing lead",
+      "priority": "P1",
+      "wow": 4,
+      "luma": "Gallery/uploaded covers and ready-made share posters are documented.",
+      "irsal": "Complete poster generation, point/region requests, independent edits, explicit sizes, selection and export exist locally.",
+      "action": "Turn the requested event brief into convincing original artwork, then make comments, result comparison and explicit format adaptation easy. Preserve the generation backend.",
+      "limit": "Bespoke generation/editing was not established in the reviewed Luma docs. Output quality and provider delivery still need direct proof.",
+      "irsalIds": [
+        "X008",
+        "X009",
+        "X010",
+        "X012"
+      ],
+      "sourceIds": [
+        "LP02",
+        "LP12"
+      ],
+      "sourceCitations": [
+        "lib/poster-generation.ts:128",
+        "lib/generation-jobs.ts:379",
+        "lib/generation-jobs.ts:573",
+        "lib/design-pipeline.ts:66",
+        "lib/poster-fresh-context.ts:59",
+        "lib/poster-generation.ts:301",
+        "lib/poster-generation.ts:362",
+        "lib/poster-taste.ts:290",
+        "lib/poster-conversation.ts:4",
+        "components/studio/image-comments.tsx:64",
+        "lib/image-comments.ts:12",
+        "lib/image-comments.ts:55",
+        "components/studio/centered-canvas.tsx:60",
+        "lib/design-pipeline.ts:183",
+        "lib/design-pipeline.ts:203",
+        "components/studio/export-menu.tsx:16",
+        "lib/export.ts:56",
+        "lib/export.ts:145"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L14",
+      "feature": "Account-specific social preparation and publishing",
+      "position": "Use the existing lead",
+      "priority": "P1",
+      "wow": 4,
+      "luma": "Share posters, app sharing and guest blasts are documented. A native multi-account social scheduler was not established in the reviewed docs.",
+      "irsal": "Account-specific drafts, native reviews, scheduling and durable receipts exist under eight-platform capability limits.",
+      "action": "Make the requested artwork ready for the host’s actual accounts, with exact captions, explicit sizes and separate review/submission receipts.",
+      "limit": "YouTube remains thumbnail-only. Real provider and accessible media acceptance are separate from source code.",
+      "irsalIds": [
+        "F098",
+        "X014",
+        "X015",
+        "X016"
+      ],
+      "sourceIds": [
+        "LP12",
+        "LP10"
+      ],
+      "sourceCitations": [
+        "lib/social-publishing.ts:298",
+        "lib/social-publishing.ts:307",
+        "lib/social-publishing.ts:596",
+        "lib/share-review.ts:1",
+        "lib/copy-request.ts:1",
+        "components/studio/social-activity.tsx:134",
+        "components/studio/social-activity.tsx:337",
+        "components/studio/studio-notices.ts:52",
+        "lib/social-publishing.ts:1014",
+        "lib/social-platforms.ts:22",
+        "lib/share-account-choice.ts:29",
+        "components/studio/social-share.tsx:1",
+        "components/studio/social-accounts.tsx:1",
+        "lib/share-carousel-provenance.ts:1",
+        "lib/share-preparation.ts:1",
+        "lib/studio-tools.ts:13",
+        "lib/social-contract.ts:209"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L15",
+      "feature": "Operational preparation checklist",
+      "position": "Use the existing lead",
+      "priority": "P1",
+      "wow": 4,
+      "luma": "The reviewed host and MCP documentation covers event/guest management. An operational task board was not established.",
+      "irsal": "Event checklist templates, stage filters, Kanban, saved ordering and reversible assistant task changes exist.",
+      "action": "Propose a short useful plan within the requested scope. Surface the actual next task and make touch/keyboard completion immediate.",
+      "limit": "This is a researched absence of documentation, not proof that every Luma account lacks every planning aid.",
+      "irsalIds": [
+        "X001",
+        "X002"
+      ],
+      "sourceIds": [
+        "LP01",
+        "LUM4"
+      ],
+      "sourceCitations": [
+        "components/studio/event-navigation.tsx:139",
+        "components/studio/event-navigation.tsx:387",
+        "components/studio/studio-switcher.tsx:19",
+        "components/studio/event-settings.tsx:122",
+        "lib/studio-navigation.ts:21",
+        "components/studio/event-plan.tsx:193",
+        "components/studio/event-plan.tsx:625",
+        "components/studio/event-plan.tsx:751",
+        "lib/event-conversation.ts:32",
+        "lib/event-conversation-store.ts:172",
+        "components/studio/event-chat.tsx:1",
+        "components/studio/main.tsx:3785",
+        "components/studio/event-plan.tsx:807",
+        "components/studio/event-plan.tsx:875",
+        "components/studio/event-task-board.tsx:1",
+        "lib/event-operations.ts:51"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L16",
+      "feature": "Operational budget and break-even scenarios",
+      "position": "Use the existing lead",
+      "priority": "P1",
+      "wow": 3,
+      "luma": "Ticket payment summaries and performance reporting are documented. A preparation/spending budget module was not established.",
+      "irsal": "Estimates, actual costs, currency and an integer-money break-even scenario exist, with assumptions visible.",
+      "action": "Let the host see how guest count, ticket price and planned spending change the scenario, without pretending assumed fees are actual payouts.",
+      "limit": "Strong for workshops, fundraisers and clubs with constrained budgets. Revenue analytics and operating budgets solve different tasks.",
+      "irsalIds": [
+        "X004"
+      ],
+      "sourceIds": [
+        "LP08",
+        "LUM4"
+      ],
+      "sourceCitations": [
+        "components/studio/event-plan.tsx:1026",
+        "components/studio/event-budget-scenario.tsx:18",
+        "lib/event-plan-enhancements.ts:87"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L17",
+      "feature": "Run of show and live delay handling",
+      "position": "Use the existing lead",
+      "priority": "P1",
+      "wow": 4,
+      "luma": "Luma explicitly states that it does not provide agenda or session management.",
+      "irsal": "Run-of-show rows, current/next cues, completion and reviewed delays exist locally.",
+      "action": "Provide a calm host view of current cue, next cue and delay impact. Add staff notifications only through separately reviewed supported actions.",
+      "limit": "This is a concrete product opening. Current saved cues are not an automatic live event operator.",
+      "irsalIds": [
+        "X003",
+        "X045"
+      ],
+      "sourceIds": [
+        "LP05",
+        "LD28"
+      ],
+      "sourceCitations": [
+        "components/studio/event-plan.tsx:902",
+        "components/studio/event-plan-cues.tsx:24",
+        "lib/event-plan-enhancements.ts:24"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L18",
+      "feature": "Personal agendas and session capacity",
+      "position": "Use the existing lead",
+      "priority": "P2",
+      "wow": 3,
+      "luma": "Luma suggests separate tickets or events for sessions and says it has no session management.",
+      "irsal": "Per-admission booking, overlap/capacity locks and private personal calendars exist. Session-level attendance is missing.",
+      "action": "Make small multi-session workshops easy to book and understand, with a phone timeline and visible conflict explanation.",
+      "limit": "A meaningful segment advantage without first building a full conference app or exhibitor system.",
+      "irsalIds": [
+        "X028"
+      ],
+      "sourceIds": [
+        "LP05",
+        "LP07",
+        "LD28"
+      ],
+      "sourceCitations": [
+        "components/studio/event-guests.tsx:405",
+        "lib/event-sessions.ts:5",
+        "lib/event-sessions.ts:77",
+        "lib/event-sessions-store.ts:103",
+        "db/postgres/0029_event_sessions.sql:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L19",
+      "feature": "Simple recurring event creation",
+      "position": "Substantial overlap",
+      "priority": "Keep",
+      "wow": 2,
+      "luma": "Web cloning already has recurrence patterns and up to 30 clones, with a lower Zoom limit.",
+      "irsal": "Reviewed independent dates/time slots and public series feeds exist, currently bounded to 24 created instances.",
+      "action": "Improve exceptions, date-specific readiness and safe reuse of the operational plan. Do not market simple recurrence as a new unique feature.",
+      "limit": "Both use independent occurrences. Neither these docs nor the current Irsal flow establishes universal bulk registration or class packs.",
+      "irsalIds": [
+        "F018",
+        "F019",
+        "X047"
+      ],
+      "sourceIds": [
+        "LP06",
+        "LP07"
+      ],
+      "sourceCitations": [
+        "components/studio/event-details.tsx:631",
+        "components/studio/event-series-tools.tsx:1",
+        "lib/event-series.ts:19",
+        "lib/event-series-store.ts:1",
+        "app/api/events/[id]/instances/route.ts:1",
+        "app/e/[slug]/public-event-page.tsx:871",
+        "components/events/event-public-series.tsx:1",
+        "lib/event-series-public.ts:1",
+        "lib/event-series-calendar.ts:15"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L20",
+      "feature": "A coherent brief-to-event package",
+      "position": "Build an advantage",
+      "priority": "P1",
+      "wow": 5,
+      "luma": "Conversational event setup and share artwork already cover part of this task.",
+      "irsal": "The plan, budget, image and Share tools are present as building blocks. One complete guided package is not implemented.",
+      "action": "For an explicit plan-and-promote request, prepare coherent private drafts, useful artwork and the actual next decision. Review every public/external action separately.",
+      "limit": "The signature is less repeated work and useful completed outcomes. Generate only the requested scope and one selected poster first.",
+      "irsalIds": [
+        "X042",
+        "X005",
+        "X008",
+        "X002"
+      ],
+      "sourceIds": [
+        "LUM4",
+        "LP01",
+        "LP12"
+      ],
+      "sourceCitations": [
+        "lib/studio-tools.ts:96",
+        "lib/event-operations-agent-tools.ts:1",
+        "lib/studio-tools-server.ts:36",
+        "lib/studio-agent.ts:220",
+        "lib/studio-tools.ts:98",
+        "lib/studio-web-search.ts:42",
+        "lib/research-agent-adapter.ts:69",
+        "lib/poster-generation.ts:128",
+        "lib/generation-jobs.ts:379",
+        "lib/generation-jobs.ts:573",
+        "lib/design-pipeline.ts:66",
+        "lib/poster-fresh-context.ts:59",
+        "lib/poster-generation.ts:301",
+        "lib/poster-generation.ts:362",
+        "lib/poster-taste.ts:290",
+        "lib/poster-conversation.ts:4",
+        "lib/studio-navigation.ts:21",
+        "components/studio/event-plan.tsx:193",
+        "components/studio/event-plan.tsx:625",
+        "components/studio/event-plan.tsx:751",
+        "components/studio/event-plan.tsx:807",
+        "components/studio/event-plan.tsx:875",
+        "components/studio/event-task-board.tsx:1",
+        "lib/event-operations.ts:51"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L21",
+      "feature": "Date or venue changes across artwork and promotion",
+      "position": "Build an advantage",
+      "priority": "P1",
+      "wow": 5,
+      "luma": "Luma updates its event and sends change notifications; additional email depends on the path. Calendar and wallet updates also overlap.",
+      "irsal": "Private before/after review exists. Coordinating all poster, social, public-page and attendee-message changes is incomplete.",
+      "action": "List every affected saved artifact and prepare exact supported updates, showing what remains stale and what actually completed.",
+      "limit": "The opening extends beyond changing a ticket or calendar. Published media and external posts may need replacement rather than editing.",
+      "irsalIds": [
+        "X040"
+      ],
+      "sourceIds": [
+        "LUM4",
+        "LP10",
+        "LD10",
+        "LD25"
+      ],
+      "sourceCitations": [
+        "components/studio/event-details.tsx:287",
+        "lib/event-change-impact.ts:4",
+        "lib/event-management.ts:1",
+        "components/studio/event-guests.tsx:402",
+        "components/studio/event-readiness.tsx:1",
+        "lib/event-readiness.ts:22",
+        "app/api/events/[id]/readiness/route.ts:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L22",
+      "feature": "An end-to-end launch rehearsal",
+      "position": "Build an advantage",
+      "priority": "P2",
+      "wow": 4,
+      "luma": "A complete registration-to-email-to-admission rehearsal was not established in the reviewed Luma docs.",
+      "irsal": "Saved-record readiness checks exist. A real complete launch rehearsal is not implemented.",
+      "action": "Walk a marked test guest through the actual steps and show dated evidence for completed checks and explicit unresolved dependencies.",
+      "limit": "A test payment or simulated email is not proof of real provider acceptance or inbox delivery.",
+      "irsalIds": [
+        "X041"
+      ],
+      "sourceIds": [
+        "LP01",
+        "LP04"
+      ],
+      "sourceCitations": [
+        "components/studio/event-guests.tsx:402",
+        "components/studio/event-readiness.tsx:1",
+        "lib/event-readiness.ts:22",
+        "app/api/events/[id]/readiness/route.ts:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L23",
+      "feature": "Registration and promotion measurement",
+      "position": "Luma ahead",
+      "priority": "P1",
+      "wow": 2,
+      "luma": "Visits, traffic sources, referral information and registration/attendance insights are documented, with web/mobile differences.",
+      "irsal": "Source-labelled registrations, attendance and social metrics exist. A full measured visit-to-checkout funnel is missing.",
+      "action": "First show honest source-attributed registrations and unknown data. Add denominator-based funnels before promising intelligent promotion recommendations.",
+      "limit": "Do not equate social engagement with event registrations or attribute causality from a source tag.",
+      "irsalIds": [
+        "F109",
+        "F114",
+        "F117",
+        "X043"
+      ],
+      "sourceIds": [
+        "LP08"
+      ],
+      "sourceCitations": [
+        "lib/event-ticketing-store.ts:257",
+        "lib/event-finance.ts:16",
+        "lib/event-finance.ts:51",
+        "components/studio/event-finance.tsx:1",
+        "components/studio/event-ticketing.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L24",
+      "feature": "Guest community chat",
+      "position": "Luma ahead",
+      "priority": "P2",
+      "wow": 2,
+      "luma": "Hosts can start an event group chat that tracks approved registrations and supports moderation.",
+      "irsal": "Chat is organizer-to-assistant. The attendee hub has resources, polls and moderated questions, not guest group chat.",
+      "action": "For social communities, evaluate guest conversation needs separately. Keep a fast no-app information hub and do not confuse assistant Chat with guest chat.",
+      "limit": "A real gap for some Luma audiences. Building another general messenger need not be the first product bet.",
+      "irsalIds": [
+        "X025",
+        "X037"
+      ],
+      "sourceIds": [
+        "LP11"
+      ],
+      "sourceCitations": [
+        "components/studio/event-guests.tsx:404",
+        "lib/event-engagement.ts:42",
+        "lib/event-engagement.ts:74",
+        "components/events/order-checkout.tsx:680",
+        "app/e/[slug]/public-event-page.tsx:529"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L25",
+      "feature": "Approved lessons and the next event",
+      "position": "Build an advantage",
+      "priority": "P2",
+      "wow": 4,
+      "luma": "Cloning and scheduled feedback collection already support repeat hosting.",
+      "irsal": "Host reflection and selected checklist export/import exist. Automatic learning or next-event coordination is not established.",
+      "action": "Ask the host which lessons to keep, then propose selected tasks, budget assumptions and timing changes on the next event with clear provenance.",
+      "limit": "Best as a retention feature after a first successful event. Observed feedback is not causal learning.",
+      "irsalIds": [
+        "X044",
+        "X004",
+        "F021"
+      ],
+      "sourceIds": [
+        "LP06",
+        "LP09"
+      ],
+      "sourceCitations": [
+        "components/studio/event-plan.tsx:1121",
+        "components/studio/event-plan-lessons.tsx:30",
+        "lib/event-plan-enhancements.ts:126",
+        "components/studio/event-plan.tsx:1026",
+        "components/studio/event-budget-scenario.tsx:18",
+        "lib/event-plan-enhancements.ts:87",
+        "lib/event-copy.ts:11",
+        "lib/event-copy.ts:88",
+        "lib/event-copy-store.ts:1",
+        "components/studio/event-navigation.tsx:224"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L26",
+      "feature": "Useful arrival and venue selection",
+      "position": "Substantial overlap",
+      "priority": "Keep",
+      "wow": 2,
+      "luma": "Address maps and adjustable pins are documented.",
+      "irsal": "Saved places, 2D Map/Satellite, optional 3D, Pin mode and Recenter already exist.",
+      "action": "Prioritize an entrance photo/pin, parking and access instructions. Keep 3D optional and fast, without adding guest work.",
+      "limit": "3D is a modest delight. It is unlikely to outweigh reliable registration, reminders or an existing community.",
+      "irsalIds": [
+        "X019",
+        "X020"
+      ],
+      "sourceIds": [
+        "LP01"
+      ],
+      "sourceCitations": [
+        "components/studio/location-picker.tsx:578",
+        "components/studio/location-picker.tsx:728",
+        "lib/location-map.ts:143",
+        "lib/location-map.ts:279",
+        "lib/location-map.ts:334",
+        "lib/event-location.ts:10",
+        "components/events/attendee-ticket.tsx:19",
+        "components/events/attendee-ticket.tsx:68",
+        "components/events/arrival-guide.tsx:1",
+        "lib/event-registration-store.ts:444",
+        "components/events/refund-request.tsx:1"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L27",
+      "feature": "Guest contact and organizer handover",
+      "position": "Build an advantage",
+      "priority": "P2",
+      "wow": 3,
+      "luma": "Contact-host messages go to the original creator, even when other managers are added.",
+      "irsal": "A complete shared guest-support inbox and multi-user organizer handover are not established.",
+      "action": "After approved collaboration, route guest questions to the responsible team and preserve plan/budget context when a club committee changes.",
+      "limit": "The Luma limitation is documented. Irsal would still need actual staff identities, guest contact delivery and private-data permissions.",
+      "irsalIds": [
+        "F134",
+        "F138",
+        "N021"
+      ],
+      "sourceIds": [
+        "LP14"
+      ],
+      "sourceCitations": [
+        "components/events/attendee-ticket.tsx:19",
+        "components/events/attendee-ticket.tsx:68",
+        "components/events/arrival-guide.tsx:1",
+        "lib/event-registration-store.ts:444",
+        "components/events/refund-request.tsx:1",
+        "components/studio/organization-manager.tsx:344",
+        "components/studio/event-navigation.tsx:299",
+        "lib/event-workspace.ts:1",
+        "lib/export.ts:145",
+        "lib/event-operations.ts:393",
+        "components/studio/event-plan.tsx:914"
+      ],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    },
+    {
+      "id": "L28",
+      "feature": "Use Irsal while retaining Luma registration",
+      "position": "Build an adoption path",
+      "priority": "P1",
+      "wow": 3,
+      "luma": "Luma provides integrations and exports. Main registration must stay on Luma to preserve eligibility for Luma featuring.",
+      "irsal": "An Irsal-to-Luma integration is not implemented. Native Irsal registration remains a separate option.",
+      "action": "Test a companion workflow for art, planning and promotion, using approved APIs or explicit imports. Keep one canonical registration source and one guest signup.",
+      "limit": "This aims to reduce migration friction without claiming Luma’s audience. It is a proposed integration, with entitlements and data authority to verify.",
+      "irsalIds": [
+        "F142",
+        "F143",
+        "F145"
+      ],
+      "sourceIds": [
+        "LUM3",
+        "LUM4",
+        "LP13",
+        "LP16",
+        "LD18"
+      ],
+      "sourceCitations": [],
+      "evidence": "Luma official documents and current local Irsal source. No vendor trials or fresh Irsal runtime acceptance."
+    }
+  ],
+  "sources": [
+    {
+      "id": "LUM1",
+      "vendor": "Luma",
+      "title": "Pricing",
+      "url": "https://luma.com/pricing",
+      "accessed": "2026-10-17",
+      "supported_paraphrase": "Unlimited events and guests; email/SMS/push/WhatsApp reminders; paid tickets; cohosts; CSV; Zoom attendance. Plus adds API/Zapier, check-in staff role and custom event URLs. Payment processing remains separate from platform fees.",
+      "evidence": "official documentation or vendor product claim; not trial verified",
+      "claim": "Unlimited events and guests; email/SMS/push/WhatsApp reminders; paid tickets; cohosts; CSV; Zoom attendance. Plus adds API/Zapier, check-in staff role and custom event URLs. Payment processing remains separate from platform fees.",
+      "access_evidence": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "limits": "Plus gates named features; payment processor charges are separate. Exact prices are omitted from the recommendation.",
+      "capability_ids": [
+        "F07",
+        "F15",
+        "F16",
+        "F17",
+        "F23",
+        "F24",
+        "F32"
+      ],
+      "current_support_status": "current official public documentation or advertised capability",
+      "access": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "supports": "Unlimited events and guests; email/SMS/push/WhatsApp reminders; paid tickets; cohosts; CSV; Zoom attendance. Plus adds API/Zapier, check-in staff role and custom event URLs. Payment processing remains separate from platform fees.",
+      "limit": "Plus gates named features; payment processor charges are separate. Exact prices are omitted from the recommendation."
+    },
+    {
+      "id": "LUM2",
+      "vendor": "Luma",
+      "title": "Calendar Memberships",
+      "url": "https://help.luma.com/p/calendar-memberships",
+      "accessed": "2026-10-17",
+      "supported_paraphrase": "Team calendars support free, one-time and recurring membership tiers, applications, restricted tickets and newsletters. One tier per person per calendar. Calendar visibility alone does not restrict registration.",
+      "evidence": "official documentation or vendor product claim; not trial verified",
+      "claim": "Team calendars support free, one-time and recurring membership tiers, applications, restricted tickets and newsletters. One tier per person per calendar. Calendar visibility alone does not restrict registration.",
+      "access_evidence": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "limits": "Only team calendars; one tier per member; ticket eligibility must be configured separately from visibility.",
+      "capability_ids": [
+        "F27"
+      ],
+      "current_support_status": "current official public documentation or advertised capability",
+      "access": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "supports": "Team calendars support free, one-time and recurring membership tiers, applications, restricted tickets and newsletters. One tier per person per calendar. Calendar visibility alone does not restrict registration.",
+      "limit": "Only team calendars; one tier per member; ticket eligibility must be configured separately from visibility."
+    },
+    {
+      "id": "LUM3",
+      "vendor": "Luma",
+      "title": "Integrations",
+      "url": "https://help.luma.com/p/integrations",
+      "accessed": "2026-10-17",
+      "supported_paraphrase": "API and Zapier require Plus; native HubSpot/Salesforce integrations are Enterprise. Its read-only MCP statement conflicts with the dedicated MCP documentation, which describes writes.",
+      "evidence": "official documentation or vendor product claim; not trial verified",
+      "claim": "API and Zapier require Plus; native HubSpot/Salesforce integrations are Enterprise. Its read-only MCP statement conflicts with the dedicated MCP documentation, which describes writes.",
+      "access_evidence": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "limits": "MCP read-only statement conflicts with the detailed MCP page. Use LUM4 for its documented action scope.",
+      "capability_ids": [
+        "F51"
+      ],
+      "current_support_status": "current official page with conflicting MCP statement",
+      "access": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "supports": "API and Zapier require Plus; native HubSpot/Salesforce integrations are Enterprise. Its read-only MCP statement conflicts with the dedicated MCP documentation, which describes writes.",
+      "limit": "MCP read-only statement conflicts with the detailed MCP page. Use LUM 4 for its documented action scope."
+    },
+    {
+      "id": "LUM4",
+      "vendor": "Luma",
+      "title": "Luma MCP Server",
+      "url": "https://help.luma.com/p/mcp",
+      "accessed": "2026-10-17",
+      "supported_paraphrase": "Documents conversational event creation/updates, guests, ticket types, questions, hosts, blasts and calendar management on any Luma account. Time/location changes trigger push; email requires asking. Some financial and account actions remain dashboard-only.",
+      "evidence": "official documentation or vendor product claim; not trial verified",
+      "claim": "Documents conversational event creation/updates, guests, ticket types, questions, hosts, blasts and calendar management on any Luma account. Time/location changes trigger push; email requires asking. Some financial and account actions remain dashboard-only.",
+      "access_evidence": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "limits": "Dedicated documentation describes writes; no account trial. Some operations and paid-seat changes remain dashboard-only.",
+      "capability_ids": [
+        "F01",
+        "F05",
+        "F14",
+        "F54",
+        "F56"
+      ],
+      "current_support_status": "current official public documentation or advertised capability",
+      "access": "Opened live public page through web tool on 2026-10-17; account behavior not tested.",
+      "supports": "Documents conversational event creation/updates, guests, ticket types, questions, hosts, blasts and calendar management on any Luma account. Time/location changes trigger push; email requires asking. Some financial and account actions remain dashboard-only.",
+      "limit": "Dedicated documentation describes writes; no account trial. Some operations and paid-seat changes remain dashboard-only."
+    },
+    {
+      "id": "LP01",
+      "title": "Creating an Event",
+      "url": "https://help.luma.com/p/creating-an-event",
+      "claim": "Web and mobile event creation, gallery or uploaded cover, adjustable address pin and event setup.",
+      "limit": "The map-pin adjustment is documented. No bespoke poster-generation workflow is established by this page.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Web and mobile event creation, gallery or uploaded cover, adjustable address pin and event setup.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP02",
+      "title": "Event Cover Images",
+      "url": "https://help.luma.com/p/event-cover-images",
+      "claim": "Square uploaded artwork, a cover gallery and image guidelines.",
+      "limit": "An upload/gallery document does not prove AI generation is absent everywhere in Luma.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Square uploaded artwork, a cover gallery and image guidelines.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP03",
+      "title": "Event Themes and Customization",
+      "url": "https://help.luma.com/p/event-themes-and-customization",
+      "claim": "A large set of animated and interactive event-page themes with style controls.",
+      "limit": "Themes change. Visual motion or a decorative invitation alone is not a novel Irsal advantage.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "A large set of animated and interactive event-page themes with style controls.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP04",
+      "title": "Check In Guests for In-Person Events",
+      "url": "https://help.luma.com/p/check-in",
+      "claim": "Standard and express scanning, ticket restrictions and Plus check-in staff. Staff can see contact, payment and question-answer fields, with no field-hiding option.",
+      "limit": "Guest offline wallet display is different from offline host scanner validation. No offline host-scanner guarantee was established.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Standard and express scanning, ticket restrictions and Plus check-in staff. Staff can see contact, payment and question-answer fields, with no field-hiding option.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP05",
+      "title": "Luma vs Whova",
+      "url": "https://help.luma.com/p/luma-vs-whova",
+      "claim": "Luma explicitly says it has no agenda or session management; separate tickets or events are suggested. It describes Enterprise badge printing and existing feedback.",
+      "limit": "First-party product comparison, not an independent quality test. The agenda/session statement is the relevant product boundary.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Luma explicitly says it has no agenda or session management; separate tickets or events are suggested. It describes Enterprise badge printing and existing feedback.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP06",
+      "title": "Cloning Events",
+      "url": "https://help.luma.com/p/cloning-events",
+      "claim": "Web recurrence patterns create up to 30 cloned events, or ten Zoom events. Registrations and blasts do not copy.",
+      "limit": "Simple repeated-event creation is already supported and is not an exclusive Irsal advantage.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Web recurrence patterns create up to 30 cloned events, or ten Zoom events. Registrations and blasts do not copy.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP07",
+      "title": "Multi-Session / Recurring Events",
+      "url": "https://help.luma.com/p/multi-session-recurring-events",
+      "claim": "Cloned events, calendar listings or ticket types model multi-session use. No bulk registration for events is documented.",
+      "limit": "Direct fetch timed out twice. Official indexed content was inspected.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Cloned events, calendar listings or ticket types model multi-session use. No bulk registration for events is documented.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP08",
+      "title": "Event Insights",
+      "url": "https://help.luma.com/p/event-insights",
+      "claim": "Page views, traffic, source labels, UTM information, referrals and attendance. Registration insight charts are documented on iOS/Android with web limits.",
+      "limit": "Attribution labels are imperfect and do not prove causation. Direct fetch timed out; official indexed content inspected.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Page views, traffic, source labels, UTM information, referrals and attendance. Registration insight charts are documented on iOS/Android with web limits.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP09",
+      "title": "Collect Feedback from your Event Guests",
+      "url": "https://help.luma.com/p/collect-feedback-from-your-event-guests",
+      "claim": "Scheduled post-event feedback and exports. The automatic feedback request goes to Going guests, with no checked-in-only option.",
+      "limit": "Feedback collection is already present. A host-approved operational lesson applied to the next event is a different proposed workflow.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Scheduled post-event feedback and exports. The automatic feedback request goes to Going guests, with no checked-in-only option.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP10",
+      "title": "Sending or Scheduling Event Blasts",
+      "url": "https://help.luma.com/p/sending-or-scheduling-event-blasts",
+      "claim": "Scheduled or immediate messages, rich web content and recipients selected by status/ticket. Delivery channels depend on the guest and eligibility.",
+      "limit": "Blasts are bounded to seven days after an event; later contact uses newsletters or other routes. Channel support does not guarantee delivery.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Scheduled or immediate messages, rich web content and recipients selected by status/ticket. Delivery channels depend on the guest and eligibility.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP11",
+      "title": "Event Chat",
+      "url": "https://help.luma.com/p/event-chat",
+      "claim": "Hosts can start guest group chat, with automatic approved-guest membership and host moderation.",
+      "limit": "This is guest-to-guest chat, distinct from Irsal's organizer-to-assistant conversation.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Hosts can start guest group chat, with automatic approved-guest membership and host moderation.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP12",
+      "title": "Luma iOS App",
+      "url": "https://help.luma.com/p/luma-ios-app",
+      "claim": "Event hosting and guest chat, ready-made share posters, QR, mobile ticket access and Siri/Shortcuts integration.",
+      "limit": "A share poster and OS voice shortcut are meaningful overlap. Do not claim Luma has no creative or voice convenience.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Event hosting and guest chat, ready-made share posters, QR, mobile ticket access and Siri/Shortcuts integration.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP13",
+      "title": "Featuring Your Event on Luma",
+      "url": "https://help.luma.com/p/featuring-your-event-on-luma",
+      "claim": "Curated discovery and other event feeds. Main registration must remain entirely on Luma to qualify for featuring.",
+      "limit": "No featuring or attendance is guaranteed. Do not make an Irsal registration link a required second signup on a Luma event.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Curated discovery and other event feeds. Main registration must remain entirely on Luma to qualify for featuring.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP14",
+      "title": "Contacting Event Hosts",
+      "url": "https://help.luma.com/p/contacting-event-hosts",
+      "claim": "Contact-host messages go to the original event creator; added cohosts/managers do not receive them.",
+      "limit": "A team-routed inbox is a concrete opportunity, but Irsal does not yet establish that guest-to-host collaboration capability.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Contact-host messages go to the original event creator; added cohosts/managers do not receive them.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP15",
+      "title": "Event Terms",
+      "url": "https://help.luma.com/p/event-terms",
+      "claim": "Terms questions can require viewing text and typing a signature.",
+      "limit": "Do not equate a checkbox with every signature or waiver workflow. This research gives no legal enforceability advice.",
+      "access": "full_official_page",
+      "vendor": "Luma",
+      "supports": "Terms questions can require viewing text and typing a signature.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LP16",
+      "title": "Embed Luma on Your Website",
+      "url": "https://help.luma.com/p/embed-luma-on-your-website",
+      "claim": "Checkout overlay or event-page embed, coupon/ticket selection and registration attribution.",
+      "limit": "Customizing the host website does not make Luma's registration overlay fully customizable. Payment method limits apply.",
+      "access": "official_indexed_content",
+      "vendor": "Luma",
+      "supports": "Checkout overlay or event-page embed, coupon/ticket selection and registration attribution.",
+      "accessed": "2026-10-17"
+    },
+    {
+      "id": "LD02",
+      "vendor": "Luma",
+      "title": "Event Registration Process",
+      "url": "https://help.luma.com/p/event-registration-process",
+      "accessed": "2026-10-17",
+      "claim": "Guests register with name and email without creating an account. Confirmation includes a calendar invite. Custom status messages and unique online join links are supported.",
+      "limits": "Repeat group registration may require sign-in. Calendar-client behavior can differ; registration does not universally close at event start/end.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W01",
+        "W04",
+        "W13",
+        "W22"
+      ],
+      "supports": "Guests register with name and email without creating an account. Confirmation includes a calendar invite. Custom status messages and unique online join links are supported.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Repeat group registration may require sign-in. Calendar-client behavior can differ; registration does not universally close at event start/end."
+    },
+    {
+      "id": "LD09",
+      "vendor": "Luma",
+      "title": "SMS / WhatsApp Messages",
+      "url": "https://help.luma.com/p/sms-whatsapp-messages",
+      "accessed": "2026-10-17",
+      "claim": "Invitations, reminders and blasts can reach linked phones over SMS or WhatsApp depending on country and message type.",
+      "limits": "Guests control preferences; host cannot force channel. Availability varies by country; a working verification SMS does not prove blast support.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W05"
+      ],
+      "supports": "Invitations, reminders and blasts can reach linked phones over SMS or WhatsApp depending on country and message type.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Guests control preferences; host cannot force channel. Availability varies by country; a working verification SMS does not prove blast support."
+    },
+    {
+      "id": "LD10",
+      "vendor": "Luma",
+      "title": "Notification Types",
+      "url": "https://help.luma.com/p/notification-types",
+      "accessed": "2026-10-17",
+      "claim": "Email, push and SMS preferences cover event communication; time/location changes have notification behavior.",
+      "limits": "Guest preferences govern delivery; disabling email can affect calendar updates.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W05",
+        "W13"
+      ],
+      "supports": "Email, push and SMS preferences cover event communication; time/location changes have notification behavior.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Guest preferences govern delivery; disabling email can affect calendar updates."
+    },
+    {
+      "id": "LD11",
+      "vendor": "Luma",
+      "title": "Update to Reminders on Luma",
+      "url": "https://help.luma.com/p/update-to-reminders-on-luma",
+      "accessed": "2026-10-17",
+      "claim": "Default day-before and hour-before reminders; hosts can disable them and use custom blasts.",
+      "limits": "Defaults cannot be text-customized; pending/waitlisted guests are excluded.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W05"
+      ],
+      "supports": "Default day-before and hour-before reminders; hosts can disable them and use custom blasts.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Defaults cannot be text-customized; pending/waitlisted guests are excluded."
+    },
+    {
+      "id": "LD13",
+      "vendor": "Luma",
+      "title": "Send Limits",
+      "url": "https://help.luma.com/p/send-limits",
+      "accessed": "2026-10-17",
+      "claim": "New calendars start at15 sends/week; after unlocking, Free500 and Plus5000. Invites, newsletters, added guests and manual memberships consume sends.",
+      "limits": "Plus initially also15 until unlocked. Registered-guest blasts are unlimited unless blocked. Weekly reset Monday00:00UTC; newsletter sends require unlocking.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W05"
+      ],
+      "supports": "Dedicated send limits qualify the pricing page. New calendars start with a lower anti-abuse allowance, and invitation/newsletter limits differ from registered-guest blasts.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Plus initially also 15 until unlocked. Registered-guest blasts are unlimited unless blocked. Weekly reset Monday 00:00 UTC; newsletter sends require unlocking."
+    },
+    {
+      "id": "LD14",
+      "vendor": "Luma",
+      "title": "Luma Calendar Overview",
+      "url": "https://help.luma.com/p/luma-calendar-overview",
+      "accessed": "2026-10-17",
+      "claim": "Team calendars provide event collections, subscriptions, tags, maps, submissions and audience continuity between events.",
+      "limits": "Calendar listing does not by itself prove distribution or registrations.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W06",
+        "W17",
+        "W18"
+      ],
+      "supports": "Team calendars provide event collections, subscriptions, tags, maps, submissions and audience continuity between events.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Calendar listing does not by itself prove distribution or registrations."
+    },
+    {
+      "id": "LD15",
+      "vendor": "Luma",
+      "title": "Sending Newsletters",
+      "url": "https://help.luma.com/p/sending-newsletters",
+      "accessed": "2026-10-17",
+      "claim": "Calendar newsletters support rich drafts, scheduling, preview/test, tags/membership segmentation and delivery/open/click/unsubscribe metrics.",
+      "limits": "Creator-only drafts; scheduled/sent visible to other admins. Send limits apply. Custom sending domain is Enterprise.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W06"
+      ],
+      "supports": "Calendar newsletters support rich drafts, scheduling, preview/test, tags/membership segmentation and delivery/open/click/unsubscribe metrics.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Creator-only drafts; scheduled/sent visible to other admins. Send limits apply. Custom sending domain is Enterprise."
+    },
+    {
+      "id": "LD18",
+      "vendor": "Luma",
+      "title": "Tech Weeks",
+      "url": "https://help.luma.com/p/tech-weeks",
+      "accessed": "2026-10-17",
+      "claim": "Calendars can list other organizers and external events. Managing-calendar ownership determines payments, communication and reporting.",
+      "limits": "External listings lack Luma registration, guests, check-in, payments, blasts and calendar cover images. Collaborating Calendars beta is not open to new programs.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W07",
+        "W21"
+      ],
+      "supports": "Calendars can list other organizers and external events. Managing-calendar ownership determines payments, communication and reporting.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "External listings lack Luma registration, guests, check-in, payments, blasts and calendar cover images. Collaborating Calendars beta is not open to new programs."
+    },
+    {
+      "id": "LD19",
+      "vendor": "Luma",
+      "title": "Setting Up Ticket Types",
+      "url": "https://help.luma.com/p/setting-up-ticket-types",
+      "accessed": "2026-10-17",
+      "claim": "Free, paid and flexible-amount tickets, approvals, sale windows, capacities and unlock-code-hidden types.",
+      "limits": "At least one ticket visible; invitations can bypass approval; changing types does not rewrite existing registrations.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W08",
+        "W09"
+      ],
+      "supports": "Free, paid and flexible-amount tickets, approvals, sale windows, capacities and unlock-code-hidden types.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "At least one ticket visible; invitations can bypass approval; changing types does not rewrite existing registrations."
+    },
+    {
+      "id": "LD20",
+      "vendor": "Luma",
+      "title": "Waitlist",
+      "url": "https://help.luma.com/p/waitlist",
+      "accessed": "2026-10-17",
+      "claim": "Free/paid waitlists; paid authorization collected when joining and charged upon host approval. Host can promote individually or in bulk.",
+      "limits": "Event-wide rather than ticket-type-specific. No automatic promotion when cancellation frees space. Deferred charging unavailable for crypto.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W08"
+      ],
+      "supports": "Free/paid waitlists; paid authorization collected when joining and charged upon host approval. Host can promote individually or in bulk.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Event-wide rather than ticket-type-specific. No automatic promotion when cancellation frees space. Deferred charging unavailable for crypto."
+    },
+    {
+      "id": "LD21",
+      "vendor": "Luma",
+      "title": "Refunding a Guest",
+      "url": "https://help.luma.com/p/refunding-a-guest",
+      "accessed": "2026-10-17",
+      "claim": "Full and partial refunds; host separately chooses ticket invalidation; guest receives a notification.",
+      "limits": "Original platform/processing fees are not returned; configured refund policy does not establish automated enforcement.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W09"
+      ],
+      "supports": "Full and partial refunds; host separately chooses ticket invalidation; guest receives a notification.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Original platform/processing fees are not returned; configured refund policy does not establish automated enforcement."
+    },
+    {
+      "id": "LD22",
+      "vendor": "Luma",
+      "title": "Transferring Tickets",
+      "url": "https://help.luma.com/p/ticket-transfer",
+      "accessed": "2026-10-17",
+      "claim": "Ticket holder transfers to an email recipient, who signs in and completes questions to claim.",
+      "limits": "Enterprise-only. Original tickets invalidate on initiation; transfer cannot be undone; recipient must claim before start. Direct open timed out twice, but official search result returned the complete page text.",
+      "access_evidence": "Full official search-index page text returned2026-10-17; direct page fetch timed out twice; no trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W10"
+      ],
+      "supports": "Ticket holder transfers to an email recipient, who signs in and completes questions to claim.",
+      "access": "Full official search-index page text returned2026-10-17; direct page fetch timed out twice; no trial.",
+      "limit": "Enterprise-only. Original tickets invalidate on initiation; transfer cannot be undone; recipient must claim before start. Direct open timed out twice, but official search result returned the complete page text."
+    },
+    {
+      "id": "LD24",
+      "vendor": "Luma",
+      "title": "Adding Hosts and Managers to Your Event",
+      "url": "https://help.luma.com/p/adding-hosts-and-managers-to-your-event",
+      "accessed": "2026-10-17",
+      "claim": "Manager role can manage event/guests/payments/hosts; nonmanager cohost is display-only. Calendar admins manage their calendar events.",
+      "limits": "Maximum5hosts before sends unlocked,70after. Creator cannot be removed. These explicit caps qualify unlimited-cohost wording on pricing.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W11",
+        "W20"
+      ],
+      "supports": "Event managers, display-only cohosts and calendar admins have different powers. Detailed host caps qualify headline unlimited-cohost wording.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Maximum 5 hosts before sends unlocked,70 after. Creator cannot be removed. These explicit caps qualify unlimited-cohost wording on pricing."
+    },
+    {
+      "id": "LD25",
+      "vendor": "Luma",
+      "title": "Mobile Wallet Passes",
+      "url": "https://help.luma.com/p/mobile-wallet-passes",
+      "accessed": "2026-10-17",
+      "claim": "In-person tickets support Apple/Google Wallet and offline ticket display. Passes refresh name, time and location; cancellation/decline expires them.",
+      "limits": "Offline ticket display is not offline scanner operation. Do not position basic ticket change propagation as unique to Irsal.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W13",
+        "W22"
+      ],
+      "supports": "In-person tickets support Apple/Google Wallet and offline ticket display. Passes refresh name, time and location; cancellation/decline expires them.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Offline ticket display is not offline scanner operation. Do not position basic ticket change propagation as unique to Irsal."
+    },
+    {
+      "id": "LD28",
+      "vendor": "Luma",
+      "title": "Luma vs Cvent",
+      "url": "https://help.luma.com/p/luma-vs-cvent",
+      "accessed": "2026-10-17",
+      "claim": "Luma explicitly describes its focus on smaller events and says agenda/session management is outside its scope.",
+      "limits": "Vendor comparison, used only for Luma self-described limitations; third-party Cvent pricing claims on this page are not relied upon.",
+      "access_evidence": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "status": "current_official_documentation",
+      "workflow_ids": [
+        "W14",
+        "W15",
+        "W16"
+      ],
+      "supports": "Luma explicitly describes its focus on smaller events and says agenda/session management is outside its scope.",
+      "access": "Opened or read full official search-index text through web tool on 2026-10-17; no authenticated trial.",
+      "limit": "Vendor comparison, used only for Luma self-described limitations; third-party Cvent pricing claims on this page are not relied upon."
+    }
+  ],
+  "bets": [
+    {
+      "name": "A usable plan-and-promote package from one brief",
+      "wow": 5,
+      "priority": "P1",
+      "ids": [
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L20"
+      ],
+      "experience": "For an explicit request to plan and promote an event, produce coherent private drafts, requested artwork and account-ready promotion. Show the actual next decision, not a long chat essay.",
+      "why": "Irsal already owns much of the operational and creative source. A polished connected flow can reduce separate design, spreadsheet and scheduling work.",
+      "overlap": "Luma MCP already creates events and works with guests. Luma also has share posters. The win depends on completeness and quality.",
+      "proof": "Compare the same real brief against Luma with the companion tools the host normally needs. Observe useful completed work, corrections and repeated entry."
+    },
+    {
+      "name": "A live host view that handles the running order",
+      "wow": 4,
+      "priority": "P1",
+      "ids": [
+        "L17",
+        "L18"
+      ],
+      "experience": "Keep current and next cue, timing and session choices visible. Review delay effects before saving. Prepare exact updates only where the native product supports them.",
+      "why": "Luma explicitly says agenda/session management is outside its product. Irsal already has run-of-show cues, reviewed delays and session reservations.",
+      "overlap": "Other conference and agenda products compete here. A full conference app is not required to make a small workshop or club event easier.",
+      "proof": "Run a host rehearsal with a late activity and a session conflict. Count missed cues and host effort."
+    },
+    {
+      "name": "One change reveals every stale event artifact",
+      "wow": 5,
+      "priority": "P1 after dependable foundations",
+      "ids": [
+        "L21"
+      ],
+      "experience": "When the venue or time changes, list affected artwork, captions, scheduled posts, public snapshots and guest messages. Review the exact supported updates and show separate results.",
+      "why": "This is a repeated organizer problem that connects Irsal’s creative and operational work.",
+      "overlap": "Luma already updates event information and has notifications, calendars and wallet updates. The proposed advantage is the broader creative/promotion impact review.",
+      "proof": "Change the same event in both workflows and inspect every guest-facing artifact for stale information. Do not assume image pixels were updated."
+    },
+    {
+      "name": "Volunteer access with less private data",
+      "wow": 3,
+      "priority": "P1 with approved access policy",
+      "ids": [
+        "L06"
+      ],
+      "experience": "Give a volunteer only the event, eligible admission information and the minimum identity fields needed at that door. Keep revocation and exact admission review.",
+      "why": "Luma’s own check-in guide says staff can see contact, payment and question-answer fields without a field-hiding option.",
+      "overlap": "Luma already has staff roles and fast scan modes. Irsal currently lacks shared staff access, so this is a buildable opportunity rather than a current advantage.",
+      "proof": "Use separate staff identities and confirm that forbidden guest/payment/survey fields cannot be read from either UI or API."
+    },
+    {
+      "name": "Host-approved lessons carry into the next event",
+      "wow": 4,
+      "priority": "P2 for retention",
+      "ids": [
+        "L25"
+      ],
+      "experience": "Offer a few observable lessons after an event and let the host select the next tasks, spending assumptions or timing changes.",
+      "why": "The accumulated operating plan can give recurring organizers a reason to return.",
+      "overlap": "Luma already clones events and collects feedback. Irsal currently has selected-task import/export, not automatic learning.",
+      "proof": "Observe a second comparable event and check whether accepted lessons prevent repeated mistakes."
+    }
+  ],
+  "sequence": [
+    {
+      "order": 1,
+      "name": "Make the product safe to choose",
+      "work": "Approve customer-access policy, complete native guest email/recovery, fix public QR, verify mobile/accessibility and finish paid-provider readiness where sales are offered. Correct Chat discount help and false setup progress.",
+      "reason": "These are prerequisites to trust. They are not a broad redesign or authorization to expand access now."
+    },
+    {
+      "order": 2,
+      "name": "Ship the strongest existing host experience",
+      "work": "Connect the current checklist, budget, artwork and account-specific promotion into a small guided package. Make the live run-of-show view immediately useful.",
+      "reason": "This builds on existing source rather than waiting for a new community network or a large conference suite."
+    },
+    {
+      "order": 3,
+      "name": "Reduce migration friction for existing Luma hosts",
+      "work": "Test an optional approved import/connector workflow while retaining Luma as the only registration destination for that event.",
+      "reason": "Hosts who value Luma discovery or followers should not have to abandon them to evaluate Irsal’s planning and creative value."
+    },
+    {
+      "order": 4,
+      "name": "Build change-impact review",
+      "work": "Connect the saved event facts to public snapshots, creative provenance, captions, schedules and exact reviewed messages. Show unsupported changes as work still needed.",
+      "reason": "This is the strongest cross-feature signature hypothesis, with meaningful implementation dependencies."
+    },
+    {
+      "order": 5,
+      "name": "Earn repeat hosting",
+      "work": "Add approved lessons, useful recurring-event views and actual team handover after shared-access policy and identity work.",
+      "reason": "Retention comes from accumulated useful event knowledge, not a growing number of menu items."
+    }
+  ],
+  "experienceImprovements": [
+    {
+      "area": "First use",
+      "change": "Start in blank Chat. After a requested plan-and-promote task, show a compact editable event package and one necessary next decision. Avoid an upfront logistics questionnaire.",
+      "value": "Less work before the host sees useful progress."
+    },
+    {
+      "area": "Artwork",
+      "change": "Keep one complete poster visible. Number queued point/region requests and compare the original with the returned result. Extra sizes remain explicit actions.",
+      "value": "Visible creative progress without a complex design editor."
+    },
+    {
+      "area": "Planning",
+      "change": "Surface the next useful task and real saved completion counts. Keep task moves immediate, and retain the draft when a save fails.",
+      "value": "A clear sense of progress with no false completion."
+    },
+    {
+      "area": "Voice",
+      "change": "Keep voice available across event work. Confirm the observed saved result briefly and reserve navigation for an explicit request.",
+      "value": "Useful hands-free work, rather than another way to fill out the same long form."
+    },
+    {
+      "area": "Arrival",
+      "change": "Show a reviewed entrance pin/photo and access instructions on a phone. Leave existing 3D as an optional organizer aid.",
+      "value": "Less guest uncertainty and fewer last-minute direction messages."
+    },
+    {
+      "area": "Promotion",
+      "change": "Show real account identity, exact media/caption/timing and a compact sequence of native reviews with separate receipts.",
+      "value": "Less repeated entry and truthful progress toward a promoted event."
+    }
+  ],
+  "limits": [
+    "Priorities, WOW and the proposed initial audience are product hypotheses. No switching, conversion, satisfaction or market-size result was measured.",
+    "Irsal strengths refer to reachable local source. Current production, real device, sender, payment and publishing-provider acceptance were not run for this research.",
+    "Official Luma pages describe vendor behavior and entitlements. No Luma account was created and no competitor workflow was trialled.",
+    "An undocumented Luma capability is labelled not established. Explicit absence is claimed only where Luma states a product limit, such as agenda/session management.",
+    "Luma plan quotas, anti-abuse gates, geography and rollout can qualify headline features. Treat pricing-page limits as examples until the dedicated account/path rules are checked.",
+    "Guest display of an offline wallet ticket is not proof of offline host scanner validation. No offline Luma scanner guarantee was established.",
+    "Irsal account access remains restricted. No shared-staff policy, native review authority, supported social platform or generation backend was changed."
+  ],
+  "strategyFailureCriteria": [
+    {
+      "name": "Finish the work around the event",
+      "doNotExpandIf": "Hosts still need the same outside tools or reject the artwork; extra workspace costs more effort than it removes."
+    },
+    {
+      "name": "One change, a complete review",
+      "doNotExpandIf": "It only repeats existing notifications or cannot reliably find affected assets. External writes must retain exact native confirmation."
+    },
+    {
+      "name": "Know the event will work before guests arrive",
+      "doNotExpandIf": "False green results, fake completion or setup burden exceeding the errors caught."
+    },
+    {
+      "name": "Run a small event with a small crew",
+      "doNotExpandIf": "The owner still relays every task manually, or staff access expands private attendee data. Offline is separate work, not an implied capability."
+    },
+    {
+      "name": "Next time starts with what this event taught you",
+      "doNotExpandIf": "Lessons become generic checklists, silently carry stale facts or add review without changing preparation."
+    }
+  ],
+  "doLater": [
+    "A broad event-discovery network",
+    "Generic guest messaging as the main differentiator",
+    "More decorative map or theme effects",
+    "A full enterprise conference suite",
+    "Price cuts without tested generation, sending and support economics"
+  ],
+  "evaluation": {
+    "compare": "The same host and real event brief, using Luma with its normal companion tools versus Irsal. Compare equivalent completed outcomes, not raw feature counts.",
+    "observe": [
+      "Time to a usable reviewed event package",
+      "Repeated fact entry, exports and manual corrections",
+      "Failed or missing guest-facing steps",
+      "Stale artifacts after a date/location change",
+      "Whether the organizer returns for a second actual event"
+    ],
+    "limit": "Use early sessions as qualitative evidence. A small test is not statistical proof of market preference."
+  },
+  "broadReference": "FEATURE-RESEARCH-2026-10-17.md",
+  "runtimeAcceptanceThisResearch": "not_run"
+}

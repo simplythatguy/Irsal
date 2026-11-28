@@ -1,0 +1,5 @@
+# Local evaluation and build metadata are never public deployment assets.
+.vite
+quality-lab.html
+vinext-client-entry-manifest.json
+*.map

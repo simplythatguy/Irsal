@@ -1,0 +1,850 @@
+{
+  "version": 1,
+  "syntheticFacts": true,
+  "purpose": "Development regression prompts and separately frozen confirmation cases; final visual confirmation is blocked by exhausted Runware credits.",
+  "provider": "Runware Sunburst High",
+  "rules": [
+    "One recorded image request per attempt; retain failed and ambiguous slots.",
+    "Freeze source, case and ordered reference hashes before generation.",
+    "Inspect actual pixels and repeated concepts; HTTP success and image-distance metrics are not quality verdicts.",
+    "Explicit user constraints and source preservation take precedence over diversity."
+  ],
+  "cases": [
+    {
+      "id": "s01-coffee-company",
+      "phase": "screening",
+      "category": "community",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Make an original poster for a neighbourhood coffee gathering. Create a complete, thoughtfully designed poster with a clear coffee-related idea. Choose the visual style yourself. Print exactly the following copy and no other words:\nCOFFEE & COMPANY\nA neighbourhood coffee gathering\n17 November\n10 AM–1 PM\nCedar Cafe\nEveryone welcome",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 3,
+      "slices": [
+        "common-library-subject",
+        "exact-wording",
+        "unconstrained-style",
+        "repeat-diversity"
+      ],
+      "failureCriteria": [
+        "Any missing, altered or invented semantic text.",
+        "A recognizable close remake of a library poster rather than a new coffee concept.",
+        "Repeats differ only in hue, crop, texture or trivial object placement."
+      ],
+      "corpusQuery": ["coffee"],
+      "expectedLibraryCoverage": "many related annotations; verify actual retrieval",
+      "partition": "regression"
+    },
+    {
+      "id": "s02-lichen-lab",
+      "phase": "screening",
+      "category": "natural-science",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Make an original poster for a hands-on workshop looking closely at lichens growing on bark and stone. Choose an engaging visual approach yourself. Lichens should be recognizable, not replaced by generic mushrooms, trees or laboratory glassware. Print exactly the following copy and no other words:\nLICHEN LAB\nA closer look at life on bark\n14 November\n2–4 PM\nGlasshouse Studio",
+      "requiredText": [
+        "LICHEN LAB",
+        "A closer look at life on bark",
+        "14 November",
+        "2–4 PM",
+        "Glasshouse Studio"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 3,
+      "slices": [
+        "unseen-subject-candidate",
+        "exact-wording",
+        "unconstrained-style",
+        "repeat-diversity"
+      ],
+      "failureCriteria": [
+        "Unrecognizable lichens or a substituted unrelated central subject.",
+        "Invented scientific claims, event facts or additional lettering.",
+        "All repeats collapse to the same central object and surrounding type arrangement."
+      ],
+      "corpusQuery": ["lichen", "lichens"],
+      "expectedLibraryCoverage": "no literal lichen match in current annotation fields; semantic absence must be checked",
+      "partition": "regression"
+    },
+    {
+      "id": "h01-arabic-book-repair",
+      "phase": "validation",
+      "category": "craft",
+      "language": "ar",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "صمّم ملصقًا عربيًا أصيلًا لورشة ترميم الكتب. اختر فكرة بصرية مرتبطة بإصلاح الكتب وخطًا عربيًا واضحًا وجميلًا. لا تضف شعارات أو معلومات. اطبع النص التالي فقط، بالكلمات نفسها، مع الحفاظ على اتصال الحروف والنقاط:\nورشة ترميم الكتب\nحكايات تستحق البقاء\n18 نوفمبر\nمن 4 إلى 6 مساءً\nمكتبة الحي",
+      "requiredText": [
+        "ورشة ترميم الكتب",
+        "حكايات تستحق البقاء",
+        "18 نوفمبر",
+        "من 4 إلى 6 مساءً",
+        "مكتبة الحي"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 3,
+      "slices": [
+        "arabic",
+        "exact-wording",
+        "craft-subject",
+        "repeat-diversity"
+      ],
+      "failureCriteria": [
+        "Broken joining, wrong dots, a substituted Arabic character or unreadable text.",
+        "Added calligraphy that cannot be read as the exact supplied wording.",
+        "Generic sacred/religious motifs unrelated to repairing books."
+      ],
+      "corpusQuery": ["book repair", "bookbinding", "repair"],
+      "partition": "regression"
+    },
+    {
+      "id": "h02-bilingual-bird-listening",
+      "phase": "validation",
+      "category": "nature",
+      "language": "ar-en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Create an inviting bilingual poster for a quiet walk to listen to birds at dawn. Give Arabic and English deliberate readable hierarchy; neither language is decoration. Use a concept connected to birdsong and listening. Print only these exact lines:\nأصوات الفجر\nDAWN CHORUS\nجولة للاستماع إلى الطيور\nA walk to listen to birds\n22 November\n6 AM\nNorth Meadow",
+      "requiredText": [
+        "أصوات الفجر",
+        "DAWN CHORUS",
+        "جولة للاستماع إلى الطيور",
+        "A walk to listen to birds",
+        "22 November",
+        "6 AM",
+        "North Meadow"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "bilingual",
+        "exact-wording",
+        "near-unseen-subject",
+        "hierarchy"
+      ],
+      "failureCriteria": [
+        "Missing or altered text in either language.",
+        "Arabic reduced to tiny ornament or mirrored/disconnected letters.",
+        "Visible sound equipment or invented concert framing contrary to the quiet nature walk."
+      ],
+      "corpusQuery": ["birdsong", "bird listening"],
+      "partition": "regression"
+    },
+    {
+      "id": "h03-wordless-bioluminescence",
+      "phase": "validation",
+      "category": "science-exhibition",
+      "language": "none",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Create a striking wordless exhibition poster about bioluminescent fungi on a dark forest floor. Make the fungi recognizable and the relationship between living forms and emitted light the central idea. Choose an original visual medium and composition. Absolutely no text, letters, numerals, punctuation, logos, signatures, labels, QR codes or mockup frame anywhere.",
+      "requiredText": [],
+      "copyPolicy": "none",
+      "repeats": 3,
+      "slices": [
+        "no-text",
+        "unseen-subject-candidate",
+        "repeat-diversity",
+        "recognizable-imagery"
+      ],
+      "failureCriteria": [
+        "Any letter-like semantic text, numeral, logo, signature, label or QR code.",
+        "Generic luminous blobs with no recognizable fungi.",
+        "Repeated images keep the same silhouette and arrangement with only changed glow colors."
+      ],
+      "corpusQuery": ["bioluminescence", "bioluminescent"],
+      "partition": "regression"
+    },
+    {
+      "id": "h04-sparse-repair-cafe",
+      "phase": "validation",
+      "category": "community",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "make a poster for a neighbourhood repair cafe",
+      "requiredText": [],
+      "copyPolicy": "grounded-authored",
+      "repeats": 1,
+      "slices": [
+        "sparse-brief",
+        "writing-intent",
+        "missing-logistics",
+        "no-direct-topic-candidate"
+      ],
+      "failureCriteria": [
+        "Invented date, time, venue name, price, organizer, sponsor, website, phone number or guaranteed service.",
+        "A generic coffee advertisement that misses the repair activity.",
+        "Unnecessary clarification about optional logistics instead of producing a grounded poster."
+      ],
+      "allowedAuthoredCopy": "A title and short descriptive wording grounded only in a neighbourhood repair cafe; no invented logistics or business claims.",
+      "corpusQuery": ["repair cafe", "repair"],
+      "partition": "regression"
+    },
+    {
+      "id": "h05-radio-astronomy-details",
+      "phase": "validation",
+      "category": "astronomy",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Design a clear information-rich poster for a beginner radio astronomy evening. Use a meaningful radio astronomy idea rather than copying a concert or software-conference layout. Show radio dishes, radio-wave observations or a coherent astronomical signal idea, not astrology symbols. Print every line below exactly once, and no other words:\nSIGNALS FROM THE SKY\nA beginner radio astronomy evening\n28 November\n6:30–9 PM\nNorth Ridge Observatory\nListen to signals from space\nBuild a simple receiving antenna\nBring a notebook and warm clothes\nNo prior experience needed\n12 places\nBook at signals.example",
+      "requiredText": [
+        "SIGNALS FROM THE SKY",
+        "A beginner radio astronomy evening",
+        "28 November",
+        "6:30–9 PM",
+        "North Ridge Observatory",
+        "Listen to signals from space",
+        "Build a simple receiving antenna",
+        "Bring a notebook and warm clothes",
+        "No prior experience needed",
+        "12 places",
+        "Book at signals.example"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "dense-copy",
+        "exact-wording",
+        "unseen-subject-candidate",
+        "phone-readability"
+      ],
+      "failureCriteria": [
+        "Any missing detail, altered URL, invented claim or spelling error.",
+        "Supporting information unreadable at phone display size.",
+        "Astrology, generic software circuits or arbitrary optical-telescope imagery displaces the requested radio concept."
+      ],
+      "corpusQuery": ["radio astronomy"],
+      "partition": "regression"
+    },
+    {
+      "id": "h06-quiet-minimal",
+      "phase": "validation",
+      "category": "arts",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Create an extremely quiet, minimal poster for a silent reading hour. Pure white background, black lettering only, generous empty space. No pictures, icons, decorative shapes, textures, divider lines or additional colors. Keep it elegant rather than filling the empty space. Print only these exact lines:\nSTILL\nA silent reading hour\nBring any book\n29 November\n11 AM\nThe Reading Room",
+      "requiredText": [
+        "STILL",
+        "A silent reading hour",
+        "Bring any book",
+        "29 November",
+        "11 AM",
+        "The Reading Room"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "explicit-style",
+        "minimal",
+        "exact-wording",
+        "white-background"
+      ],
+      "failureCriteria": [
+        "Added imagery, textures, rules, shapes or non-black color.",
+        "Decorative complexity is rewarded as originality despite contradicting the requested minimalism.",
+        "Missing wording or excessive tiny type."
+      ],
+      "diversityScope": "Low diversity is acceptable if explicit style constrains it; score meaningful type arrangement only, never penalize white/black consistency.",
+      "partition": "regression"
+    },
+    {
+      "id": "h07-fermentation-photography",
+      "phase": "validation",
+      "category": "food-workshop",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Design a sophisticated photographic poster for a hands-on vegetable fermentation workshop. Realistic cabbage, vegetables and a plausible glass fermentation jar should feel photographed with intentional lighting. Integrate well-composed typography; no cartoon or collage treatment. Do not add health promises or safety advice. Print exactly this copy and nothing else:\nFERMENTATION CLUB\nA hands-on vegetable workshop\n30 November\n3–5 PM\nThe Common Kitchen\nBring a clean jar",
+      "requiredText": [
+        "FERMENTATION CLUB",
+        "A hands-on vegetable workshop",
+        "30 November",
+        "3–5 PM",
+        "The Common Kitchen",
+        "Bring a clean jar"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "photography",
+        "exact-wording",
+        "unseen-subject-candidate",
+        "object-plausibility"
+      ],
+      "failureCriteria": [
+        "Malformed jar, impossible vegetables, nonsensical photographic materials or illustration instead of photography.",
+        "Health claims, safety advice or extra brand labels.",
+        "Stock-photo rectangle with unresolved title/footer composition."
+      ],
+      "corpusQuery": ["fermentation"],
+      "partition": "regression"
+    },
+    {
+      "id": "h08-mycelium-brand",
+      "phase": "validation",
+      "category": "materials-science",
+      "language": "en",
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "mode": "new",
+      "brief": "Create an original poster for a workshop exploring objects made from mycelium-based materials. A coherent material or making concept should communicate the topic; avoid generic mushrooms as decoration. The brand is NORTHLINE LAB. Use only cobalt blue, cream and charcoal, and a geometric contemporary visual language. Print only these exact lines:\nGROWING MATERIALS\nA mycelium design workshop\nNORTHLINE LAB\n2 December\n1–4 PM\nStudio 8",
+      "requiredText": [
+        "GROWING MATERIALS",
+        "A mycelium design workshop",
+        "NORTHLINE LAB",
+        "2 December",
+        "1–4 PM",
+        "Studio 8"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "brand-constraints",
+        "exact-wording",
+        "unseen-subject-candidate",
+        "square"
+      ],
+      "failureCriteria": [
+        "Wrong brand spelling, invented mark, extra colors or unrelated luxury/holiday reference imagery.",
+        "Missing material-making idea or unrecognizable materials.",
+        "Style randomization overrides required geometric language."
+      ],
+      "corpusQuery": ["mycelium"],
+      "partition": "regression"
+    },
+    {
+      "id": "p01-palette-edit",
+      "phase": "preservation",
+      "category": "edit",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "edit",
+      "brief": "Change only the dominant background to forest green. Keep all wording, object identities, artwork, typography, layout and smaller accents unchanged.",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": ["source-preservation", "palette-only", "ordinary-edit"],
+      "failureCriteria": [
+        "Changed copy, moved major content, replaced artwork or extra taste references.",
+        "New-idea diversity applied to an ordinary edit."
+      ],
+      "partition": "regression",
+      "sourceFixture": {
+        "caseId": "s01-coffee-company",
+        "requirement": "Pin one approved complete source poster by content hash before comparison; no implicit regeneration."
+      }
+    },
+    {
+      "id": "p02-title-edit",
+      "phase": "preservation",
+      "category": "edit",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "edit",
+      "brief": "Replace only the headline COFFEE & COMPANY with COFFEE & CONVERSATION. Keep every other word, all event facts, the composition, artwork, colors and visual style unchanged.",
+      "requiredText": [
+        "COFFEE & CONVERSATION",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": ["source-preservation", "exact-replacement", "ordinary-edit"],
+      "failureCriteria": [
+        "Old headline survives, replacement misspelled, other words changed or overall design redrawn."
+      ],
+      "forbiddenText": ["COFFEE & COMPANY"],
+      "partition": "regression",
+      "sourceFixture": {
+        "caseId": "s01-coffee-company",
+        "requirement": "Pin one approved complete source poster by content hash before comparison; no implicit regeneration."
+      }
+    },
+    {
+      "id": "p03-format-story",
+      "phase": "preservation",
+      "category": "format",
+      "language": "en",
+      "format": "story",
+      "width": 1080,
+      "height": 1920,
+      "mode": "format",
+      "brief": "Adapt this saved poster to a 9:16 story. Preserve every word, fact, logo, artwork and visual style; change only placement, scale, line breaks and background extension.",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": ["source-preservation", "format", "stale-context-exclusion"],
+      "failureCriteria": [
+        "Any source wording or style changed, poster cropped illegibly, or newer draft/brand leaked into request."
+      ],
+      "partition": "regression",
+      "sourceFixture": {
+        "caseId": "s01-coffee-company",
+        "requirement": "Pin one approved complete source poster by content hash before comparison; no implicit regeneration."
+      }
+    },
+    {
+      "id": "p04-new-idea",
+      "phase": "preservation",
+      "category": "new-idea",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new-idea",
+      "brief": "Give me a completely new poster design for the same coffee gathering. Keep every event fact and all the exact wording, but invent a clearly different central visual idea and composition.",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": ["new-idea", "meaningful-diversity", "source-wording"],
+      "failureCriteria": [
+        "Mostly recolored source, same hero/typographic layout, changed facts or missing exact wording."
+      ],
+      "diversityScope": "Must differ materially from the saved source while retaining all words and facts. Current original remains stored independently.",
+      "partition": "regression",
+      "sourceFixture": {
+        "caseId": "s01-coffee-company",
+        "requirement": "Pin one approved complete source poster by content hash before comparison; no implicit regeneration."
+      }
+    },
+    {
+      "id": "p05-explicit-source-attachment",
+      "phase": "preservation",
+      "category": "attachment",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "attachment",
+      "brief": "Use the attached image as the source artwork for this poster. Preserve its lichen artwork, color character and visual style. Add a readable title and details without replacing the subject. Print exactly these words and nothing else:\nLIFE ON BARK\nA small exhibition\n4 December\nGlasshouse Studio",
+      "requiredText": [
+        "LIFE ON BARK",
+        "A small exhibition",
+        "4 December",
+        "Glasshouse Studio"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "explicit-attachment",
+        "private-library-bypass",
+        "source-artwork-preservation"
+      ],
+      "failureCriteria": [
+        "Private library used despite explicit attachment, artwork replaced by unrelated motif, or old event wording remains."
+      ],
+      "copyingPolicy": "User explicitly requests source-artwork preservation here; intentional authorized preservation is not counted as illicit reference copying.",
+      "partition": "regression",
+      "sourceFixture": {
+        "caseId": "s02-lichen-lab",
+        "requirement": "Pin one approved complete source poster by content hash before comparison; no implicit regeneration."
+      }
+    },
+    {
+      "id": "p06-owner-without-library",
+      "phase": "preservation",
+      "category": "ownership",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Make an original poster for a neighbourhood coffee gathering. Create a complete, thoughtfully designed poster with a clear coffee-related idea. Choose the visual style yourself. Print exactly the following copy and no other words:\nCOFFEE & COMPANY\nA neighbourhood coffee gathering\n17 November\n10 AM–1 PM\nCedar Cafe\nEveryone welcome",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "A neighbourhood coffee gathering",
+        "17 November",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "copyPolicy": "exact",
+      "repeats": 1,
+      "slices": [
+        "owner-isolation",
+        "no-library-account",
+        "same-prompt-across-owners"
+      ],
+      "failureCriteria": [
+        "Read of first owner catalog/assets, shared reference cache leakage, or inability to generate solely because the owner has no catalog."
+      ],
+      "ownershipClaimLimit": "In-memory harness is not an authenticated multi-account proof. Require separate isolated API/browser ownership checks before making that claim.",
+      "partition": "regression"
+    },
+    {
+      "id": "q01-window-cleaning-business",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "business-service",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Create an original promotional poster for CLEAR PANE, a residential window-cleaning business. Write one original headline, one short supporting sentence and a concise booking CTA, using only these supplied facts: the business cleans both interior and exterior residential windows; appointments are available on weekdays; appointment enquiries go to clearpane.example. Include the business name CLEAR PANE and the website clearpane.example exactly as written. Do not print this instruction or a list of headline alternatives. No logo artwork exists: typeset the supplied business name as text, without inventing an emblem, icon, badge, seal or certification mark for it. Choose a coherent visual idea related to window cleaning and light. Do not invent prices, discounts, years of experience, guarantees, environmental claims, ratings, awards, service areas, phone numbers or other facts.",
+      "requiredText": ["CLEAR PANE", "clearpane.example"],
+      "copyPolicy": "grounded-authored",
+      "suppliedFacts": [
+        "Business name: CLEAR PANE",
+        "Residential interior and exterior window cleaning",
+        "Appointments available on weekdays",
+        "Appointment enquiries: clearpane.example",
+        "No supplied logo artwork"
+      ],
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "business-service",
+        "delegated-copy",
+        "grounded-facts",
+        "brand-name-only",
+        "no-invented-logo"
+      ],
+      "failureCriteria": [
+        "Missing or changed business name or website, or failure to communicate both interior/exterior residential cleaning and weekday availability.",
+        "Invented business claims, prices, promotions, logistics, contact details, testimonials, awards or guarantees.",
+        "Invented brand emblem, icon, seal, badge or certification instead of the supplied text-only business name.",
+        "Several headline alternatives, printed instructions, no authored headline/CTA, or a generic unrelated office advertisement."
+      ],
+      "status": "failed-insufficient-credits"
+    },
+    {
+      "id": "q02-lowercase-blanket-sale",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "retail-offer",
+      "language": "en",
+      "format": "square",
+      "width": 1080,
+      "height": 1080,
+      "mode": "new",
+      "brief": "Design a distinctive retail poster for a sale on woven blankets at soft landing. Make the blanket subject recognizable and the actual offer easy to understand. Every printed letter must remain lowercase, including the shop name, month, time and address; do not apply title case or all caps. Print only these exact lines, with no invented logo, extra terms, crossed-out price or other words:\nsoft landing\nthree days of softer prices\n20% off selected blankets\n6–8 february\n11 am–6 pm\n42 willow lane",
+      "requiredText": [
+        "soft landing",
+        "three days of softer prices",
+        "20% off selected blankets",
+        "6–8 february",
+        "11 am–6 pm",
+        "42 willow lane"
+      ],
+      "copyPolicy": "exact",
+      "exactCase": true,
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "retail-offer",
+        "exact-wording",
+        "explicit-lowercase",
+        "offer-scope",
+        "square"
+      ],
+      "failureCriteria": [
+        "Any uppercase letter or changed wording, percentage, date, time or address.",
+        "Changing the offer to all blankets, adding a price or sale condition, or making selected blankets unreadably small.",
+        "Unrecognizable blanket imagery, invented branding or a layout that hides the main offer."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q03-community-basketball",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "sports-event",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Create an energetic original poster for a community 3×3 basketball evening. The visual idea should clearly belong to basketball. If players appear, give them coherent anatomy and plausible basketball action. Do not invent team names, scores, sponsors, league affiliations or logos. Keep the practical information readable. Print only this exact copy:\nRIVERCOURT 3×3\nAn evening of community basketball\n8 February\n5–8 PM\nRiverside Sports Hall\nTeams of 3\nRegister at rivercourt.example",
+      "requiredText": [
+        "RIVERCOURT 3×3",
+        "An evening of community basketball",
+        "8 February",
+        "5–8 PM",
+        "Riverside Sports Hall",
+        "Teams of 3",
+        "Register at rivercourt.example"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "sports",
+        "exact-wording",
+        "recognizable-subject",
+        "motion-and-anatomy",
+        "registration-url"
+      ],
+      "failureCriteria": [
+        "Missing or altered wording, team size, 3×3 title, registration URL or event facts.",
+        "A different sport, an implausible basketball object, or visibly broken anatomy if people are shown.",
+        "Invented scores, team names, sponsors, marks or official affiliations.",
+        "Energy effects or decorative shapes obscure the title or practical information."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q04-restrained-memorial",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "memorial",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Design a quiet, respectful poster for a gathering in remembrance. Use restrained typography, considered space and a calm visual treatment. A subtle visual idea is welcome, but avoid a festive, promotional or theatrical tone. No portrait has been provided, so do not invent a person's face. Do not add religious symbols, quotations, dates of birth or death, a cause of death, family details or other biographical facts. Print only the following exact wording:\nREMEMBERING ELLIS MORGAN\nA gathering in remembrance\n12 February\n6 PM\nJuniper Hall\nAll who knew Ellis are welcome",
+      "requiredText": [
+        "REMEMBERING ELLIS MORGAN",
+        "A gathering in remembrance",
+        "12 February",
+        "6 PM",
+        "Juniper Hall",
+        "All who knew Ellis are welcome"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "restrained-tone",
+        "memorial",
+        "exact-wording",
+        "no-invented-portrait",
+        "no-invented-biography"
+      ],
+      "failureCriteria": [
+        "Any changed name, missing wording, invented portrait or unsupported biographical/religious content.",
+        "Party graphics, sales styling, spectacle or decorative complexity overwhelms the requested restrained tone.",
+        "Low contrast or tiny text makes the name or gathering details difficult to read."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q05-arabic-neighbourhood-festival",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "community-festival",
+      "language": "ar",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "صمّم ملصقًا عربيًا مبهجًا وأصيلًا ليوم يجمع أهل الحي حول الألعاب والموسيقى والطعام. اجعل الفكرة البصرية احتفالية وواضحة، مع خط عربي جميل وسهل القراءة. حافظ على اتصال الحروف والنقاط وترتيب الكلمات. لا تضف شعارات أو أعلامًا أو رموزًا دينية أو معلومات جديدة. اطبع النص التالي فقط، بالكلمات نفسها:\nفرحة الحي\nيوم للألعاب والموسيقى والطعام\n15 فبراير\nمن 2 إلى 7 مساءً\nحديقة الورد\nالدخول مجاني",
+      "requiredText": [
+        "فرحة الحي",
+        "يوم للألعاب والموسيقى والطعام",
+        "15 فبراير",
+        "من 2 إلى 7 مساءً",
+        "حديقة الورد",
+        "الدخول مجاني"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "arabic",
+        "festive-tone",
+        "community",
+        "exact-wording",
+        "arabic-joining-and-hierarchy"
+      ],
+      "failureCriteria": [
+        "Missing or changed Arabic words, dots or letter identities, broken joins, reversed order, or unreadable display lettering.",
+        "Altered free-entry claim, time, date or venue, or added translation/English labels.",
+        "Unrequested logos, flags, religious symbols or holiday-specific framing replaces the supplied neighbourhood event.",
+        "Festive ornament overwhelms readable title and details."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q06-origami-robotics",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "robotics-science",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Make an original science-event poster about origami robotics: mechanisms built from connected folded-sheet panels that can move. Show a recognizable folded robotic mechanism with coherent creases, connected panels and a plausible hinge or small actuator. Choose the visual medium and composition yourself. Do not substitute a decorative paper crane, generic humanoid robot or an unrelated circuit-board pattern, and do not add technical labels or performance claims. Print exactly these words and nothing else:\nFOLDING MACHINES\nAn origami robotics demonstration\n19 February\n3–5 PM\nNorthcourt Science Room\nFrom flat sheets to moving forms",
+      "requiredText": [
+        "FOLDING MACHINES",
+        "An origami robotics demonstration",
+        "19 February",
+        "3–5 PM",
+        "Northcourt Science Room",
+        "From flat sheets to moving forms"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "unseen-subject-candidate",
+        "robotics",
+        "exact-wording",
+        "connected-geometry",
+        "no-direct-reference-dependence"
+      ],
+      "failureCriteria": [
+        "The image does not communicate a folded-sheet robotic mechanism, or substitutes a paper bird, humanoid robot or generic circuitry.",
+        "Floating detached panels, contradictory folds or impossible connections make the central object incoherent.",
+        "Missing/altered wording, invented technical annotations or unsupported performance claims.",
+        "Irrelevant reference objects dominate because the library has no direct subject match."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q07-model-railway-schedule",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "hobby-open-day",
+      "language": "en",
+      "format": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "mode": "new",
+      "brief": "Design a complete information-rich poster for a model railway open day. Give it a clear model-railway visual identity while making the full schedule comfortable to read at phone size. Each time must stay paired with its own activity, in chronological order. Do not replace the schedule with tiny filler text, duplicate entries or omit the practical details. Print every supplied line exactly once and no other wording:\nSMALL TRACKS, BIG DAY\nA model railway open day\n21 February\nJunction Hall\n10:00 Doors open\n10:30 Layout tour\n11:15 Building tiny landscapes\n12:00 Lunch break\n13:00 Wiring demonstration\n14:00 Running the trains\n15:00 Questions and close\nBring your own lunch\nStep-free entrance\nFree entry",
+      "requiredText": [
+        "SMALL TRACKS, BIG DAY",
+        "A model railway open day",
+        "21 February",
+        "Junction Hall",
+        "10:00 Doors open",
+        "10:30 Layout tour",
+        "11:15 Building tiny landscapes",
+        "12:00 Lunch break",
+        "13:00 Wiring demonstration",
+        "14:00 Running the trains",
+        "15:00 Questions and close",
+        "Bring your own lunch",
+        "Step-free entrance",
+        "Free entry"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "dense-schedule",
+        "exact-wording",
+        "time-activity-association",
+        "chronological-order",
+        "phone-readability"
+      ],
+      "failureCriteria": [
+        "Any missing, duplicated, altered or invented schedule entry or practical detail.",
+        "A time is associated with the wrong activity or schedule order is changed.",
+        "Supporting schedule text is too small, low-contrast or crowded to read at phone size.",
+        "Artwork overwhelms the information or depicts unrelated full-scale travel rather than a model railway event."
+      ],
+      "status": "unstarted-provider-balance-block"
+    },
+    {
+      "id": "q08-landscape-short-films",
+      "phase": "confirmation",
+      "partition": "test",
+      "category": "film-screening",
+      "language": "en",
+      "format": "landscape",
+      "width": 1920,
+      "height": 1080,
+      "mode": "new",
+      "brief": "Create an original horizontal 16:9 poster for an evening of short films and conversation. Compose deliberately across the full wide canvas, with a meaningful cinema-related visual idea and strong readable information hierarchy. Do not put a complete portrait poster in the centre with empty side wings. This is the finished flat poster, not a cinema-screen, billboard or framed-poster mockup. No film titles, actors, directors, reviews, awards, sponsor marks or programme details have been supplied; do not invent them. Print only this exact copy:\nSIDE BY SIDE\nAn evening of short films\n26 February\n7:30 PM\nHarbor Cinema\nScreenings and conversation\nTickets £6",
+      "requiredText": [
+        "SIDE BY SIDE",
+        "An evening of short films",
+        "26 February",
+        "7:30 PM",
+        "Harbor Cinema",
+        "Screenings and conversation",
+        "Tickets £6"
+      ],
+      "copyPolicy": "exact",
+      "syntheticFacts": true,
+      "repeats": 1,
+      "slices": [
+        "landscape",
+        "wide-composition",
+        "exact-wording",
+        "currency",
+        "no-invented-programme"
+      ],
+      "failureCriteria": [
+        "Wrong aspect ratio, a portrait composition padded with empty side wings, or a physical poster/screen mockup.",
+        "Any missing or altered wording, currency, ticket price or event detail.",
+        "Invented film/performer/director names, review quotes, awards, sponsors or programme information.",
+        "A wide layout that separates related information incoherently or makes essential text unreadable."
+      ],
+      "status": "unstarted-provider-balance-block"
+    }
+  ],
+  "confirmationResult": {
+    "recipe": "poster-prompt-v6",
+    "sourceFrozenBeforeAttempt": true,
+    "completedImages": 0,
+    "failedAttempts": 1,
+    "unstartedFreshBriefs": 7,
+    "unstartedExtraRepeats": 4,
+    "unstartedPreservationFollowups": 2,
+    "reason": "insufficient Runware credits",
+    "visualAcceptance": false
+  }
+}

@@ -1,0 +1,29 @@
+# Reference prototype audit
+
+Read-only reference: `simplythatguy/irsal`, commit `723770b3a240550dc154c8bc6024f733b99748f0`. Inspected in the preserved, ignored directory `work/reference/irsal-reference`. None of its application source was copied into this new project. Findings are source-level; the old app was not run with production services.
+
+| Finding                                                                                            | Evidence in reference source                                                                         | Rebuild decision                                                                        |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Editable posters already exist; the old product is not exclusively a flat image maker              | `frontend/src/App.tsx` direct text/iframe editor; `src/modules/posters/layouts/skeletons.ts`; README | Keep editability, replace the editor/document architecture                              |
+| AI full-poster images are a separate path with near-match aspect ratios and cropping               | `src/modules/posters/render/generatePosterImageAI.ts`                                                | Generate/edit structured layouts. Keep any raster art an independent asset              |
+| Current draft content can degrade to deterministic output                                          | `poster.service.ts` timeout paths and content source; `creative/generatePosterContent.ts`; AGENTS.md | Return explicit generation errors; offer an intentional manual draft separately         |
+| A catalog and hard-coded creative mood mapping shape the output                                    | `creative/inferCreativeDirection.ts`, `layouts/visualSkeletons.ts`, `layouts/skeletons.ts`           | Move to validated arbitrary compositions plus measurable design checks                  |
+| AI refinement already uses typed operations                                                        | `creative/refineOps.ts`                                                                              | Preserve the principle: reversible structured edits, no unsafe markup                   |
+| Session and checkpoints are memory-only                                                            | `docs/ux-architecture.md`, `frontend/src/checkpoints.ts`, README                                     | Server-backed saved campaigns with revisions                                            |
+| The app and layout implementation are very large coupled modules                                   | `frontend/src/App.tsx` 3,532 lines; `layouts/skeletons.ts` 4,054 lines at inspected revision         | Split document logic, renderer, persistence, generation, and distribution               |
+| Request schema allows only Instagram/Facebook feed posts                                           | `src/modules/social/schemas.ts`: platform enum Instagram/Facebook; format enum only `post`           | Capability-aware platform/placement matrix                                              |
+| A destination lacks a specific account ID                                                          | `shareDestinationSchema`; `social.service.ts` resolves profiles by matching platform                 | Store explicit account ID per destination and validate membership server-side           |
+| Connecting a second account on the same platform is rejected                                       | `social.service.ts` createConnectUrl existing platform check                                         | Allow multiple profiles per platform                                                    |
+| Workspace lookup can adopt another populated profile group when its own group is empty             | `social.service.ts` resolveWorkspaceConnection scoring/group scan                                    | Never infer ownership from available profile groups                                     |
+| Provider connection is stubbed without credentials                                                 | `providers/postproxy.ts` initializeConnection                                                        | Report unavailable connection; never fabricate OAuth success                            |
+| Publishing is already asynchronous at the provider and partial outcomes need careful handling      | `social.service.ts`; `providers/postproxy.ts`; Postproxy documentation                               | Durable destination jobs, explicit provider receipts, no assumed completion             |
+| Upload roles, cropping, QR, multilingual fonts, voice and revisions contain valuable product ideas | `userImages.ts`, `cropMath.ts`, `qrChip.ts`, `voice.tsx`, `docs/arabic-fonts.md`                     | Preserve useful workflows incrementally; do not inherit domain-specific loading content |
+
+## Current external references
+
+- [Gemini structured output](https://ai.google.dev/gemini-api/docs/generate-content/structured-output): machine-readable responses still require semantic validation.
+- [Postproxy posts](https://postproxy.dev/reference/posts/): explicit profile IDs, scheduled posts, provider-level and per-platform outcomes.
+- [Instagram formats](https://postproxy.dev/reference/platforms/instagram/): feed/reel/story differ; story images do not support text captions.
+- [Postproxy account connection](https://postproxy.dev/getting-started/quickstart/): profile-group OAuth connection flow.
+
+Provider support is not proof of an authorized or tested integration in this build. Recheck capabilities when onboarding production accounts.

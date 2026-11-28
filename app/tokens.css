@@ -1,0 +1,300 @@
+/* Irsal design system v2. One warm neutral family, one type scale, one
+   spacing grid, five radii, three elevations and one motion vocabulary for
+   Studio, public event pages and the landing. Older token families
+   (--design-*, --ep-*, shadcn roles) alias these. See docs/DESIGN-SYSTEM.md. */
+:root {
+  --ds-chrome: #f4f3ef;
+  --ds-surface: #ffffff;
+  --ds-raised: #ffffff;
+  --ds-overlay: #ffffff;
+  --ds-fill-1: rgb(26 25 21 / 0.04);
+  --ds-fill-2: rgb(26 25 21 / 0.07);
+  --ds-fill-3: rgb(26 25 21 / 0.11);
+  --ds-line: rgb(26 25 21 / 0.09);
+  --ds-line-strong: rgb(26 25 21 / 0.18);
+  --ds-ink: #1a1915;
+  --ds-ink-2: #5f5c55;
+  --ds-ink-3: #8c887f;
+  /* Placeholders: quieter than any content ink, still 4.5:1 on the surface and the chrome. */
+  --ds-ink-hint: #716d66;
+  --ds-ink-disabled: rgb(26 25 21 / 0.32);
+  /* Done, confirmed and complete states take the brand blue, never a stock green. */
+  --ds-success: #4558e0;
+  --ds-success-soft: var(--ds-brand-soft);
+  --ds-warning: #8f5f00;
+  --ds-warning-soft: rgb(196 132 0 / 0.12);
+  --ds-brand-soft: rgb(82 102 235 / 0.08);
+  --ds-scrim: rgb(20 19 16 / 0.32);
+  --ds-shadow-color: 30 24 16;
+  --ds-elev-1: 0 1px 2px rgb(var(--ds-shadow-color) / 0.06), 0 2px 6px rgb(var(--ds-shadow-color) / 0.05);
+  --ds-elev-2: 0 2px 4px rgb(var(--ds-shadow-color) / 0.05), 0 10px 28px rgb(var(--ds-shadow-color) / 0.11);
+  --ds-elev-3: 0 4px 10px rgb(var(--ds-shadow-color) / 0.06), 0 24px 64px rgb(var(--ds-shadow-color) / 0.18);
+  --ds-edge: inset 0 0 0 1px rgb(26 25 21 / 0.06);
+  --ds-glow-opacity: 0.55;
+  --ds-glow-tone: saturate(1.3);
+  --ds-glow-blur: 20px;
+  --ds-focus: var(--studio-brand, #5266eb);
+  /* Filled blue actions keep the blue ring; its 2px offset separates it from the fill. */
+  --ds-focus-on-brand: var(--ds-focus);
+  --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238c887f' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ds-check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
+  /* Two content widths. Lists and tools (Plan's board included) sit on the 720
+     column, the event page on 1040. Screens adopt them through .ds-screen
+     (app/v2-shell.css), and the composer takes the width of the column above it. */
+  --ds-column-tool: 720px;
+  --ds-column-event: 1040px;
+  --ds-gutter: 32px;
+  --ds-composer-height: 76px;
+  /* The top bar and every phone header. */
+  --ds-bar-height: 56px;
+  /* One composer geometry (Create, the host composer, the Chat sheet): a
+     pill whose actions are circles inset 4px all round, so the placeholder,
+     every action and the pill's curve share one centre line and one centre. */
+  --ds-composer-field: 52px;
+  --ds-composer-inset: 4px;
+  --ds-composer-action: calc(var(--ds-composer-field) - 2 * var(--ds-composer-inset));
+  --ds-composer-radius: calc(var(--ds-composer-field) / 2);
+  /* Nested corners are concentric: inner radius = outer radius - inset. The
+     segmented control's selected segment sits 2px inside its 14px track. */
+  --ds-segmented-inset: 2px;
+  --ds-segment-radius: calc(var(--ds-radius-md) - var(--ds-segmented-inset));
+  /* The selected segment: a white lift in light; in dark the overlay step with its hairline,
+     because dark raised sits below the track's tint. */
+  --ds-segment-selected: var(--ds-raised);
+  --ds-segment-selected-shadow: var(--ds-elev-1);
+
+  --ds-font: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-text-xs: 12px;
+  --ds-text-sm: 14px;
+  --ds-text-md: 16px;
+  --ds-text-lg: 20px;
+  --ds-text-xl: 24px;
+  --ds-text-2xl: 28px;
+  --ds-text-3xl: 34px;
+  --ds-text-4xl: 44px;
+  --ds-leading-xs: 16px;
+  --ds-leading-sm: 20px;
+  --ds-leading-md: 24px;
+  --ds-leading-lg: 26px;
+  --ds-leading-xl: 30px;
+  --ds-leading-2xl: 34px;
+  --ds-leading-3xl: 40px;
+  --ds-leading-4xl: 48px;
+  --ds-track-sm: -0.006em;
+  --ds-track-md: -0.011em;
+  --ds-track-lg: -0.017em;
+  --ds-track-xl: -0.02em;
+  --ds-track-display: -0.024em;
+
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-space-24: 96px;
+
+  --ds-radius-xs: 6px;
+  --ds-radius-sm: 10px;
+  --ds-radius-md: 14px;
+  --ds-radius-lg: 20px;
+  --ds-radius-full: 999px;
+
+  /* Motion (docs/DESIGN-SYSTEM.md → Motion). Exits run about 30% faster than their enters. */
+  --ds-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* A soft spring that overshoots about 4% once: success moments only. */
+  --ds-ease-spring: linear(0, 0.13 6%, 0.45 14%, 0.78 24%, 0.97 34%, 1.04 44%, 1.03 56%, 1.005 72%, 1);
+  --ds-ease-pop: var(--ds-ease-spring);
+  --ds-dur-1: 120ms;
+  --ds-dur-2: 200ms;
+  /* A pen stroke: under way at once, slowing into its end (the success check's draw). */
+  --ds-ease-draw: cubic-bezier(0.25, 0.6, 0.3, 1);
+  --ds-dur-3: 240ms;
+  --ds-dur-4: 300ms;
+  --ds-dur-5: 500ms;
+  --ds-dur-count: 600ms;
+  --ds-dur-exit-2: 140ms;
+  --ds-dur-exit-4: 210ms;
+}
+@media (max-width: 640px) {
+  :root {
+    --ds-gutter: 20px;
+    --ds-glow-blur: 12px;
+  }
+}
+
+.dark,
+[data-ds-theme='dark'] {
+  --ds-chrome: #121110;
+  --ds-surface: #1a1917;
+  --ds-raised: #23221f;
+  --ds-overlay: #2b2a26;
+  --ds-fill-1: rgb(243 242 237 / 0.05);
+  --ds-fill-2: rgb(243 242 237 / 0.09);
+  --ds-fill-3: rgb(243 242 237 / 0.14);
+  --ds-line: rgb(243 242 237 / 0.1);
+  --ds-line-strong: rgb(243 242 237 / 0.2);
+  --ds-ink: #f3f2ed;
+  --ds-ink-2: #bfbcb3;
+  --ds-ink-3: #8e8b83;
+  --ds-ink-hint: #9a978f;
+  --ds-ink-disabled: rgb(243 242 237 / 0.32);
+  --ds-success: #9aa7ff;
+  --ds-success-soft: var(--ds-brand-soft);
+  --ds-warning: #e3b341;
+  --ds-warning-soft: rgb(227 179 65 / 0.14);
+  --ds-brand-soft: rgb(82 102 235 / 0.14);
+  --ds-scrim: rgb(0 0 0 / 0.5);
+  --ds-shadow-color: 0 0 0;
+  --ds-elev-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --ds-elev-2: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --ds-elev-3: 0 4px 12px rgb(0 0 0 / 0.36), 0 28px 72px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --ds-edge: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  --ds-segment-selected: var(--ds-overlay);
+  --ds-segment-selected-shadow: var(--ds-edge), var(--ds-elev-1);
+  /* On a dark surface a poster's own pixels are mostly dark too: lifted, they read as light at
+     the same reach as in light mode instead of a faint shadow. */
+  --ds-glow-opacity: 0.8;
+  --ds-glow-tone: saturate(1.5) brightness(1.5);
+  --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e8b83' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'],
+  [data-ds-theme='system'] {
+    --ds-chrome: #121110;
+    --ds-surface: #1a1917;
+    --ds-raised: #23221f;
+    --ds-overlay: #2b2a26;
+    --ds-fill-1: rgb(243 242 237 / 0.05);
+    --ds-fill-2: rgb(243 242 237 / 0.09);
+    --ds-fill-3: rgb(243 242 237 / 0.14);
+    --ds-line: rgb(243 242 237 / 0.1);
+    --ds-line-strong: rgb(243 242 237 / 0.2);
+    --ds-ink: #f3f2ed;
+    --ds-ink-2: #bfbcb3;
+    --ds-ink-3: #8e8b83;
+    --ds-ink-hint: #9a978f;
+    --ds-ink-disabled: rgb(243 242 237 / 0.32);
+    --ds-success: #9aa7ff;
+    --ds-success-soft: var(--ds-brand-soft);
+    --ds-warning: #e3b341;
+    --ds-warning-soft: rgb(227 179 65 / 0.14);
+    --ds-brand-soft: rgb(82 102 235 / 0.14);
+    --ds-scrim: rgb(0 0 0 / 0.5);
+    --ds-shadow-color: 0 0 0;
+    --ds-elev-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --ds-elev-2: 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.36), inset 0 1px 0 rgb(255 255 255 / 0.04);
+    --ds-elev-3: 0 4px 12px rgb(0 0 0 / 0.36), 0 28px 72px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.05);
+    --ds-edge: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    --ds-segment-selected: var(--ds-overlay);
+    --ds-segment-selected-shadow: var(--ds-edge), var(--ds-elev-1);
+    --ds-glow-opacity: 0.8;
+    --ds-glow-tone: saturate(1.5) brightness(1.5);
+  --ds-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e8b83' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+
+:where(svg.lucide) {
+  stroke-width: 1.75;
+}
+
+.ds-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The event's own poster casts a soft blur of its pixels under its frame:
+   the page gets the event's colour without tinting anything behind text. */
+.ds-poster-glow {
+  position: relative;
+  isolation: isolate;
+}
+/* The glow image sits one blur radius inside the poster's top and sides, so its
+   light reaches one blur radius past those edges and two below. Every frame
+   leaves that room free of clipping (tests/browser/studio-poster-glow.spec.ts):
+   a glow cut by a container's edge is worse than none. */
+.ds-poster-glow > .ds-poster-glow-light {
+  position: absolute;
+  top: var(--ds-glow-blur);
+  left: var(--ds-glow-blur);
+  z-index: -1;
+  width: calc(100% - 2 * var(--ds-glow-blur));
+  height: calc(100% - var(--ds-glow-blur));
+  max-width: none;
+  object-fit: cover;
+  border-radius: inherit;
+  filter: blur(var(--ds-glow-blur)) var(--ds-glow-tone);
+  opacity: var(--ds-glow-opacity);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes ds-pop {
+  40% {
+    transform: scale(1.12);
+  }
+}
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-draw {
+  from {
+    stroke-dashoffset: var(--ds-draw-length, 24);
+  }
+}
+
+/* Reduced motion: every finite animation and transition lands on its final state at once. Only
+   indicators of real ongoing work (spinners, the voice orb's own rules) keep running. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-dur-1: 0ms;
+    --ds-dur-2: 0ms;
+    --ds-dur-3: 0ms;
+    --ds-dur-4: 0ms;
+    --ds-dur-5: 0ms;
+    --ds-dur-count: 0ms;
+    --ds-dur-exit-2: 0ms;
+    --ds-dur-exit-4: 0ms;
+  }
+  :root *:not([class*='spin']),
+  :root *::before,
+  :root *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+:root[data-reduce-motion='true'] {
+  --ds-dur-1: 0ms;
+  --ds-dur-2: 0ms;
+  --ds-dur-3: 0ms;
+  --ds-dur-4: 0ms;
+  --ds-dur-5: 0ms;
+  --ds-dur-count: 0ms;
+  --ds-dur-exit-2: 0ms;
+  --ds-dur-exit-4: 0ms;
+}
+:root[data-reduce-motion='true'] *:not([class*='spin']),
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}

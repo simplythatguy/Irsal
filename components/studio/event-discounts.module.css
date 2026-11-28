@@ -1,0 +1,81 @@
+.list {
+  display: grid;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.row > div {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row span {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.editor > label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+}
+.editor select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--foreground);
+}
+.scope {
+  grid-column: 1 / -1;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.scope legend {
+  margin-bottom: 8px;
+}
+.scope label,
+.editor > label.scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.editor > p,
+.editor > .actions {
+  grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor select {
+    min-height: 44px;
+  }
+  .scope label,
+  .editor > label.scope {
+    min-height: 44px;
+  }
+}

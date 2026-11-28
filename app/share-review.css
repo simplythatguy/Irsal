@@ -1,0 +1,1394 @@
+/* Share is a sequence of independent, reviewed account/type drafts. */
+.share-review-page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: min(100%, calc(var(--ds-column-tool) + 2 * var(--ds-gutter)));
+  min-width: 0;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: var(--ds-space-10) var(--ds-gutter) var(--ds-space-5);
+}
+@media (max-width: 640px) {
+  .share-review-page {
+    padding-top: var(--ds-space-4);
+  }
+}
+/* Share uses the shared tool head (.ds-screen-head): Back hangs in the gutter beside the
+   "Share" title at the column edge, and the head's last item (Sandbox) ends the column. */
+.share-review-toolbar {
+  position: relative;
+  flex: none;
+  flex-wrap: nowrap;
+}
+.share-review-toolbar > .share-review-back[data-slot='button'] {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + var(--ds-space-2));
+  translate: 0 -50%;
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .share-review-toolbar > .ds-screen-title {
+    padding-inline-start: var(--ds-space-10);
+  }
+  .share-review-toolbar > .share-review-back[data-slot='button'] {
+    right: auto;
+    left: calc(-1 * var(--ds-space-2));
+  }
+}
+@media (max-width: 640px) {
+  .share-review-toolbar > .share-review-back[data-slot='button'] {
+    position: static;
+    translate: none;
+    margin-inline-start: calc(-1 * var(--ds-space-3));
+  }
+}
+/* Each step sits one head gap under the title, like every other tool. */
+.share-review-stage {
+  text-wrap: pretty;
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  margin-block: 0 auto;
+  padding-block: 0 var(--ds-space-6);
+}
+/* Above phones each step is one focused task: the title and the step travel together, centred
+   between the top bar and the composer's field. The scroll area already reserves the 24px fade and
+   the composer row's 8px top padding under the page, so the page's bottom padding gives those back
+   to match its top. A window too short for the step scrolls from the top. */
+@media (min-width: 641px) {
+  .share-review-page {
+    justify-content: safe center;
+  }
+  .share-review-stage {
+    margin-block: 0;
+    padding-block: 0;
+  }
+  :root .studio-workspace:has(> .studio-composer-row) .share-review-page {
+    padding-bottom: calc(var(--ds-space-10) - var(--ds-space-6) - var(--ds-space-2));
+  }
+}
+.share-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-8);
+  text-align: center;
+}
+/* Under the Share title a step's question is a 20px prompt; the finished result keeps the
+   display size, since it is the moment the host came for. */
+.share-review-heading h2 {
+  margin: 0;
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-lg);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-xl);
+  outline: none;
+}
+.share-review-page[data-finished] .share-review-heading h2 {
+  font-size: var(--ds-text-2xl);
+  line-height: var(--ds-leading-2xl);
+}
+/* The poster being shared sits above the post-type question and the finished result. */
+.share-stage-poster {
+  width: 152px;
+  margin: 0 auto var(--ds-space-6);
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-elev-2), var(--ds-edge);
+  animation: ds-rise var(--ds-dur-4) var(--ds-ease-out) both;
+}
+.share-stage-poster > .poster-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.share-accounts-step,
+.share-types-step {
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+.share-accounts-step {
+  max-width: 760px;
+}
+/* The padding leaves room for focus rings; the negative inset keeps the first circle on the gutter. */
+.share-accounts-scroll {
+  width: calc(100% + 12px);
+  min-width: 0;
+  margin-inline: -6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 6px;
+}
+.share-accounts-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: max-content;
+  margin-inline: auto;
+}
+/* Eight circles do not fit (8 x 44 + 7 x 12 = 436): the row bleeds to both screen edges, so a
+   circle passes under the screen's edge rather than a box line, and the gap sets the seventh
+   circle across the right edge at rest, so the row shows that it scrolls. */
+@container (max-width: 435px) {
+  .share-accounts-scroll {
+    width: calc(100% + 2 * var(--ds-gutter));
+    margin-inline: calc(-1 * var(--ds-gutter));
+    padding-inline: 0;
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+  .share-accounts-row {
+    gap: clamp(8px, (100cqi + var(--ds-gutter) - 22px) / 6 - 44px, 20px);
+    margin-inline: 0;
+    padding-inline: var(--ds-gutter);
+  }
+}
+/* Too narrow for six whole circles and an 8px gap: the sixth crosses the edge instead. */
+@container (max-width: 313px) {
+  .share-accounts-row {
+    gap: clamp(8px, (100cqi + var(--ds-gutter) - 22px) / 5 - 44px, 20px);
+  }
+}
+/* Beat the shared :root button sizing, including controls inside the footer. */
+:root .share-review-page [data-slot='button'][data-size^='icon'],
+:root .share-review-content [data-slot='button'][data-size^='icon'],
+:root .share-receipt[data-slot='button'][data-size='icon'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+:root .share-review-page .share-account-choice[data-slot='button'] {
+  position: relative;
+  background: transparent;
+  color: var(--foreground);
+  transition: none;
+  transform: none;
+  translate: none;
+}
+:root .share-review-page .share-account-choice[data-slot='button']:hover,
+:root .share-review-page .share-account-choice[data-slot='button']:active {
+  background: transparent;
+  transform: none;
+  translate: none;
+  box-shadow: none;
+}
+/* One selection (.ds-choice): each logo's disc fills its circle, and a chosen one turns that
+   disc grey under an ink check, with no second ring around it. */
+:root .share-review-page .share-account-choice :is(.share-account-avatar, .share-platform-avatar) {
+  width: 100%;
+  height: 100%;
+}
+:root .share-review-page .share-account-choice[aria-pressed='true'],
+:root .share-review-page .share-account-choice[aria-pressed='true']:hover,
+:root .share-review-page .share-account-choice[aria-pressed='true']:active {
+  background: transparent;
+  box-shadow: none;
+}
+:root .share-review-page .share-account-choice[aria-pressed='true'] .share-account-avatar > [data-slot='avatar'] {
+  background: var(--ds-fill-2);
+}
+.share-type-choices button[aria-pressed='true'],
+.share-poster-choice[aria-pressed='true'],
+.share-track-choice[aria-pressed='true'] {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+:root .share-review-page .share-account-choice:focus-visible,
+.share-type-account:focus-visible,
+.share-review-account:focus-visible,
+.share-options-disclosure > summary:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 2px;
+}
+.share-poster-choice small,
+.share-track-choice small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.share-account-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  transform-origin: top left;
+}
+.share-account-avatar > [data-slot='avatar'] {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--ds-fill-1);
+}
+.share-account-avatar > [data-slot='avatar']::after {
+  display: none;
+}
+.share-account-avatar [data-slot='avatar-fallback'] {
+  background: transparent;
+}
+.share-account-avatar.is-small {
+  width: 28px;
+  height: 28px;
+}
+.share-platform-badge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--background);
+  border-radius: 50%;
+  background: var(--secondary);
+}
+.share-platform-badge svg {
+  width: 100%;
+  height: 100%;
+}
+.share-account-avatar.is-small .share-platform-badge {
+  width: 14px;
+  height: 14px;
+  padding: 2px;
+}
+.share-platform-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-1);
+  height: 40px;
+  width: 40px;
+}
+.share-platform-avatar svg,
+.share-account-avatar [data-slot='avatar-fallback'] svg {
+  width: 50%;
+  height: 50%;
+  color: var(--foreground);
+}
+.share-step-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-3);
+  margin-top: var(--ds-space-6);
+}
+.share-step-reason {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.share-types-step {
+  max-width: 480px;
+}
+.share-type-rows {
+  display: grid;
+}
+/* One value row per account: identity at left, its post types at right. */
+.share-type-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 64px;
+  padding-block: var(--ds-space-2);
+}
+.share-type-row + .share-type-row {
+  border-top: 1px solid var(--ds-line);
+}
+.share-type-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+.share-type-name strong {
+  overflow: hidden;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.share-type-name small {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.share-type-account,
+.share-review-account {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.share-type-choices {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+}
+:root
+  .share-review-page
+  .share-type-choices
+  [data-slot='button'][data-size='sm'] {
+  height: 36px;
+  min-height: 36px;
+  padding-inline: var(--ds-space-3);
+  border-color: var(--ds-line-strong);
+  background: transparent;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+:root
+  .share-review-page
+  .share-type-choices
+  [data-slot='button'][data-size='sm'][aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+/* The review is one column with one left edge: the account row, the post as one card, then the
+   action row. Only the pager and the caption's count sit on the right edge. Above phones the
+   column is 560px (--share-review-column, which the composer takes too), the Share title
+   included, centred between the top bar and the composer. */
+.share-review-page:has(.share-current-review) {
+  width: min(100%, calc(var(--share-review-column) + 2 * var(--ds-gutter)));
+}
+.share-current-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+  width: 100%;
+  min-width: 0;
+}
+/* The account is named: its avatar, then its name over "Platform · Type", and the pager on the
+   right of the same row. */
+.share-review-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  min-height: 44px;
+}
+.share-review-head > .share-review-account {
+  width: 44px;
+  height: 44px;
+  place-items: center start;
+  margin-inline-end: -4px;
+}
+.share-review-head > .share-review-account .share-account-avatar {
+  width: 40px;
+  height: 40px;
+}
+.share-review-who {
+  flex: 1;
+  min-width: 0;
+}
+.share-review-who > p {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.share-review-name {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: 20px;
+}
+.share-review-type {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: 16px;
+}
+/* The pager's arrows keep their 44px targets, which hang into the gutter so the "›" glyph ends on
+   the column's right edge. */
+.share-review-sequence {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-inline: calc(-1 * var(--ds-space-3)) -20px;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.share-review-sequence > span {
+  padding-inline: var(--ds-space-1);
+  text-align: center;
+  white-space: nowrap;
+}
+/* The post is one card on a filled surface, in the order it will appear: the caption edited in
+   place, its link, the poster, then the caption's tools as the footer. Post options and the
+   WhatsApp recipient sit directly above it, on the same edge. */
+.share-review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-3);
+  min-width: 0;
+  padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-fill-2);
+  transition:
+    border-color var(--ds-dur-2) var(--ds-ease),
+    box-shadow var(--ds-dur-2) var(--ds-ease);
+  animation: share-review-enter 220ms ease-out both;
+}
+.share-review-card > * {
+  max-width: 100%;
+}
+/* The footer's 44px row supplies the card's bottom space; without it the card closes evenly. */
+.share-review-card:not(:has(> .share-caption-tools)) {
+  padding-bottom: var(--ds-space-4);
+}
+/* The caption edits in place: pointing at it strengthens the card's edge, and editing rings the
+   whole card, like a field. */
+.share-review-card:has(.share-caption-field textarea:hover) {
+  border-color: var(--ds-line-strong);
+}
+.share-review-card:has(.share-caption-field textarea:focus-visible) {
+  box-shadow: 0 0 0 2px var(--brand-focus);
+}
+:root .share-caption-field textarea[data-slot='textarea'] {
+  cursor: text;
+}
+.share-caption-field {
+  align-self: stretch;
+  min-width: 0;
+}
+:root .share-caption-field textarea[data-slot='textarea'] {
+  min-height: 1lh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  resize: none;
+  field-sizing: content;
+  font-size: var(--ds-text-sm);
+  line-height: 1.55;
+}
+.share-review-note {
+  margin: 0;
+}
+/* The poster is complete, never cropped, and left-aligned in the card; its corner actions sit on
+   its corner. Above phones its height follows the window, so a feed post stays in view (274px
+   wide for a feed poster in a 900px window); on phones a feed poster is 200px wide and the post
+   scrolls above the pinned actions. */
+.share-review-poster {
+  --preview-height: clamp(200px, calc(100dvh - 557px), 360px);
+  position: relative;
+  width: min(100%, calc(var(--preview-height) * var(--poster-ratio)));
+  min-width: 0;
+}
+/* With no poster yet, the poster's place holds what is missing and how to add it, left-aligned. */
+.share-review-card .share-missing-poster {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0 var(--ds-space-5);
+  /* The actions' 44px targets reach into the card's padding, so the card closes evenly. */
+  margin-bottom: -12px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: start;
+}
+.share-review-card .share-missing-poster p {
+  flex-basis: 100%;
+  max-width: none;
+  margin: 0;
+}
+/* Choose poster and New size are quiet actions in the brand ink, like Mark reviewed: what to do
+   next, without boxes inside the card. */
+:root .share-review-card .share-missing-poster > [data-slot='button'][data-variant='outline'] {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--studio-brand-text);
+}
+:root .share-review-card .share-missing-poster > [data-slot='button'][data-variant='outline']:is(:hover, :focus-visible):not(:disabled) {
+  background: transparent;
+  color: var(--studio-brand-text);
+  text-decoration: underline;
+}
+.share-review-poster:has(> .share-missing-poster) {
+  width: 100%;
+}
+.share-review-poster .share-preview-art,
+.share-review-poster .share-preview-image {
+  overflow: hidden;
+  border-radius: var(--ds-radius-md);
+}
+.share-review-poster .share-preview-image-placeholder {
+  background: var(--ds-fill-1);
+}
+.share-review-poster .share-preview-art {
+  justify-content: flex-start;
+}
+/* The image fills the poster's width at its own ratio. */
+.share-review-poster .share-preview-image,
+.share-review-poster .share-preview-art > :is(img, svg),
+.share-review-poster :is(.poster, .poster-svg) {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+/* A carousel's "‹ 1 of 3 ›" sits just under the poster, its "‹" glyph on the poster's edge, so the
+   artwork stays uncovered; its targets reach into the gaps around it, so the footer keeps the
+   card's rhythm. */
+.share-review-poster .share-preview {
+  overflow: visible;
+}
+.share-review-poster .share-preview-navigation {
+  justify-content: flex-start;
+  gap: 0;
+  margin: -6px 0 -12px -20px;
+  padding-top: 0;
+}
+/* Replace, Carousel groups and Download are 32px circles on the poster's top-right corner, on a
+   dark scrim so they read on any artwork. Each button is a 44px target around its circle, 4px
+   from the next, so the circles sit 8px in from the corner, 16px apart. */
+.share-poster-actions {
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: var(--ds-space-1);
+}
+.share-poster-actions:empty {
+  display: none;
+}
+:root .share-review-poster .share-poster-actions [data-slot='button'][data-size='icon'][data-variant='ghost']:not([aria-pressed='true']) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.share-poster-actions [data-slot='button']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.55);
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+.share-poster-actions [data-slot='button']:is(:hover, :focus-visible):not(:disabled)::before {
+  background: rgb(0 0 0 / 0.7);
+}
+:root .share-review-poster .share-poster-actions [data-slot='button'][data-size='icon'][data-variant='ghost']:not([aria-pressed='true']):is(:hover, :focus-visible, [data-popup-open]):not(:disabled) {
+  background: transparent;
+  color: #fff;
+}
+/* The caption's tools are the card's footer: Rewrite and Copy as quiet text on the card's inner
+   edge, the count on its right edge. */
+.share-caption-tools {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 44px;
+}
+:root .share-caption-tools [data-slot='button'][data-variant='ghost'] {
+  justify-content: flex-start;
+  min-width: 44px;
+  padding-inline: 0;
+}
+:root .share-caption-tools [data-slot='button'] + [data-slot='button'] {
+  margin-inline-start: var(--ds-space-5);
+}
+.share-caption-tools > span {
+  margin-inline-start: auto;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.share-review-media {
+  margin: 0;
+}
+/* TikTok's Caption and Audio tabs open the card. */
+.share-caption-tabs {
+  align-self: stretch;
+  min-width: 0;
+}
+.share-caption-tabs [data-slot='tabs-list'] {
+  max-width: 100%;
+  margin-bottom: var(--ds-space-3);
+}
+.share-caption-tabs [data-slot='tabs-trigger'] {
+  min-height: 40px;
+  font-size: var(--studio-text);
+}
+.share-caption-tabs [data-slot='tabs-content'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+/* Only Share is drawn as a button here. Skip, Schedule, Rewrite and Copy are quiet: no outline
+   and no fill, at rest or on hover; hover and focus raise the ink. */
+:root :is(.share-current-review, .share-review-actions) [data-slot='button'][data-variant='ghost']:not([data-size^='icon']),
+:root .share-review-actions .share-schedule[data-slot='button'][data-variant='ghost'][data-size='icon'] {
+  min-height: 44px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ds-ink-2);
+}
+:root :is(.share-current-review, .share-review-actions) [data-slot='button'][data-variant='ghost']:not([data-size^='icon']):is(:hover, :focus-visible):not(:disabled),
+:root .share-review-actions .share-schedule[data-slot='button'][data-variant='ghost'][data-size='icon']:is(:hover, :focus-visible, [data-popup-open]):not(:disabled) {
+  background: transparent;
+  color: var(--ds-ink);
+}
+.share-current-review > :is(.share-options-disclosure, .share-post-options) {
+  margin: 0;
+}
+/* A choice still unset ("Choose conversation") reads as a placeholder, not a chosen value. */
+.share-post-options .share-choice-unset [data-slot='select-value'] {
+  color: var(--ds-ink-hint);
+}
+/* Tag people's 44px target reaches into the gaps around it, so it keeps the settings' rhythm. */
+:root .share-current-review .share-post-options .share-user-tags > [data-slot='button'][data-variant='ghost'] {
+  margin-block: calc(-1 * var(--ds-space-3));
+}
+/* Long placeholders end in an ellipsis rather than a cut glyph. */
+.share-current-review .share-post-options input {
+  text-overflow: ellipsis;
+}
+/* Quiet text actions in the settings (Tag people) start on the column's edge; the glyph's own
+   inset is taken back so the + stroke sits on it. */
+:root .share-current-review .share-post-options [data-slot='button'][data-variant='ghost']:not([data-size^='icon']) > svg:first-child {
+  margin-inline-start: -3px;
+}
+:root .share-current-review .share-post-options [data-slot='button'][data-variant='ghost']:not([data-size^='icon']) {
+  justify-content: flex-start;
+  min-width: 44px;
+  padding-inline: 0;
+}
+.share-current-review > .share-post-options:empty {
+  display: none;
+}
+.share-options-disclosure > summary {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+/* Above the card the disclosure reads at the settings' own size, and its 44px target reaches into
+   the gaps around it, so it adds only its line to the column's rhythm. */
+.share-current-review > .share-options-disclosure > summary {
+  margin-block: -12px;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.share-current-review > .share-options-disclosure[open] > summary {
+  margin-bottom: 0;
+}
+.share-options-disclosure .share-post-options {
+  margin-top: 4px;
+}
+.share-caption-stale,
+.share-pending-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px;
+  background: var(--secondary);
+  border-radius: 14px;
+  font-size: 12px;
+}
+/* In the card the stale-caption note is one sentence ending in its action, not a box: Share waits
+   for it, so its action takes the brand ink. */
+.share-review-card .share-caption-stale {
+  display: block;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: 18px;
+}
+.share-review-card .share-caption-stale > span {
+  margin-inline-end: var(--ds-space-2);
+}
+:root .share-review-card .share-caption-stale [data-slot='button'][data-variant='ghost'] {
+  position: relative;
+  display: inline;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  color: var(--studio-brand-text);
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+.share-review-card .share-caption-stale [data-slot='button']::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+.share-caption-stale > span,
+.share-pending-notice > span {
+  flex: 1;
+  min-width: 180px;
+}
+/* Why Share is unavailable sits just above the action row, on its edge, so it stays in view with
+   it. */
+.share-review-footer {
+  display: flex;
+  flex-direction: column;
+}
+.share-review-footer > .share-review-validation {
+  padding-bottom: var(--ds-space-2);
+}
+/* One action row, 48px tall on one baseline: Skip as quiet text on the column's edge, Schedule as
+   an icon, and Share, the only filled button, taking the rest of the row. */
+.share-review-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+:root .share-review-actions :is(.share-skip, .share-schedule, .share-publish)[data-slot='button'] {
+  height: 48px;
+  min-height: 48px;
+}
+:root .share-review-actions .share-skip[data-slot='button'] {
+  justify-content: flex-start;
+  min-width: 44px;
+  padding-inline: 0;
+}
+:root .share-review-actions .share-schedule[data-slot='button'][data-variant='ghost'][data-size='icon'] {
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  max-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  max-height: 48px;
+  border-radius: 50%;
+}
+:root .share-review-actions .share-publish[data-slot='button'] {
+  flex: 1;
+  min-width: 0;
+}
+/* Skip's 44px target leaves about 12px after its label, so 12px after Schedule's circle keeps the
+   clock glyph evenly spaced between "Skip" and Share. */
+:root .share-review-actions .share-schedule + .share-publish[data-slot='button'] {
+  margin-inline-start: var(--ds-space-3);
+}
+.share-review-validation {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.share-error {
+  color: var(--studio-danger-text);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.share-muted {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.share-missing-poster,
+.share-review-complete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 24px;
+  min-height: 280px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.share-missing-poster {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+.share-missing-poster p,
+.share-review-complete p {
+  font-size: var(--studio-text);
+  line-height: 1.6;
+  max-width: 350px;
+}
+.share-review-complete:has(.share-result-status) {
+  gap: var(--ds-space-6);
+  min-height: 0;
+  padding: 0;
+}
+/* The receipt reads like the publish success card: the count, its status line
+   just under it, then the accounts and the next step on one rhythm. */
+.share-review-stage:has(.share-result-status) .share-review-heading {
+  margin-bottom: var(--ds-space-2);
+}
+/* Done and its companion are one group of one width, split evenly, like the published card's. */
+.share-review-complete .share-result-actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  width: min(100%, calc(var(--ds-column-tool) / 2));
+  margin-top: 0;
+}
+.share-review-complete .share-result-status {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-md);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.share-review-complete .share-result-status[data-live] {
+  color: var(--ds-success);
+  font-weight: 500;
+}
+.share-review-complete .share-result-status[data-failed] {
+  color: var(--studio-danger-text);
+}
+/* A line that only repeats the title stays a live announcement, out of sight;
+   the title keeps the receipts at the rhythm the line had. */
+.share-review-stage:has(.share-result-status[data-repeats]) .share-review-heading {
+  margin-bottom: var(--ds-space-4);
+}
+.share-review-complete .share-result-status[data-repeats] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.share-result-receipts {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+}
+:root .share-result-receipts .share-receipt[data-slot='button'][data-size='icon'] {
+  flex-basis: 56px;
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+}
+.share-result-receipts .share-receipt-status {
+  width: 22px;
+  height: 22px;
+  bottom: 0;
+  right: 0;
+  color: var(--ds-ink);
+}
+.share-result-receipts .share-receipt-status svg {
+  width: 16px;
+  height: 16px;
+}
+.share-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.share-local-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  padding: 12px;
+}
+.share-spin {
+  animation: share-spin 850ms linear infinite;
+}
+.share-post-options {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+.share-field {
+  display: grid;
+  gap: 8px;
+  font-size: var(--studio-text);
+  min-width: 0;
+}
+.share-field > [data-slot='select-trigger'] {
+  width: 100%;
+}
+.share-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--studio-text);
+  line-height: 1.5;
+}
+.share-check > [data-slot='checkbox'] {
+  flex: none;
+}
+.share-tag-position {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.share-user-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.share-user-tags > span {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 12px;
+}
+.share-receipts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+}
+.share-receipt {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.share-receipt-status {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border: 2px solid var(--ds-surface);
+  background: var(--ds-fill-3);
+  border-radius: var(--ds-radius-full);
+  animation: ds-fade 150ms var(--ds-ease-out);
+}
+.share-receipt-status svg {
+  width: 10px;
+  height: 10px;
+}
+/* A post on its way shows an open ink-2 ring on the surface, which turns into the blue success check. */
+.share-receipt:is([data-state='active'], [data-state='queued']) .share-receipt-status {
+  background: var(--ds-surface);
+  color: var(--ds-ink-2);
+}
+.share-receipt[data-state='published'] .share-receipt-status {
+  background: var(--ds-surface);
+}
+.share-receipt-status > svg[data-slot='success-check'] {
+  width: 100%;
+  height: 100%;
+}
+.share-receipt[data-state='failed'] .share-receipt-status {
+  background: var(--studio-danger);
+  color: var(--studio-brand-foreground);
+}
+.share-receipt[data-state='uncertain'] .share-receipt-status {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.share-receipt-dialog {
+  max-width: min(900px, calc(100vw - 32px));
+  max-height: 85dvh;
+  overflow: auto;
+}
+.share-poster-dialog {
+  max-width: min(800px, calc(100vw - 32px));
+  max-height: 86dvh;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: auto;
+}
+.share-poster-dialog > :not([data-slot='dialog-close']) {
+  min-width: 0;
+}
+.share-poster-dialog [data-slot='dialog-header'] {
+  padding-inline-end: 44px;
+}
+.share-group-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.share-group-choices > button {
+  min-width: 0;
+  max-width: 100%;
+}
+.share-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.share-poster-choice {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  flex-direction: column;
+  justify-content: start;
+  height: auto;
+  min-height: 190px;
+  padding: 10px;
+  gap: 10px;
+  white-space: normal;
+}
+:root .share-poster-dialog .share-poster-choice {
+  border-radius: 14px;
+}
+.share-poster-choice > span:not(.share-choice-number) {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.share-picker-poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+}
+.share-picker-poster .poster {
+  max-height: 145px;
+}
+.share-choice-number {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  font-size: 12px;
+}
+.share-poster-order {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+.share-poster-order li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.share-poster-order li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.share-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.share-poster-dialog .share-dialog-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  :root .share-poster-dialog [data-slot='button']:not(.share-poster-choice),
+  :root .share-poster-dialog [data-slot='select-trigger'] {
+    min-height: 44px;
+  }
+  :root .share-poster-dialog [data-size^='icon'] {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+/* The review card sits on --ds-fill-2, where --ds-ink-3 falls just under 4.5:1; its fields'
+   placeholders take --ds-ink-2 so they stay readable on the fill in both themes. */
+:root[data-irsal-studio-route] .share-review-card :is(input, textarea)::placeholder {
+  color: var(--ds-ink-2);
+}
+.share-audio-picker {
+  display: grid;
+  gap: 20px;
+}
+.share-audio-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.share-audio-search input {
+  min-width: 0;
+  flex: 1;
+}
+.share-audio-tracks {
+  display: grid;
+  gap: 4px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.share-audio-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.share-track-choice {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  height: auto;
+  padding: 10px 8px;
+  border-radius: 14px;
+  white-space: normal;
+  text-align: left;
+}
+.share-track-choice > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.share-track-art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--secondary);
+}
+@keyframes share-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes share-review-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@container (max-width: 520px) {
+  .share-review-stage {
+    padding-block: 0 var(--ds-space-4);
+  }
+  /* 200px wide for a feed poster; a story poster stays 320px tall, so the card's footer still
+     clears the pinned actions on a 390 × 844 phone. */
+  .share-review-poster {
+    width: min(100%, max(min(200px, calc(320px * var(--poster-ratio))), calc(250px * var(--poster-ratio))));
+  }
+}
+/* Above phones a post taller than the window scrolls under the action row, which stays where it
+   rests at the end of the post (the page's bottom padding above the composer). Only while it is
+   pinned over the post does it take the surface, running down to the composer and 12px above it
+   before fading in, so no part of the post shows around it or crowds it; at rest it changes nothing. Browsers without
+   scroll-state queries keep the row pinned without the fade. */
+@media (min-width: 641px) {
+  .share-current-review > .share-review-footer {
+    position: sticky;
+    z-index: 2;
+    /* 1px under its resting place, so at rest it does not count as stuck. */
+    bottom: calc(var(--ds-space-10) - var(--ds-space-6) - var(--ds-space-2) - 1px);
+    margin-top: var(--ds-space-2);
+    container-type: scroll-state;
+  }
+  @container scroll-state(stuck: bottom) {
+    .share-review-footer > * {
+      position: relative;
+      background: var(--ds-surface);
+    }
+    .share-review-footer > :first-child::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 100%;
+      left: 0;
+      height: calc(var(--ds-space-6) + var(--ds-space-3));
+      background: linear-gradient(to bottom, transparent, var(--ds-surface) var(--ds-space-6));
+      pointer-events: none;
+    }
+    .share-review-footer > :last-child {
+      box-shadow: 0 var(--ds-space-10) 0 var(--ds-surface);
+    }
+  }
+}
+/* The composer takes the review's column. */
+:root .studio-workspace:has(.share-current-review) {
+  --share-review-column: 560px;
+  --ds-composer-width: var(--share-review-column);
+}
+/* On phones the review's actions are the Share sheet's footer (main.tsx portals them into
+   .studio-share-actions, after the page scroll), so the page scrolls in the space above them and
+   no control can sit underneath. */
+.studio-share-actions:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .studio-share-actions {
+    position: relative;
+    flex: none;
+    padding: var(--ds-space-3) var(--ds-gutter) calc(env(safe-area-inset-bottom) + var(--ds-space-4));
+    background: var(--ds-surface);
+  }
+  .studio-share-actions::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--ds-space-4);
+    background: linear-gradient(to bottom, transparent, var(--ds-surface));
+    pointer-events: none;
+  }
+  /* Above the host composer the footer runs down under the composer row, which keeps the safe
+     area, and the page scroll no longer reaches under the composer. The page ends one fade above
+     the footer. */
+  :root .studio-workspace:has(> .studio-composer-row) .studio-share-actions {
+    padding-bottom: calc(var(--studio-composer-h, var(--ds-composer-height)) + var(--ds-space-2));
+  }
+  :root .studio-share-sheet:has(> .studio-share-actions:not(:empty)) > .zen-page-scroll {
+    padding-bottom: 0;
+    scroll-padding-bottom: 0;
+  }
+  :root .studio-share-sheet:has(> .studio-share-actions:not(:empty)) .share-review-page {
+    padding-bottom: 0;
+  }
+  /* The row paints above the composer's fade, which only fades content passing behind it. */
+  :root .studio-share-actions .share-review-footer {
+    position: relative;
+    z-index: 22;
+  }
+}
+@container (max-width: 370px) {
+  .share-type-row {
+    gap: 12px;
+  }
+  .share-type-choices {
+    gap: 4px;
+  }
+  :root
+    .share-review-page
+    .share-type-choices
+    [data-slot='button'][data-size='sm'] {
+    padding-inline: 8px;
+  }
+}
+@media (pointer: coarse) {
+  :root
+    .share-review-page
+    .share-type-choices
+    [data-slot='button'][data-size='sm'] {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-review-content {
+    animation: none;
+  }
+}
+[data-reduce-motion='true'] .share-review-content {
+  animation: none;
+}
+
+/* More room for account identity on desktop; phones keep the same scroll row. */
+@media (min-width: 761px) {
+  :root .share-review-page .share-account-choice[data-slot='button'] {
+    flex-basis: 52px;
+    width: 52px;
+    min-width: 52px;
+    max-width: 52px;
+    height: 52px;
+    min-height: 52px;
+    max-height: 52px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root
+    .share-review-page
+    :is(.share-step-footer, .share-type-choices)
+    [data-slot='button'][data-size='sm'] {
+    min-height: 44px;
+    height: auto;
+  }
+}
+.share-post-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--ds-text-xs);
+  line-height: 18px;
+}
+.share-post-link > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* On phones the header Back leaves Share, so the in-flow Back appears only between steps. */
+@media (max-width: 640px) {
+  :root
+    .share-review-page:is([data-step='0'], [data-finished])
+    .share-review-toolbar
+    > .share-review-back[data-slot='button'] {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .share-stage-poster {
+    width: 120px;
+  }
+  .share-review-page[data-finished] .share-review-heading h2 {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+}

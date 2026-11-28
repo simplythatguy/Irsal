@@ -1,0 +1,199 @@
+/* The publication review: the poster and name centred over value rows, consent, then the
+   shared sheet footer (app/v2-shell.css). Its width and top are the publish flow's shared sheet
+   (.ds-flow-sheet), so Create, the review and Event published never jump between steps. */
+.review {
+  text-wrap: pretty;
+  gap: var(--ds-space-5);
+}
+.header {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: var(--ds-space-10);
+  text-align: center;
+}
+.poster {
+  width: 88px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--ds-space-3);
+  border-radius: var(--ds-radius-xs);
+  overflow: hidden;
+  box-shadow: var(--ds-elev-1), var(--ds-edge);
+}
+:root [data-slot='dialog-title'].title {
+  margin: 0;
+  padding: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+  overflow-wrap: anywhere;
+}
+.host {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+/* The chosen poster reads as itself, not as its name. */
+.posterValue {
+  width: 28px;
+  border-radius: var(--ds-radius-xs);
+  box-shadow: var(--ds-edge);
+}
+.form {
+  display: grid;
+  gap: var(--ds-space-4);
+  min-width: 0;
+}
+/* Capacity edits in place: the number reads as the row's value until it is focused. */
+:root input.capacity {
+  width: 104px;
+  min-width: 6ch;
+  field-sizing: content;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 var(--ds-space-2);
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+:root input.capacity::-webkit-inner-spin-button,
+:root input.capacity::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+:root input.capacity::placeholder {
+  color: var(--ds-ink-2);
+  opacity: 1;
+}
+.capacityRow label {
+  cursor: text;
+}
+/* The field's own 8px padding plus 4px puts its number one row-gap from the chevron, like a value. */
+:root .capacityRow[data-control] > :global(.ds-value-row-control) {
+  gap: var(--ds-space-1);
+  margin-right: 0;
+}
+.capacityRow :global(.ds-value-row-chevron) {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ds-ink-3);
+}
+@media (hover: hover) {
+  :root input.capacity:hover {
+    background: var(--ds-fill-1);
+  }
+}
+:root input.capacity:focus-visible {
+  border-color: var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+}
+.consent {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 44px;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  cursor: pointer;
+}
+.footerLine[data-blocked] {
+  color: var(--studio-brand-text);
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .header {
+    padding-inline: var(--ds-space-10);
+  }
+  .poster {
+    width: 72px;
+  }
+}
+
+/* The publish moment, matching Create's: the poster lifts and a tick draws on its corner, in a
+   400px column centred in the flow's sheet. */
+.published {
+  display: grid;
+  width: min(400px, 100%);
+  margin: 0 auto;
+  justify-items: center;
+  gap: var(--ds-space-3);
+  padding-top: var(--ds-space-2);
+  text-align: center;
+}
+.publishedArt {
+  position: relative;
+  display: block;
+  margin-bottom: var(--ds-space-8);
+  border-radius: var(--ds-radius-md);
+}
+.publishedPoster {
+  display: block;
+  width: 168px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ds-radius-md);
+  overflow: hidden;
+  box-shadow: var(--ds-edge);
+  animation: publish-lift var(--ds-dur-5) var(--ds-ease-out) both;
+}
+@keyframes publish-lift {
+  from {
+    transform: translateY(8px) scale(0.98);
+  }
+}
+.publishedArt > .publishedTick {
+  --success-check-delay: var(--ds-dur-3);
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  border-radius: var(--ds-radius-full);
+  box-shadow: 0 0 0 4px var(--ds-surface);
+}
+.publishedArt > .publishedTick:only-child {
+  position: static;
+  box-shadow: none;
+}
+:root [data-slot='dialog-title'].publishedTitle {
+  margin: 0;
+  padding: 0;
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+.publishedLine {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+}
+/* Full width at every size, like You're in: the next step is never a small centred pair. */
+.publishedActions {
+  display: flex;
+  justify-self: stretch;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-3);
+}
+.publishedActions > * {
+  flex: 1;
+}
+@media (max-width: 640px) {
+  .publishedActions > * {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publishedPoster {
+    animation: none;
+  }
+}

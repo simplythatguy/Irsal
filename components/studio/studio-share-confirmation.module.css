@@ -1,0 +1,140 @@
+.review {
+  min-width: 0;
+  margin-block: 18px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  font-size: var(--studio-text);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.review h2,
+.review h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.review p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.review small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.destination {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+  padding-block: 18px;
+}
+.destination + .destination {
+  border-top: 1px solid var(--border);
+}
+.muted,
+.destination header > p,
+.details dt {
+  color: var(--muted-foreground);
+}
+.timing {
+  font-weight: 500;
+}
+.images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.images li,
+.images figure {
+  min-width: 0;
+  margin: 0;
+}
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100px;
+  border-radius: 14px;
+  background: var(--muted);
+  overflow: hidden;
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+.loadingImage {
+  opacity: 0;
+}
+.visible {
+  opacity: 1;
+}
+.imageStatus {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+.images figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  padding-top: 8px;
+}
+.images figcaption > span {
+  min-width: 0;
+}
+.caption {
+  white-space: pre-wrap;
+}
+.details {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.details > div {
+  display: grid;
+  gap: 3px;
+}
+.details dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+}
+.actions button,
+.images figcaption button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.dialog {
+  max-width: min(96vw, 1080px);
+  max-height: 92dvh;
+  overflow: auto;
+}
+.dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 480px) {
+  .review {
+    padding: 12px;
+  }
+}

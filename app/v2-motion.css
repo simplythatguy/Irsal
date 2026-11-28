@@ -1,0 +1,170 @@
+/* The one motion layer for Studio's shared surfaces (docs/DESIGN-SYSTEM.md → Motion).
+   Base UI marks a popup's first and last frames with data-starting-style / data-ending-style and
+   waits for its transitions before unmounting, so every enter and exit here is a transition:
+   interrupting one (reopening while it closes) reverses from where it is, never restarting.
+   Base UI can drop data-starting-style before the first style pass, so each enter also declares
+   @starting-style, which the browser applies itself. Only opacity and transform move; position stays on `translate` and `inset`, which these rules
+   never animate. Exits run ~30% faster than enters, on --ds-ease-in. */
+
+/* Centred dialogs, the ⌘K palette and confirmations: a short rise and fade. */
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  animation: none;
+  transform-origin: 50% 40%;
+  transition:
+    opacity var(--ds-dur-4) var(--ds-ease-out),
+    transform var(--ds-dur-4) var(--ds-ease-out);
+}
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-starting-style] {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+@starting-style {
+  :root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-ending-style] {
+  opacity: 0;
+  transform: translateY(4px) scale(0.98);
+  transition-duration: var(--ds-dur-exit-4);
+  transition-timing-function: var(--ds-ease-in);
+}
+:root :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay']) {
+  animation: none;
+  transition: opacity var(--ds-dur-4) var(--ds-ease-out);
+}
+:root :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay']):is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+@starting-style {
+  :root :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-open] {
+    opacity: 0;
+  }
+}
+:root :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-ending-style] {
+  transition-duration: var(--ds-dur-exit-4);
+  transition-timing-function: var(--ds-ease-in);
+}
+
+/* Phones: every dialog except the palette is a bottom sheet, so it slides from the bottom edge
+   it is attached to, fully opaque, and its content never re-flows while it moves. */
+@media (max-width: 640px) {
+  :root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']):not(.studio-palette) {
+    transform-origin: 50% 100%;
+  }
+  :root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']):not(.studio-palette):is([data-starting-style], [data-ending-style]) {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  @starting-style {
+    :root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']):not(.studio-palette)[data-open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+}
+
+/* A dialog that replaces another (Create → its review → Event published, a guest → its editor)
+   swaps in place, so the flow reads as one sheet: the scrim never lifts, the old surface leaves at
+   once and the new one arrives at rest. A dialog closing over one that stays open (a confirm over a
+   sheet) still plays its own exit. */
+:root:has(:is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-starting-style])
+  :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-closed],
+:root:has(:is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-starting-style])
+  :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-closed] {
+  opacity: 0;
+  transition: none;
+}
+:root:has(:is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-closed])
+  :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-open][data-starting-style],
+:root:has(:is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-closed])
+  :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-open][data-starting-style] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  :root:has(:is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-closed])
+    :is([data-slot='dialog-content'], [data-slot='alert-dialog-content'])[data-open],
+  :root:has(:is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-closed])
+    :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'])[data-open] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Create hands over to its publication review: Base UI can drop the review's data-starting-style
+   before the rule above sees it, so Create says so itself and leaves at once with its scrim. */
+:root [data-slot='dialog-content'].create-event[data-handover][data-closed],
+:root:has([data-slot='dialog-content'].create-event[data-handover][data-closed])
+  [data-slot='dialog-overlay'][data-closed] {
+  opacity: 0;
+  transition: none;
+}
+
+/* Menus, popovers, selects and tooltips grow out of their trigger. */
+:root :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='hover-card-content'],
+    .studio-select-menu
+  ) {
+  animation: none;
+  transform-origin: var(--transform-origin, top center);
+  transition:
+    opacity var(--ds-dur-2) var(--ds-ease-out),
+    transform var(--ds-dur-2) var(--ds-ease-out);
+}
+:root :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='hover-card-content'],
+    .studio-select-menu
+  ):is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.97);
+}
+@starting-style {
+  :root :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='hover-card-content'],
+    .studio-select-menu
+  )[data-open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+:root :is(
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='tooltip-content'],
+    [data-slot='hover-card-content'],
+    .studio-select-menu
+  )[data-ending-style] {
+  transition-duration: var(--ds-dur-exit-2);
+  transition-timing-function: var(--ds-ease-in);
+}
+/* A theme change repaints at once: no element trails behind on its own colour transition. */
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* A screen's title takes focus when the control that opened the screen has gone (studio-shell.tsx).
+   It is a landing point for keyboard and screen readers, not a control, so it draws no ring. */
+:root main h1[tabindex='-1']:focus {
+  outline: none;
+}

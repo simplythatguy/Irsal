@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "created_at": "2026-09-10",
+  "purpose": "Fixed synthetic 50-brief generation benchmark requested by the user. Each new round reuses these exact prompt strings. Stored model reviews are not independent human acceptance.",
+  "format": "portrait",
+  "counts": {
+    "islamic": 10,
+    "tech": 10,
+    "cafe": 10,
+    "entertainment": 10,
+    "conference": 10
+  },
+  "cases": [
+    {
+      "id": "islamic-iftar",
+      "category": "islamic",
+      "title": "The Neighbourhood Table",
+      "brief": "Create a professional, original event poster for \"The Neighbourhood Table\".\n\nA Ramadan community iftar hosted by Crescent Community Centre on February 27, 2027. Doors 5:30 PM; meal served after Maghrib. Crescent Hall, 42 Willow Lane, Manchester. Families and neighbours of every background are welcome. Adult tickets £12; children under 10 free. Book at crescenttable.example. Warm, welcoming and contemporary; communicate a shared meal rather than a generic mosque silhouette. No invented religious quotations.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "ff7c9801c340fbf1d59e41a0c10e7d656b8d63dcb9a9308c49778f2de61586f8"
+    },
+    {
+      "id": "islamic-reflection",
+      "category": "islamic",
+      "title": "A Heart at Peace",
+      "brief": "Create a professional, original event poster for \"A Heart at Peace\".\n\nAn evening reflecting on faith and everyday resilience. Speaker: Dr. Maryam Hassan. November 14, 2026, 7:00 PM, Oakfield Masjid, Birmingham. Open to everyone, free entry. Details at oakfield.example. Quiet, thoughtful, beautifully typeset; avoid invented Arabic or Quranic quotations.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "444606ccf9df6082cb0d77aded5e4adab14a49ef1ebe9644d57b20d150478d7e"
+    },
+    {
+      "id": "islamic-calligraphy",
+      "category": "islamic",
+      "title": "The Art of the Letter",
+      "brief": "Create a professional, original event poster for \"The Art of the Letter\".\n\nA hands-on Arabic calligraphy workshop with artist Sami Rahman, October 18, 2026, 2–5 PM at Ink House, Leeds. Beginners welcome. Materials included. £25. Reserve at inkhouse.example/letter. The lettering craft itself should be the subject, with thoughtful contemporary art direction. Do not invent decorative pseudo-Arabic.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "5eac0a00041a2cc44dfa98ab99e283dc2595b65f39b1678e2ae4112a0679d64a"
+    },
+    {
+      "id": "islamic-charity",
+      "category": "islamic",
+      "title": "Miles of Mercy",
+      "brief": "Create a professional, original event poster for \"Miles of Mercy\".\n\nA community charity 5K supporting the Riverside Food Bank. Hosted by Unity Masjid. November 8, 2026, 9:00 AM, Riverside Park, Bristol. Run, walk or volunteer; £10 registration. Register at milesofmercy.example. Active, optimistic outdoor event with broad community appeal; no unsupported fundraising totals.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "ffa527262e4c66631f72e2a7dc48f0c1d15732939971bdfa4cae9659a00e2002"
+    },
+    {
+      "id": "islamic-eid",
+      "category": "islamic",
+      "title": "Eid in the Park",
+      "brief": "Create a professional, original event poster for \"Eid in the Park\".\n\nA family Eid celebration at Willow Green, Leicester, March 12, 2027, 12–6 PM. Hosted by Willow Community Association. Food stalls, games, children’s crafts and a picnic lawn. Free entry. Information at willowcommunity.example/eid. Joyful and playful with a distinctive family-friendly visual idea; no invented prayer times.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "2f731f3ef37ac6295f7be5221c8ea01d4b691b71137914c8814f26a73fc1c066"
+    },
+    {
+      "id": "islamic-women",
+      "category": "islamic",
+      "title": "Beyond the First Step",
+      "brief": "Create a professional, original event poster for \"Beyond the First Step\".\n\nA networking and mentoring evening for Muslim women building careers. October 29, 2026, 6:30 PM at The Assembly Rooms, London. Hosted by Amal Network. Career conversations, portfolio feedback and practical mentorship. Tickets £15 at amalnetwork.example. Confident, polished and professional without stock corporate clichés.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "f1caf1a0fc4e106bab040ff7dca9926ba4b23cddc4d93fde747c780bfb47102d"
+    },
+    {
+      "id": "islamic-futsal",
+      "category": "islamic",
+      "title": "Friday Night Five",
+      "brief": "Create a professional, original event poster for \"Friday Night Five\".\n\nA youth futsal tournament hosted by Northside Masjid Youth. November 20, 2026, 6–10 PM, Northside Sports Centre, Sheffield. Ages 14–18. Five players per team. £20 per team. Sign up at northsideyouth.example. Energetic sports identity and clear registration, not a religious lecture aesthetic.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "dcd3717ee85a88b42139f7dc27fc78cb542900d7946faa79e2de91c5e5442a29"
+    },
+    {
+      "id": "islamic-quran",
+      "category": "islamic",
+      "title": "نور على نور",
+      "brief": "Create a professional, original event poster for \"نور على نور\".\n\nUse this exact Arabic title: نور على نور. Supporting English line: A journey through the Quran. A weekly beginner-friendly reading circle, Saturdays from November 7, 2026 at 10 AM, Masjid Al Noor, Bradford. Teacher: Ustadh Yusuf Ali. Free; all ages welcome. Register at alnoor.example. Compose native readable Arabic and English, without fabricated scripture or pseudo-calligraphy.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "1aaec365d578c822bfa7c21e74d7c78d5c1dccda6cd0ec57a056748eaf5ca423"
+    },
+    {
+      "id": "islamic-openhouse",
+      "category": "islamic",
+      "title": "Open Doors, Open Hearts",
+      "brief": "Create a professional, original event poster for \"Open Doors, Open Hearts\".\n\nA masjid open day welcoming curious neighbours. November 1, 2026, 1–4 PM at Cedar Masjid, 15 Cedar Road, York. Guided tours, conversation, tea and shared food. Free entry, no booking required. A warm, accessible invitation; avoid using unknown people as named members or speakers.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "0d91f9ebd168dea064ba613650bb9c56e813cf65f1aacfc4e7ae66fe04002426"
+    },
+    {
+      "id": "islamic-volunteer",
+      "category": "islamic",
+      "title": "Small Acts. Shared Good.",
+      "brief": "Create a professional, original event poster for \"Small Acts. Shared Good.\".\n\nA volunteer food-packing day with Rahma Collective, December 5, 2026, 10 AM–1 PM, Eastgate Community Hall, Coventry. Assemble winter food parcels for local households. Everyone welcome; ages under 16 with an adult. Register at rahmacollective.example. Practical, kind and dignified. Avoid poverty imagery and unsupported impact numbers.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "774044f2cae6ef26be735e9cba5e2947e8dd2a511e0be1f708c806dcfe429a11"
+    },
+    {
+      "id": "tech-buildfest",
+      "category": "tech",
+      "title": "YC BuildFest 2026",
+      "brief": "**YC BuildFest 2026**\n*Build something people want.*\n\nYC BuildFest is a 36-hour technology hackathon bringing together students, developers, designers, researchers, and entrepreneurs to turn ambitious ideas into working products.\n\nParticipants will form teams, choose a problem worth solving, and spend the weekend designing, building, testing, and pitching their solution. Projects can focus on artificial intelligence, developer tools, education, healthcare, climate, fintech, robotics, consumer technology, or any other area where technology can create meaningful impact.\n\nThe event includes technical workshops, founder talks, mentor sessions, networking opportunities, late-night building, and a final demo showcase judged by founders, engineers, and investors.\n\n**Event Details**\n\nDate: October 23–25, 2026\nLocation: Foundry Innovation Hall\nAddress: 1847 Venture Loop, San Francisco, CA 94107\nCheck-in: Friday at 5:00 PM\nFinal Demos: Sunday at 4:00 PM\n\n**Prizes**\n\nGrand Prize — $10,000\nBest AI Project — $5,000\nBest Technical Innovation — $3,000\nBest Design — $2,000\nAudience Choice — $1,000\n\nSelected teams will also receive opportunities for mentorship and startup feedback.\n\n**Who Can Attend**\n\nNo startup experience is required. Participants from all technical and non-technical backgrounds are welcome, including programmers, designers, engineers, researchers, business students, and first-time builders.\n\nYou can register individually or with a team of up to four people.\n\n**Sponsored by**\n\nY Combinator *(fictional sponsorship for this mock event)*\n\n**Website:** buildfestyc.example\n**Email:** [hello@buildfestyc.example](mailto:hello@buildfestyc.example)\n**Registration:** register.buildfestyc.example\n**Instagram:** @buildfestyc\n**X:** @buildfestyc\n\nAttendance is free, but registration is required due to limited capacity.\n",
+      "sha256": "d9c34effa7e65c341bf75d8db134168b88a2b3d17329d3077f6c70e24d99ff87"
+    },
+    {
+      "id": "tech-devtools",
+      "category": "tech",
+      "title": "Tools for the Next Build",
+      "brief": "Create a professional, original event poster for \"Tools for the Next Build\".\n\nA developer-tools meetup featuring demos of debugging, observability and local-first workflows. October 15, 2026, 6:30 PM at Circuit House, Austin. Hosted by Local Dev Guild. Free registration at localdev.example/tools. Precise and inventive; this is a software community event, not construction or heavy industry.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "10d2d3f695ee40da6a942642bf92278143bc14b30deb1801b6a28f1ca11e546f"
+    },
+    {
+      "id": "tech-robotics",
+      "category": "tech",
+      "title": "Meet the Machines",
+      "brief": "Create a professional, original event poster for \"Meet the Machines\".\n\nAn evening of hands-on robotics demos, October 24, 2026, 5–9 PM, Motion Lab, Pittsburgh. See student-built walking robots, robot arms and assistive prototypes. Hosted by Motion Lab. Free entry, register at motionlab.example/open. Curious and tactile; no claim that an invented robot is a real manufacturer’s product.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "38eb68f2db043f32dd76774c5fcd7231ec6b47576fab7bf87689a7d948ab65fe"
+    },
+    {
+      "id": "tech-opensource",
+      "category": "tech",
+      "title": "Commit Together",
+      "brief": "Create a professional, original event poster for \"Commit Together\".\n\nA Saturday open-source contribution sprint for first-time and experienced contributors. November 7, 2026, 10 AM–6 PM, Common Stack, Berlin. Mentors, starter issues and lunch provided. Free. Join at commonstack.example/commit. Typography-only poster: create a strong typographic relationship; no photography or generated art.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "0d052e8d4e7cefef662fcab3e9fd927d2af96c3beec68643c216c6d5324602cd"
+    },
+    {
+      "id": "tech-womenai",
+      "category": "tech",
+      "title": "Different Minds, Better Models",
+      "brief": "Create a professional, original event poster for \"Different Minds, Better Models\".\n\nAn AI career evening with researcher panels and portfolio reviews. October 22, 2026, 6 PM, Signal Room, Toronto. Hosted by Women in Applied AI. Students and early-career practitioners welcome. Tickets CAD 12 at appliedai.example. Human, intelligent and forward-looking; avoid humanoid robot heads and glowing-brain imagery.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "7e045e0cc4ef47a41ef28c2ae9c5d2e76cc8e681ad2db38abd57f3c4d1a9bda7"
+    },
+    {
+      "id": "tech-a11y",
+      "category": "tech",
+      "title": "Access Is a Feature",
+      "brief": "Create a professional, original event poster for \"Access Is a Feature\".\n\nA practical web accessibility workshop led by Elena Cruz. November 12, 2026, 9 AM–12 PM, Web Works Studio, Madrid. Bring a laptop. €30. Register at webworks.example/access. Clean but expressive, with accessibility reflected in legible typography and contrast. No fabricated certification.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "52d2188e4883c53f853805be72967f321fcdf996b213522d41c3cda27f156a61"
+    },
+    {
+      "id": "tech-retro",
+      "category": "tech",
+      "title": "Back to the Future of Computing",
+      "brief": "Create a professional, original event poster for \"Back to the Future of Computing\".\n\nA retro-computing fair with vintage machines, repair demonstrations and playable homebrew games. October 31, 2026, 11 AM–7 PM at Byte Museum, Portland. Adults $12; under 12 free. Tickets at bytemuseum.example. Playful archival computing atmosphere without reproducing corporate logos. Long-title typography must stay intentional.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "39a111dadb544d6f78bea2aecf8a365ea7558cce31a22d916f19cb16aa0c7097"
+    },
+    {
+      "id": "tech-privacy",
+      "category": "tech",
+      "title": "Who Owns Your Digital Life?",
+      "brief": "Create a professional, original event poster for \"Who Owns Your Digital Life?\".\n\nA public conversation on privacy, data ownership and everyday security. November 18, 2026, 7 PM, Civic Tech House, Amsterdam. Speakers: Noor Bakker and Daniel Mensah. Free registration at civictech.example/privacy. Intellectually provocative and editorial; avoid a hooded hacker stock image.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "b5998b466e74bddd6396630b02bfd20b113edb60320f14b5724fb6ec4bd902d2"
+    },
+    {
+      "id": "tech-climate",
+      "category": "tech",
+      "title": "Code for a Cooler City",
+      "brief": "Create a professional, original event poster for \"Code for a Cooler City\".\n\nA climate-data hack day focused on urban heat and public transport. November 14, 2026, 9 AM–8 PM, Green Circuit Hub, Copenhagen. Teams of up to four; beginner track available. Free, register at greencircuit.example. Make the specific city/data challenge tangible without generic leaf-and-globe collage.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "f505ddff10beb83d7bed1c806b976b2d8f9884e9b3117368bb00e62ee1382e48"
+    },
+    {
+      "id": "tech-product",
+      "category": "tech",
+      "title": "Make Room for What Matters",
+      "brief": "Create a professional, original event poster for \"Make Room for What Matters\".\n\nA product demo night for FocusNote, an independent note-taking app. October 21, 2026, 6 PM, Fold Studio, San Francisco. Live demos, design conversation and hands-on trials. Free RSVP at focusnote.example/night. Calm, distinctive product-event design. No invented app interface or claimed user metrics.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "f3bb3de82cf48cc5624ddffa13e795305ae3431ce7ef9da58c67c6cb47c5d594"
+    },
+    {
+      "id": "cafe-opening",
+      "category": "cafe",
+      "title": "Good Things Are Brewing",
+      "brief": "Create a professional, original event poster for \"Good Things Are Brewing\".\n\nOpening weekend at Juniper Coffee, October 10–11, 2026, 8 AM–5 PM, 28 Garden Street, Bath. Espresso, seasonal pastries and a new place to meet. First 50 coffees each day are free. Follow @junipercoffee. Warm, contemporary neighbourhood cafe identity, with a memorable composition instead of a stock coffee cup in the middle.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "4c996f909d78fbf5861f9143ef474df00647c5033b0115285aa309df99eec843"
+    },
+    {
+      "id": "cafe-latte",
+      "category": "cafe",
+      "title": "Pour Your Heart Into It",
+      "brief": "Create a professional, original event poster for \"Pour Your Heart Into It\".\n\nA latte art throwdown at Ember Cafe, October 23, 2026, 7 PM, 16 Foundry Lane, Bristol. Open to baristas of all levels. £5 competitor entry; spectators free. Winner receives a £200 equipment voucher. Sign up at embercafe.example/throwdown. Competitive, tactile and bold; make the event clear.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "b3d591e3d585f4873746b55d33013fe9fe189097651d2f12b0acd4350b63895e"
+    },
+    {
+      "id": "cafe-vinyl",
+      "category": "cafe",
+      "title": "Coffee. Records. Sunday.",
+      "brief": "Create a professional, original event poster for \"Coffee. Records. Sunday.\".\n\nA vinyl listening afternoon at Slow Turn Coffee, November 1, 2026, 2–6 PM, 8 Union Street, Manchester. Guest selector Maya Ellis. Free entry. Coffee and records available to buy. Follow @slowturncoffee. An intimate music-and-cafe experience, expressive without a nightclub aesthetic.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "c280bb19e5ea26e3b746b97082a04dc480893dc4ae6fffb9d0a0134b672a6ba4"
+    },
+    {
+      "id": "cafe-cupping",
+      "category": "cafe",
+      "title": "A Taste of Sidama",
+      "brief": "Create a professional, original event poster for \"A Taste of Sidama\".\n\nA guided Ethiopian coffee tasting at Origin Room, October 17, 2026, 11 AM, 35 Market Lane, London. Taste three coffees and learn about processing with roaster Daniel Bekele. £18 per person, reserve at originroom.example/taste. Elegant sensory storytelling. Do not invent a farm, producer portrait, geographical map or tasting award.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "14182f829016897cc1dd156afce8fdd354fdbc39cbb7ea51970bf2fdd0a41dd8"
+    },
+    {
+      "id": "cafe-pastry",
+      "category": "cafe",
+      "title": "Butter Meets Brew",
+      "brief": "Create a professional, original event poster for \"Butter Meets Brew\".\n\nA one-day pastry collaboration between Fold Bakery and Milk Street Coffee. November 7, 2026, 9 AM–3 PM, 12 Milk Street, Oxford. Laminated pastries paired with seasonal filter coffees. Walk-ins welcome. Details at milkstreet.example. Appetising but editorial; avoid busy menus and invented prices.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "5238de55d516852f982445561979df5d1532b58a318cc3fd2694eeda71550808"
+    },
+    {
+      "id": "cafe-books",
+      "category": "cafe",
+      "title": "One More Chapter",
+      "brief": "Create a professional, original event poster for \"One More Chapter\".\n\nA relaxed book-swap evening at Page & Cup, November 5, 2026, 6–8:30 PM, 60 Bridge Road, Cambridge. Bring a book, take a book, stay for a conversation. Free entry. Follow @pageandcup. Warm, literary and inviting. An intentional type-led or illustrated idea is welcome.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "a9621a3b873ae07cc8e379bffeba5ad05b164fe040bb6eb198baae2626f6e55b"
+    },
+    {
+      "id": "cafe-coldbrew",
+      "category": "cafe",
+      "title": "Stay Cool, Take It Slow",
+      "brief": "Create a professional, original event poster for \"Stay Cool, Take It Slow\".\n\nA cold brew tasting weekend at Drift Coffee, September 26–27, 2026, 10 AM–4 PM, 14 Ocean Avenue, Brighton. Three small-batch brews to sample. Tasting flight £8. No booking required. Fresh, bright and tactile, with a distinctive drink-focused visual. No invented health benefits.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "b0c75bb37bb01a862416d373bff00a576afdb6fb5e4a9eca02cfd08741f0b64c"
+    },
+    {
+      "id": "cafe-ceramics",
+      "category": "cafe",
+      "title": "Your New Favourite Cup",
+      "brief": "Create a professional, original event poster for \"Your New Favourite Cup\".\n\nA hand-building ceramics workshop with Studio Clay at Hearth Cafe. October 25, 2026, 2–5 PM, 22 Stone Street, Edinburgh. Make a ceramic mug; firing and one coffee included. £45, book at hearthcafe.example/clay. Craft-conscious and friendly; show making or material with specificity.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "d1d51a6c7d9c46ca5cb54c0d18773bf5456cc151036f2080682bb5fe12fb4329"
+    },
+    {
+      "id": "cafe-runclub",
+      "category": "cafe",
+      "title": "Miles Before Mochas",
+      "brief": "Create a professional, original event poster for \"Miles Before Mochas\".\n\nA social 5K followed by coffee at Loop Cafe, Saturday October 10, 2026. Meet at 8:30 AM, 4 Park Crescent, Liverpool. All paces welcome. Free to join; coffee purchased separately. Register at loopcafe.example/run. Energetic yet welcoming, merging running and cafe culture without a collage of literal icons.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "57084493fc9ea6e52e1c43f28b39cefbcd23a9e55199078929780220ebad8c42"
+    },
+    {
+      "id": "cafe-study",
+      "category": "cafe",
+      "title": "A Little More Time",
+      "brief": "Create a professional, original event poster for \"A Little More Time\".\n\nLate study nights at After Hours Coffee, Tuesdays and Thursdays in November 2026, 6–11 PM, 72 College Road, Nottingham. Quiet tables, Wi-Fi and a calm place to work. No booking required. Follow @afterhourscoffee. A thoughtful evening atmosphere with superb typography; do not invent discounts or unlimited refills.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "fc274946f3ce482e544747fe98271ee60315068f36b2561df58abe4820fc0593"
+    },
+    {
+      "id": "entertainment-film",
+      "category": "entertainment",
+      "title": "Elsewhere, Together",
+      "brief": "Create a professional, original event poster for \"Elsewhere, Together\".\n\nAn independent short-film festival, November 13–15, 2026, at The Lantern Cinema, Glasgow. New voices, filmmaker conversations and late screenings. Weekend pass £25 at lanterncinema.example/elsewhere. Cinematic and culturally distinctive. Do not fabricate films, actors, laurels or real festival logos.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "2fb14f8c865013ffaeadb829ae10df861d55568e12206d07caed543b8420cd90"
+    },
+    {
+      "id": "entertainment-comedy",
+      "category": "entertainment",
+      "title": "A Very Good Bad Idea",
+      "brief": "Create a professional, original event poster for \"A Very Good Bad Idea\".\n\nA stand-up comedy night featuring Leah Brooks, Sam Idris and Ollie Reed. October 30, 2026, doors 7 PM, show 8 PM, The Back Room, Bristol. Ages 18+. Tickets £14 at backroom.example/comedy. Smart, mischievous and memorable; all three performer names must appear. No invented performer portraits.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "cb5fbdaf7835f103bdb88d4abd400932bca968b4a9cb3a0787f6fe474dd733ac"
+    },
+    {
+      "id": "entertainment-dance",
+      "category": "entertainment",
+      "title": "Between Two Breaths",
+      "brief": "Create a professional, original event poster for \"Between Two Breaths\".\n\nA contemporary dance performance by Motion Collective. November 21, 2026, 7:30 PM, North Theatre, Leeds. Tickets £20 at norththeatre.example/breaths. Evocative, artful movement and negative space. No invented named dancer photograph; anonymous expressive figures or abstraction are acceptable.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "01c3d855440849f82150d316c96bb23ce2f64430e6d8785602f6af81da34f839"
+    },
+    {
+      "id": "entertainment-cinema",
+      "category": "entertainment",
+      "title": "Under the Same Sky",
+      "brief": "Create a professional, original event poster for \"Under the Same Sky\".\n\nAn outdoor cinema evening showing a fictional film called The Long Way Home. October 17, 2026, gates 6 PM, film 7:30 PM, Riverside Gardens, York. Bring a blanket. Tickets £9 at riversidecinema.example. Intimate twilight atmosphere; do not fabricate an existing film’s poster or named actors.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "3a8035afa64e33515f1037b6e29265f319987fb4ed752859d9f50d4a890ef7ce"
+    },
+    {
+      "id": "entertainment-synth",
+      "category": "entertainment",
+      "title": "Soft Signal",
+      "brief": "Create a professional, original event poster for \"Soft Signal\".\n\nA live electronic music night with Neon Orchard and Low Current. November 6, 2026, 8 PM–midnight, Signal Club, Manchester. Ages 18+. Tickets £16 at signalclub.example. Sonically inspired, vivid and experimental. Both act names must appear. Avoid generic equalizer bars and nightclub stock imagery.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "516bdd4fd205f433486b21eead9b9f8992fd463b0f647da22ea7dfb7efdf0034"
+    },
+    {
+      "id": "entertainment-games",
+      "category": "entertainment",
+      "title": "Your Move",
+      "brief": "Create a professional, original event poster for \"Your Move\".\n\nA community board-game night at Tabletop House, October 28, 2026, 6–10 PM, 18 King Street, Birmingham. Learn new games or bring a favourite. Entry £5, includes a soft drink. Book at tabletophouse.example. Tactile, playful and sophisticated; no reproduction of branded game artwork.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "69f67d055d1bb7d4f96fabafb08a9c19e15508a2a3ff123747faf6330aa427e6"
+    },
+    {
+      "id": "entertainment-poetry",
+      "category": "entertainment",
+      "title": "Words We Keep",
+      "brief": "Create a professional, original event poster for \"Words We Keep\".\n\nA spoken-word and poetry evening hosted by The Verse Room. November 19, 2026, 7 PM, Old Library Hall, Durham. Featured readers: Amina Cole and Theo Grant. Open-mic sign-up on the night. Tickets £8 at verseroom.example. Typography-only. Distinctive literary composition; retain both reader names.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "8a0f55d9c98cff63e773f5c1982b31433f9080e59be6ab179261f85ba9197d51"
+    },
+    {
+      "id": "entertainment-jazz",
+      "category": "entertainment",
+      "title": "Blue Hour Sessions",
+      "brief": "Create a professional, original event poster for \"Blue Hour Sessions\".\n\nA live jazz quartet performance led by pianist Clara West. October 16, 2026, 8 PM, The Velvet Room, London. Tickets £22 at velvetroom.example/bluehour. Sophisticated, rhythmic and intimate; avoid generic saxophone clipart and fake photographs of the named artist.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "7aee89aa218ea75172c70695bc62ace71127fad15c418f6f44d4c0fad61ecff3"
+    },
+    {
+      "id": "entertainment-esports",
+      "category": "entertainment",
+      "title": "Final Round",
+      "brief": "Create a professional, original event poster for \"Final Round\".\n\nAn open fighting-game tournament hosted by Arcade Union. November 14, 2026, 12–8 PM, 30 Station Road, Sheffield. £10 competitor entry; spectators free. £500 winner’s prize. Register at arcadeunion.example. Bold competitive energy with readable logistics; no unauthorized game characters or logos.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "f627b96d8a430db4d03b4cb157b45dd1ce9ddb724003d2f87ae8fb36f7db0842"
+    },
+    {
+      "id": "entertainment-theatre",
+      "category": "entertainment",
+      "title": "The Moon Forgot Its Name",
+      "brief": "Create a professional, original event poster for \"The Moon Forgot Its Name\".\n\nA playful children’s theatre production by Little Lantern Company. December 12–13, 2026, shows at 11 AM and 2 PM, Brook Theatre, Reading. Ages 4+. Adults £12, children £8. Book at brooktheatre.example/moon. Magical, imaginative and warm with beautiful illustration; keep both dates and show times.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "79b95ce6411df87f76bfcee4f016dfb6524995e6126cd578f613990609ed2296"
+    },
+    {
+      "id": "conference-cities",
+      "category": "conference",
+      "title": "Cities for People",
+      "brief": "Create a professional, original event poster for \"Cities for People\".\n\nA one-day conference on housing, public space and walkable neighbourhoods. November 9, 2026, 9 AM–5 PM, Civic Forum, Rotterdam. Hosted by Urban Commons. Keynotes, panels and neighbourhood case studies. Tickets €85 at urbancommons.example/cities. An intelligent spatial visual idea with strong editorial hierarchy.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "0e9aeea7313415c5815b0aaf69c1ddb7e951b73cd23f00ebcdb41968523f7403"
+    },
+    {
+      "id": "conference-health",
+      "category": "conference",
+      "title": "Care, Connected",
+      "brief": "Create a professional, original event poster for \"Care, Connected\".\n\nA health-research conference exploring collaboration between clinicians, researchers and patient communities. November 26–27, 2026, Innovation Centre, Stockholm. Hosted by Nordic Health Forum. Registration SEK 1200 at nordichealth.example. Human and professional, never sterile stock healthcare imagery. No unsupported medical claims or invented accreditations.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "a3d1fd8c6318b246c927de16bf7ceb5ab125e3c277d5b95cd2c777d5a80521df"
+    },
+    {
+      "id": "conference-design",
+      "category": "conference",
+      "title": "Form, Feeling, Future",
+      "brief": "Create a professional, original event poster for \"Form, Feeling, Future\".\n\nA design conference for practitioners across product, graphic and service design. October 29–30, 2026, Factory Arts Centre, Copenhagen. Talks, workshops and portfolio conversations. Tickets €140 at formfeeling.example. Distinctive contemporary graphic design; the composition itself should demonstrate the craft.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "85ef60f3e3bf60a3f8d7db8d32f8eda115dfe5a5ad5c1f20d7d6b1baf085513c"
+    },
+    {
+      "id": "conference-founders",
+      "category": "conference",
+      "title": "The Next Chapter",
+      "brief": "Create a professional, original event poster for \"The Next Chapter\".\n\nA founder summit on building sustainable independent businesses. November 17, 2026, 9 AM–6 PM, Assembly Hall, Dublin. Hosted by Common Ventures. Founder talks, practical workshops and peer circles. Tickets €95 at commonventures.example/chapter. Ambitious and human; no stock handshakes, rockets or fictitious unicorn valuations.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "99587908292f4db7d38b9623b11696f7066cb07759fadf2f9c90f7db9cc68016"
+    },
+    {
+      "id": "conference-sustainability",
+      "category": "conference",
+      "title": "Materials for Tomorrow",
+      "brief": "Create a professional, original event poster for \"Materials for Tomorrow\".\n\nA circular-design and materials conference, December 3–4, 2026, Material House, Helsinki. Hosted by Circular Practice. Research presentations, material demos and industry discussions. Registration €160 at circularpractice.example. Tactile, rigorous and surprising, using materials relevant to circular design rather than generic green iconography.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "f52eff0d8aa1590e0c80f91ba99e60ffdf528c21c4bd6c01b7942c70744b0726"
+    },
+    {
+      "id": "conference-education",
+      "category": "conference",
+      "title": "Learning Without Limits",
+      "brief": "Create a professional, original event poster for \"Learning Without Limits\".\n\nA conference for educators designing inclusive classrooms. November 20, 2026, 8:30 AM–4:30 PM, Horizon Centre, Bristol. Hosted by Open Classroom Network. Tickets £65 at openclassroom.example. Approachable, thoughtful, clear; no fabricated educational outcomes or expert headshots.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "ce920b478d2e92d62b1e5b76306ea376d62b48b5d6695f8a942368b8d5001312"
+    },
+    {
+      "id": "conference-heritage",
+      "category": "conference",
+      "title": "What We Carry Forward",
+      "brief": "Create a professional, original event poster for \"What We Carry Forward\".\n\nA museum and cultural-heritage symposium, October 27–28, 2026, The Archive Hall, Edinburgh. Hosted by Living Collections. Curators, conservators and community archivists share new approaches. Tickets £110 at livingcollections.example. Rich editorial culture and material specificity; no false attribution of historical artefacts.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "e5fea2dde128ba92fe50f0975a3efc88eb79704a93cbb6130997fd6ff5a29849"
+    },
+    {
+      "id": "conference-logistics",
+      "category": "conference",
+      "title": "A World in Motion",
+      "brief": "Create a professional, original event poster for \"A World in Motion\".\n\nA supply-chain innovation conference, November 5–6, 2026, Dockside Convention Hall, Antwerp. Hosted by Flow Forum. Operations, resilience and logistics technology. Tickets €190 at flowforum.example. Precise and dynamic with a coherent systems idea; avoid a collage of trucks, globes and cargo ships.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "49bef9fc0114cda85eb79f8f2a8ba38360fcb391546e988df69034aac5c0f672"
+    },
+    {
+      "id": "conference-accessibility",
+      "category": "conference",
+      "title": "Built for Everyone",
+      "brief": "Create a professional, original event poster for \"Built for Everyone\".\n\nA digital accessibility conference, December 1, 2026, 9 AM–5 PM, Civic Exchange, London. Hosted by Inclusive Web. Speakers: Priya Shah, James Okoro and Lucía Torres. Tickets £75 at inclusiveweb.example. All three speaker names must appear. Expressive, highly legible, modern; accessibility must be visible in the design craft.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "d3c19cac351c8c958e8b234880d582ca85e72303cbae4c2688ca552ff4c0f917"
+    },
+    {
+      "id": "conference-hospitality",
+      "category": "conference",
+      "title": "At the Same Table",
+      "brief": "Create a professional, original event poster for \"At the Same Table\".\n\nA hospitality and independent-food-business conference, November 23, 2026, Market Hall, Barcelona. Hosted by Table Culture. Restaurants, cafes and producers share ideas about service, sourcing and community. Tickets €90 at tableculture.example. Warm, editorial and credible, with an inviting visual relationship rather than a menu.\n\nThis is a fictional event brief for design evaluation. Use only the supplied event facts. Choose a distinctive visual concept suited to the event and audience; keep the result editable and ready for a social feed. The full source details can support a caption rather than crowding the poster.",
+      "sha256": "74c93b50691cd2278e6eb5d66881127674e25a9aef488cc179a4d6d8639d1ad8"
+    }
+  ]
+}

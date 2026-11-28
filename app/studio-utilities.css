@@ -1,0 +1,8 @@
+@import 'tailwindcss' source(none);
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './theme-utilities.css';
+@source '../components/studio';
+@source '../components/ui';
+@source '../components/auth';
+@source '../hooks';

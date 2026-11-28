@@ -1,0 +1,466 @@
+/* The Chat sheet and the Create dialog. */
+
+/* Create: a centred dialog over the whole window. */
+.createLayer {
+  z-index: 10;
+}
+.create {
+  position: absolute;
+  top: 75px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 760px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--edge), var(--elev-3);
+  translate: -50% 0;
+}
+.createHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 34px;
+}
+.createHead > h3 {
+  flex: 1;
+  min-width: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: var(--track-xl);
+}
+.close {
+  width: 36px;
+  height: 36px;
+}
+.createBody {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 4 / 5;
+  padding: 24px 20px 20px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--fill-2);
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fade-in 420ms var(--ease-out) both;
+}
+.coverName {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: var(--track-display);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+.coverName[data-empty] {
+  color: var(--ink-3);
+}
+.coverMeta {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.coverMeta > :first-child {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.coverMeta > :last-child {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Make poster: transparent on the grey slot, in its line-strong border. */
+.coverMeta > .make {
+  padding: 0 12px;
+  background: transparent;
+}
+.making {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--fill-3);
+  border-top-color: var(--ink-2);
+  border-radius: 50%;
+  animation: spin 800ms linear 3;
+}
+.values {
+  margin: 0 -12px;
+}
+.values > div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: 14px;
+}
+.values > div + div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  border-top: 1px solid var(--line);
+}
+.values dt {
+  flex: 1;
+  font-weight: 500;
+}
+.values dd {
+  color: var(--ink-2);
+  text-align: right;
+}
+.chevron {
+  color: var(--ink-3);
+}
+.create [data-fresh] {
+  animation: fresh 520ms var(--ease-out) both;
+}
+.publish {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 40px;
+  margin-top: 20px;
+}
+.createField {
+  width: 100%;
+  margin-top: 20px;
+  padding-left: 16px;
+}
+.createField > :first-child {
+  font-size: 16px;
+}
+
+/* Chat docks beside the desktop event and fills the frame on phones. */
+.chatScrim {
+  display: none;
+}
+.chatFrame {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+.chatSheet {
+  position: absolute;
+  z-index: 9;
+  top: 0;
+  left: 8px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--chat-panel-width);
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  translate: 0;
+  transition: translate 320ms var(--ease-out);
+}
+.chatHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 12px 0 24px;
+}
+.chatHead > h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: var(--track-md);
+}
+.chatClose {
+  --tooltip-x: calc(-100% + 22px);
+  width: 44px;
+  height: 44px;
+}
+.thread {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  padding: 12px 24px 32px;
+  scrollbar-width: none;
+  /* Messages pass under a fade as they scroll; the first rests below it. */
+  mask-image: linear-gradient(to bottom, transparent, #000 20px);
+}
+/* Each message's copy icon sits in the gap under it, so it takes no room of
+   its own and the first view holds more of the conversation. */
+.thread > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.thread > ol > li {
+  position: relative;
+}
+.user {
+  display: grid;
+  justify-items: end;
+  animation: rise 240ms var(--ease-out) both;
+}
+.user > p {
+  max-width: 340px;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--brand);
+  color: #fff;
+  line-height: 24.5px;
+}
+.copy {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+/* As in Studio, a mouse reveals copy on the message's hover or focus; touch keeps it shown. */
+@media (hover: hover) and (pointer: fine) {
+  .copy {
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+  }
+  .thread li:is(:hover, :focus-within) > .copy {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    transition: none;
+  }
+}
+/* One Irsal turn: its name and run time, the steps it took in one quiet
+   group, then the reply and any poster, each easing in after the last. */
+.assistant {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.assistant > * {
+  animation: rise 240ms var(--ease-out) both;
+}
+.assistant > .tools {
+  animation-delay: 120ms;
+}
+.assistant > :nth-child(n + 3) {
+  animation-delay: 720ms;
+}
+.author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: stretch;
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.elapsed {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-weight: 400;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tools {
+  justify-self: stretch;
+  color: var(--ink-2);
+}
+.tools > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+.tools > li > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toolDone {
+  flex: none;
+  color: var(--brand-ink);
+}
+.assistant > p {
+  line-height: 23.8px;
+  text-wrap: pretty;
+}
+.assistant > .copy {
+  right: auto;
+  left: -9px;
+}
+.chatPoster {
+  position: relative;
+  display: block;
+  width: 200px;
+  margin-top: 6px;
+  border-radius: 14px;
+  box-shadow: var(--elev-1), var(--edge);
+}
+.chatPoster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.chatDock {
+  flex: none;
+  padding: 8px 24px 16px;
+}
+.chatDock > div {
+  width: 100%;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@keyframes fresh {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (hover: hover) {
+  .values > div:hover {
+    background: var(--fill-1);
+  }
+}
+
+@media (max-width: 699px) {
+  .chatFrame {
+    z-index: 9;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+  }
+  .chatScrim {
+    display: block;
+  }
+  .create {
+    top: 12px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    width: auto;
+    padding: 16px 20px;
+    border-radius: 20px 20px 0 0;
+    translate: none;
+  }
+  .createHead > h3 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  /* Every row stays in view above Publish, empty or filled. */
+  .createBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .cover {
+    flex: none;
+    width: 140px;
+    height: 175px;
+    margin: 0 auto;
+    padding: 16px 14px 14px;
+  }
+  .values {
+    flex: none;
+  }
+  .values > div {
+    min-height: 44px;
+  }
+  .coverName {
+    font-size: 18px;
+  }
+  .coverMeta > :last-child {
+    margin-top: 10px;
+  }
+  .publish {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    margin-top: 12px;
+  }
+  .createField {
+    margin-top: 12px;
+  }
+  .publish > :last-child {
+    flex: 1 0 100%;
+  }
+  .chatSheet {
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  @starting-style {
+    .chatSheet {
+      translate: 0 100%;
+    }
+  }
+  .chatDock > div {
+    width: 100%;
+  }
+}

@@ -1,0 +1,51 @@
+.check {
+  display: inline-block;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+.disc {
+  fill: var(--studio-brand-fill, #5266eb);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* About 8.5% of the diameter, with round caps and joins like SF Symbols' checkmark. */
+.mark {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+/* A badge on a lifting poster sets --success-check-delay so it lands as the poster settles. */
+.check[data-animate] .disc {
+  animation: success-disc var(--ds-dur-4) var(--ds-ease-spring) var(--success-check-delay, 0ms) both;
+}
+/* The check draws on as the disc settles, so the two read as one gesture, done by 360 ms. */
+.check[data-animate] .mark {
+  animation: success-mark var(--ds-dur-3) var(--ds-ease-out) calc(var(--success-check-delay, 0ms) + var(--ds-dur-1)) both;
+}
+@keyframes success-disc {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes success-mark {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .check[data-animate] :is(.disc, .mark) {
+    animation: none;
+  }
+}
+:global([data-reduce-motion='true']) .check[data-animate] :is(.disc, .mark) {
+  animation: none;
+}

@@ -1,0 +1,2372 @@
+/* Design v2: shell, shared components, Home, Create, the event page, Chat sheet and composer. See docs/DESIGN-SYSTEM.md. */
+
+/* ---------- Shared primitives (adopt these; do not restyle per screen) ---------- */
+
+/* Buttons: 40px, 36px small, 44px on phones; one focus ring that never draws
+   orange around orange. */
+:root [data-slot='button'] {
+  font-size: var(--ds-text-sm);
+  letter-spacing: var(--ds-track-sm);
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    border-color var(--ds-dur-2) var(--ds-ease),
+    color var(--ds-dur-2) var(--ds-ease),
+    opacity var(--ds-dur-2) var(--ds-ease),
+    scale var(--ds-dur-1) var(--ds-ease);
+}
+:root [data-slot='button'][data-size='default'] {
+  height: 40px;
+}
+:root [data-slot='button'][data-size='sm'] {
+  height: 36px;
+}
+:root [data-slot='button'][data-size='icon'] {
+  width: 40px;
+  height: 40px;
+}
+:root [data-slot='button'][data-size='icon-sm'] {
+  width: 36px;
+  height: 36px;
+}
+:root [data-slot='button']:not(:disabled):active {
+  scale: 0.98;
+}
+:root [data-slot='button']:focus-visible,
+:root .ds-button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:root
+  :is(
+    [data-slot='button'][data-variant='default'],
+    [data-slot='button'].bg-primary,
+    .ds-button[data-variant='primary']
+  ):focus-visible {
+  outline-color: var(--ds-focus-on-brand);
+}
+:root [data-slot='button'][data-variant='outline'],
+:root .ds-button[data-variant='outline'] {
+  border-color: var(--ds-line-strong);
+  background: transparent;
+  color: var(--ds-ink);
+}
+:root
+  :is([data-slot='button'][data-variant='outline'], .ds-button[data-variant='outline']):is(
+    [aria-pressed='true'],
+    [aria-expanded='true'],
+    [data-popup-open]
+  ):not(:disabled) {
+  background: var(--ds-fill-1);
+}
+/* Hover belongs to pointers that hover; a tap must not leave a button lit. */
+@media (hover: hover) {
+  :root :is([data-slot='button'][data-variant='outline'], .ds-button[data-variant='outline']):hover:not(:disabled) {
+    background: var(--ds-fill-1);
+  }
+  :root [data-slot='button'][data-variant='ghost']:not(:where(.studio-voice-orb)):hover:not(:disabled) {
+    background: var(--ds-fill-2);
+    color: var(--ds-ink);
+  }
+}
+@media (hover: none) {
+  :root [data-slot='button']:is([data-variant='outline'], [data-variant='ghost']):not(:where(.studio-voice-orb)):hover:not([aria-pressed='true'], [aria-expanded='true'], [data-popup-open]) {
+    background: transparent;
+  }
+}
+/* globals.css colours every border; only outline buttons should draw one. */
+:root [data-slot='button']:not([data-variant='outline']) {
+  border-color: transparent;
+}
+:root [data-slot='button'][data-variant='ghost'] {
+  color: var(--ds-ink-2);
+}
+/* The voice orb keeps its own colour: it has no hover effect and stays blue when muted. */
+:root
+  [data-slot='button'][data-variant='ghost']:not(:where(.studio-voice-orb)):is(
+    [aria-expanded='true'],
+    [data-popup-open],
+    [aria-pressed='true']
+  ):not(:disabled) {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+/* Filled actions animate only their hover fill. Disabled is one neutral well in both themes,
+   painted as background layers over the blue, so the moment a button becomes available
+   (consent ticked, facts present) it is solid blue at once instead of fading up from pale. */
+:root :is([data-slot='button'][data-variant='default'], [data-slot='button'].bg-primary) {
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    scale var(--ds-dur-1) var(--ds-ease);
+}
+:root
+  :is(
+    [data-slot='button'][data-variant='default'],
+    [data-slot='button'].bg-primary,
+    .ds-button[data-variant='primary']
+  ):is(:disabled, [aria-disabled='true']) {
+  opacity: 1;
+  background-image: linear-gradient(var(--ds-fill-2), var(--ds-fill-2)),
+    linear-gradient(var(--ds-surface), var(--ds-surface));
+  color: var(--ds-ink-disabled);
+}
+/* Nothing to do yet: one quiet unavailable look, drawn in disabled ink rather than faded, so a
+   SaveButton with nothing to save and any other unavailable outline read the same. */
+:root :is([data-slot='button'][data-variant='outline'], .ds-button[data-variant='outline']):is(:disabled, [aria-disabled='true']) {
+  opacity: 1;
+  border-color: var(--ds-line);
+  color: var(--ds-ink-disabled);
+}
+:root [data-slot='button'][data-variant='ghost']:disabled {
+  opacity: 1;
+  color: var(--ds-ink-disabled);
+}
+
+/* A plain button that takes the shared roles without the Button component. */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  height: 40px;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: var(--ds-track-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    border-color var(--ds-dur-2) var(--ds-ease),
+    scale var(--ds-dur-1) var(--ds-ease);
+}
+.ds-button[data-variant='primary'] {
+  background: var(--studio-brand-fill);
+  color: var(--studio-brand-foreground);
+}
+.ds-button[data-variant='primary']:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.ds-button[data-variant='ghost']:hover:not(:disabled) {
+  background: var(--ds-fill-2);
+}
+.ds-button[data-size='sm'] {
+  height: 36px;
+  padding-inline: var(--ds-space-3);
+}
+.ds-button:disabled {
+  cursor: not-allowed;
+}
+.ds-button:not(:disabled):active {
+  scale: 0.98;
+}
+
+/* Fields: 40px, radius 10, the strong line, a 2px brand-focus ring and labels
+   8px above. */
+:root :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger'], .ds-input) {
+  border-color: var(--ds-line-strong);
+  background-color: transparent;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  border-radius: var(--ds-radius-sm);
+  transition:
+    border-color var(--ds-dur-2) var(--ds-ease),
+    box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+:root :is([data-slot='input'], [data-slot='select-trigger'], .ds-input):not(textarea) {
+  min-height: 40px;
+}
+:root :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger'], .ds-input):focus-visible {
+  outline: none;
+  border-color: var(--ds-line-strong);
+  box-shadow: 0 0 0 2px var(--brand-focus);
+}
+:root :is([data-slot='input'], [data-slot='textarea'], .ds-input, input, textarea)::placeholder {
+  color: var(--ds-ink-hint);
+  opacity: 1;
+}
+.ds-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--ds-space-3);
+  border: 1px solid var(--ds-line-strong);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  outline: none;
+}
+textarea.ds-input {
+  padding-block: 10px;
+  min-height: 96px;
+  field-sizing: content;
+}
+.ds-field {
+  display: grid;
+  gap: var(--ds-space-2);
+  min-width: 0;
+}
+.ds-field > label,
+.ds-field-label {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+}
+.ds-fields {
+  display: grid;
+  gap: var(--ds-space-5);
+}
+/* Native selects and checkboxes are styled globally in app/globals.css; this
+   class is for a select that should read as a quiet inline value. */
+select.ds-select-quiet {
+  min-height: 36px;
+  border-color: transparent;
+  color: var(--ds-ink-2);
+}
+select.ds-select-quiet:hover {
+  background-color: var(--ds-fill-1);
+}
+
+/* Switches: off is a neutral track, on is the blue track; the knob is white in
+   both themes, so a dark-mode off switch never reads as on. */
+:root [data-slot='switch'][data-unchecked] {
+  border-color: transparent;
+  background: var(--ds-fill-3);
+}
+:root [data-slot='switch'][data-checked] {
+  border-color: var(--studio-brand-fill);
+  background: var(--studio-brand-fill);
+}
+:root [data-slot='switch-thumb'] {
+  background: var(--studio-brand-foreground);
+  box-shadow: var(--ds-elev-1);
+}
+/* In dark mode a white thumb on a grey track reads as on; off keeps a dimmer ink thumb. */
+:root.dark [data-slot='switch-thumb'][data-unchecked] {
+  background: var(--ds-ink-2);
+  box-shadow: none;
+}
+
+/* One segmented control for views that swap the screen. Selected is the raised
+   segment, never a dark hole. */
+:root :is(.studio-segmented, .ds-segmented, [data-slot='tabs-list'][data-variant='default']) {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--ds-space-1);
+  height: auto;
+  padding: var(--ds-segmented-inset);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-fill-1);
+}
+:root
+  :is(.studio-segmented, .ds-segmented)
+  > :is(a, button),
+:root [data-slot='tabs-list'][data-variant='default'] > [data-slot='tabs-trigger'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 40px;
+  height: 40px;
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-segment-radius);
+  background: transparent;
+  color: var(--ds-ink-2);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    color var(--ds-dur-2) var(--ds-ease),
+    box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+:root :is(.studio-segmented, .ds-segmented) > :is(a, button):hover,
+:root [data-slot='tabs-list'][data-variant='default'] > [data-slot='tabs-trigger']:hover {
+  color: var(--ds-ink);
+}
+:root
+  :is(.studio-segmented, .ds-segmented)
+  > :is(
+    [aria-current]:not([aria-current='false']),
+    [aria-pressed='true'],
+    [aria-selected='true'],
+    [aria-checked='true'],
+    [data-active]
+  ),
+:root [data-slot='tabs-list'][data-variant='default'] > [data-slot='tabs-trigger'][data-active] {
+  background: var(--ds-segment-selected);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-segment-selected-shadow);
+}
+:root :is(.studio-segmented, .ds-segmented) > :is(a, button):focus-visible,
+:root [data-slot='tabs-list'][data-variant='default'] > [data-slot='tabs-trigger']:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 1px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root :is(.studio-segmented, .ds-segmented) > :is(a, button),
+  :root [data-slot='tabs-list'][data-variant='default'] > [data-slot='tabs-trigger'] {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+
+/* Filters are plain text; the selected one takes ink, weight and a short
+   underline, never a filled box. Views that swap the screen use .ds-segmented. */
+.ds-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+}
+.ds-filters > :is(a, button) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink-2);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-filters > :is(a, button):hover {
+  color: var(--ds-ink);
+}
+.ds-filters > :is([aria-pressed='true'], [aria-current]:not([aria-current='false']), [aria-selected='true']) {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+.ds-filters > :is([aria-pressed='true'], [aria-current]:not([aria-current='false']), [aria-selected='true'])::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  left: 10px;
+  height: 2px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-ink);
+}
+
+/* One warning row: the amber icon and reason, then the place that fixes it. */
+.ds-warning-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 40px;
+  color: var(--ds-warning);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+.ds-warning-row > svg {
+  flex: none;
+}
+.ds-warning-row > :is(a, button):last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ds-warning-row > :is(a, button):last-child:hover {
+  text-decoration: underline;
+}
+.ds-filters > :is(a, button) > .ds-num {
+  color: var(--ds-ink-3);
+}
+
+/* Value rows: label left, value in ink-2, chevron in ink-3, a hairline inset
+   to the text. */
+:root .studio-value-list {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+:root .studio-value-row,
+.ds-value-row {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 52px;
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-value-list > .studio-value-row + .studio-value-row::before,
+.ds-value-row + .ds-value-row::before,
+.ds-value-row + input[aria-hidden='true'] + .ds-value-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--ds-space-3);
+  left: var(--ds-space-3);
+  border-top: 1px solid var(--ds-line);
+  transition: opacity var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-value-list > .studio-value-row:is(:hover, :focus-visible)::before,
+:root .studio-value-list > .studio-value-row:is(:hover, :focus-visible) + .studio-value-row::before,
+.ds-value-row:is(:hover, :focus-visible)::before,
+.ds-value-row:is(:hover, :focus-visible) + .ds-value-row::before,
+.ds-value-row:is(:hover, :focus-visible) + input[aria-hidden='true'] + .ds-value-row::before {
+  opacity: 0;
+}
+:root .studio-value-row:hover,
+.ds-value-row:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-value-row:focus-visible,
+.ds-value-row:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+:root .studio-value-row > span:first-child,
+.ds-value-row > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+:root .studio-value-row-value,
+.ds-value-row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  color: var(--ds-ink-2);
+  font-weight: 400;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+:root .studio-value-row > svg,
+.ds-value-row > svg:last-child {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--ds-ink-3);
+}
+:root .studio-value-row[aria-disabled='true'],
+.ds-value-row[aria-disabled='true'] {
+  color: var(--ds-ink-3);
+  cursor: default;
+}
+:root .studio-value-row[aria-disabled='true']:hover,
+.ds-value-row[aria-disabled='true']:hover {
+  background: transparent;
+}
+:root .studio-value-row[data-danger],
+.ds-value-row[data-danger] {
+  color: var(--studio-danger-text);
+}
+/* The shared ValueRow (components/ui/value-row.tsx): an optional icon, the label in ink,
+   the value in ink-2 (or a status ink) at the right, then a chevron or the inline control.
+   Inside .ds-value-list the text sits on the column edge and the hover fill bleeds past it. */
+.ds-value-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline: calc(-1 * var(--ds-space-3));
+}
+/* A dialog lays its children on a grid, whose items would otherwise grow to fit a long value. */
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) > :has(.ds-value-list) {
+  min-width: 0;
+}
+.ds-value-row > .ds-value-row-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--ds-ink-2);
+}
+.ds-value-row > .ds-value-row-icon > svg {
+  width: 16px;
+  height: 16px;
+}
+.ds-value-row > .ds-value-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ds-value-row:has(> .ds-value-row-icon) + .ds-value-row:has(> .ds-value-row-icon)::before {
+  left: calc(var(--ds-space-3) * 2 + 16px);
+}
+/* A long value wraps to a second line before it truncates, so a review never hides a time, and
+   never shrinks below its longest word; the label wraps instead. */
+.ds-value-row-value {
+  min-width: min-content;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: normal;
+}
+.ds-value-row-value[data-tone='needs'] {
+  color: var(--studio-brand-text);
+  font-weight: 500;
+}
+.ds-value-row-value[data-tone='done'] {
+  color: var(--ds-success);
+}
+.ds-value-row-value[data-tone='warning'] {
+  color: var(--ds-warning);
+}
+.ds-value-row-value[data-tone='danger'] {
+  color: var(--studio-danger-text);
+}
+.ds-value-row-value[data-fresh] {
+  animation: ds-value-fresh 1600ms var(--ds-ease-in);
+}
+@keyframes ds-value-fresh {
+  from,
+  40% {
+    color: var(--studio-brand-text);
+  }
+}
+.ds-value-row[data-control] {
+  cursor: default;
+}
+.ds-value-row[data-control]:hover {
+  background: transparent;
+}
+.ds-value-row[data-control]::before {
+  opacity: 1;
+}
+.ds-value-row > .ds-value-row-control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+/* A field edits in place where the other rows' values sit, so values share one right edge. */
+.ds-value-row > .ds-value-row-control:has(> input:not([type='checkbox'])) {
+  margin-right: calc(16px + var(--ds-space-3));
+}
+:root .ds-value-row:disabled {
+  color: var(--ds-ink-3);
+  cursor: default;
+}
+:root .ds-value-row:disabled:hover {
+  background: transparent;
+}
+@media (hover: none) {
+  .ds-value-row:hover {
+    background: transparent;
+  }
+}
+@media (max-width: 640px) {
+  :root .studio-value-row,
+  .ds-value-row {
+    min-height: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-value-row-value[data-fresh] {
+    animation-duration: 150ms;
+  }
+}
+
+/* One selection (docs/DESIGN-SYSTEM.md, "Selection"). Hover only deepens the ink (or lays the
+   faintest fill on a row), focus is the 2px brand ring, and a chosen item takes ink, weight
+   600 and one mark: the underline for text filters (.ds-filters), an ink check for choices
+   (.ds-choice-check), or the --ds-fill-2 well for the open item of a list beside its detail. */
+.ds-choice {
+  position: relative;
+  color: var(--ds-ink-2);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--ds-dur-2) var(--ds-ease), background-color var(--ds-dur-2) var(--ds-ease);
+}
+@media (hover: hover) {
+  .ds-choice:hover {
+    color: var(--ds-ink);
+  }
+}
+.ds-choice:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.ds-choice:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [aria-current]:not([aria-current='false']), [data-selected]) {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+.ds-choice-check {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--ds-ink);
+}
+.ds-choice:is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true'], [data-selected]) .ds-choice-check {
+  display: inline-flex;
+}
+/* Logo circles (Share): no hover; a chosen circle sits on a grey disc with an ink check badge. */
+.ds-choice[data-shape='circle'] {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--ds-radius-full);
+}
+.ds-choice[data-shape='circle']:is([aria-pressed='true'], [aria-checked='true'], [data-selected]) {
+  background: var(--ds-fill-2);
+}
+.ds-choice[data-shape='circle'] .ds-choice-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+.ds-choice[data-shape='circle'] .ds-choice-check > svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+}
+/* Rows in a list beside their detail (a conversation, a guest): the open one is a neutral well. */
+.ds-choice[data-shape='row'] {
+  border-radius: var(--ds-radius-md);
+}
+@media (hover: hover) {
+  .ds-choice[data-shape='row']:hover {
+    background: var(--ds-fill-1);
+  }
+}
+.ds-choice[data-shape='row'][aria-current]:not([aria-current='false']) {
+  background: var(--ds-fill-2);
+}
+.ds-choice[data-shape='row']:focus-visible {
+  outline-offset: -2px;
+}
+
+:root .studio-value-group > h2 {
+  margin: 0 0 var(--ds-space-1);
+  padding-inline: var(--ds-space-3);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+}
+
+/* Sheets and dialogs: radius 20, the screen's own surface separated by a hairline and
+   elevation 3, 24px padding (20 on phones), a centred 20px title and one 36px close
+   button at the top right. */
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-edge), var(--ds-elev-3);
+  --background: var(--ds-surface);
+  --popover: var(--ds-overlay);
+}
+:root :is([data-slot='dialog-overlay'], [data-slot='alert-dialog-overlay'], [data-slot='sheet-overlay']) {
+  background: var(--ds-scrim);
+  backdrop-filter: none;
+}
+:root :is([data-slot='dialog-title'], [data-slot='alert-dialog-title'], [data-slot='sheet-title']) {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+:root :is([data-slot='dialog-description'], [data-slot='alert-dialog-description'], [data-slot='sheet-description']) {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+/* One close button everywhere: a bare × in a 36px circle (44px on phones). */
+:root [data-slot='dialog-content'] > [data-slot='dialog-close'],
+:root [data-slot='dialog-content'] > .ds-sheet-close {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-color: transparent;
+  border-radius: var(--ds-radius-full);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-ink-2);
+}
+@media (hover: hover) {
+  :root [data-slot='dialog-content'] > [data-slot='dialog-close']:hover {
+    background: var(--ds-fill-2);
+    color: var(--ds-ink);
+  }
+}
+:root [data-slot='dialog-content'] :is([data-slot='dialog-header'], [data-slot='alert-dialog-header']) {
+  align-items: center;
+  text-align: center;
+}
+:root [data-slot='dialog-content'] [data-slot='dialog-header'] > [data-slot='dialog-title'] {
+  padding-inline: 44px;
+  text-align: center;
+}
+.ds-sheet-header {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-1);
+  padding-inline: 44px;
+  text-align: center;
+}
+/* Phones: every dialog is one sheet that rises from the bottom edge with 20px
+   top corners and square bottom corners, scrolls inside itself, and keeps its
+   last control clear of the home indicator. The palette stays at the top. */
+@media (max-width: 640px) {
+  :root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']):not(.studio-palette, .create-event) {
+    inset: auto 0 0;
+    translate: none;
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top) - var(--ds-space-3));
+    overflow-y: auto;
+    padding: var(--ds-space-5) var(--ds-gutter) calc(env(safe-area-inset-bottom) + var(--ds-space-4));
+    border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  }
+  :root [data-slot='dialog-content'] > [data-slot='dialog-close'] {
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+  }  /* The legacy .studio-dialog (app/studio.css) sizes itself with !important; a phone sheet
+     still spans the screen with the shared gutter. */
+  :root [data-slot='dialog-content'].studio-dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: var(--ds-space-5) var(--ds-gutter) calc(env(safe-area-inset-bottom) + var(--ds-space-4)) !important;
+  }
+}
+/* The sheet footer: the sheet's actions stay pinned at its bottom on an opaque surface, content
+   scrolls behind a short fade and never paints under or below it, and on phones the primary is
+   full width above the safe area. A sheet with a footer drops its own bottom padding. */
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']):has(> .ds-sheet-footer) {
+  max-height: calc(100dvh - 2 * var(--ds-space-6));
+  overflow-y: auto;
+  padding-bottom: 0;
+}
+/* One publish flow, one sheet: Create, the publish review and Event published keep one width,
+   one top edge and one radius from step to step, and each hugs its content below that top. Phones
+   use the shared bottom sheet. */
+@media (min-width: 641px) {
+  :root [data-slot='dialog-content'].ds-flow-sheet {
+    --ds-flow-top: max(var(--ds-space-6), calc(50dvh - 300px));
+    inset: var(--ds-flow-top) auto auto 50%;
+    translate: -50% 0;
+    width: min(760px, calc(100vw - 2 * var(--ds-gutter)));
+    max-width: none;
+    max-height: calc(100dvh - var(--ds-flow-top) - var(--ds-space-6));
+    padding: var(--ds-space-6);
+    border-radius: var(--ds-radius-lg);
+  }
+  :root [data-slot='dialog-content'].ds-flow-sheet:has(> .ds-sheet-footer) {
+    padding-bottom: 0;
+  }
+  /* The × keeps one place too: centred on the title line of Create's header. */
+  :root [data-slot='dialog-content'].ds-flow-sheet > [data-slot='dialog-close'] {
+    top: calc(var(--ds-space-6) + (var(--ds-leading-2xl) - 36px) / 2);
+    right: var(--ds-space-6);
+  }
+}
+@media (max-width: 640px) {
+  :root [data-slot='dialog-content'].ds-flow-sheet > [data-slot='dialog-close'] {
+    top: calc(var(--ds-space-5) + (var(--ds-leading-xl) - 44px) / 2);
+    right: calc(var(--ds-gutter) - var(--ds-space-3));
+  }
+}
+.ds-sheet-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-6));
+  padding: var(--ds-space-4) var(--ds-space-6) var(--ds-space-6);
+  border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+.ds-sheet-footer::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--ds-space-4);
+  background: linear-gradient(to bottom, transparent, var(--ds-surface));
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .ds-sheet-footer {
+    flex-wrap: wrap;
+    margin-inline: calc(-1 * var(--ds-gutter));
+    padding: var(--ds-space-3) var(--ds-gutter) calc(env(safe-area-inset-bottom) + var(--ds-space-4));
+    border-radius: 0;
+  }
+  .ds-sheet-footer > :is(button, a, [data-slot='button']) {
+    flex: 1 1 0;
+    min-height: 44px;
+  }
+  .ds-sheet-footer > :is(p, output, .ds-sheet-footer-note) {
+    flex: 1 0 100%;
+  }
+}
+.ds-sheet-footer > :is(p, .ds-sheet-footer-note) {
+  margin: 0 auto 0 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+
+
+/* Menus and popovers sit on the overlay level. */
+:root :is([data-slot='dropdown-menu-content'], [data-slot='select-content'], [data-slot='popover-content'], [data-slot='dropdown-menu-sub-content']) {
+  border: 1px solid var(--ds-line);
+  background: var(--ds-overlay);
+  box-shadow: var(--ds-elev-2);
+}
+:root[data-irsal-studio-route] [data-slot='tooltip-content'] {
+  border-color: var(--ds-line);
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-overlay);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-elev-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root[data-irsal-studio-route] [data-slot='tooltip-content'] > [data-side] {
+  background: var(--ds-overlay);
+  fill: var(--ds-overlay);
+}
+
+/* Toasts follow the theme on the overlay level. */
+:root [data-sonner-toaster][data-sonner-toaster] {
+  --normal-bg: var(--ds-overlay);
+  --normal-border: var(--ds-line);
+  --normal-text: var(--ds-ink);
+  --success-bg: var(--ds-overlay);
+  --success-border: var(--ds-line);
+  --success-text: var(--ds-ink);
+  --error-bg: var(--ds-overlay);
+  --error-border: var(--ds-line);
+  --error-text: var(--ds-ink);
+  --info-bg: var(--ds-overlay);
+  --info-border: var(--ds-line);
+  --info-text: var(--ds-ink);
+  --warning-bg: var(--ds-overlay);
+  --warning-border: var(--ds-line);
+  --warning-text: var(--ds-ink);
+  --border-radius: var(--ds-radius-md);
+  font-family: var(--ds-font);
+}
+:root [data-sonner-toast].studio-notification {
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-elev-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root [data-sonner-toast].studio-notification[data-removed='true'] {
+  opacity: 0 !important;
+  transform: translateY(-8px) !important;
+}
+:root [data-sonner-toast].studio-notification [data-icon] {
+  color: var(--ds-ink-2);
+}
+:root [data-sonner-toast].studio-notification[data-type='error'] [data-icon] {
+  color: var(--studio-danger-text);
+}
+:root [data-sonner-toast].studio-notification[data-type='warning'] [data-icon] {
+  color: var(--ds-warning);
+}
+
+/* A success message that replaces a screen title for 2.2s keeps the title's
+   size, place and Back control; only the words and their ink change. */
+.ds-title-toast {
+  color: var(--ds-success);
+  font: inherit;
+  letter-spacing: inherit;
+  animation: ds-fade var(--ds-dur-3) var(--ds-ease-out);
+}
+
+/* Counts, ticks and progress tracks: the shared reward vocabulary. */
+/* "Saved." beside a screen or sheet title (components/ui/save-state.tsx). */
+.ds-save-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  min-height: var(--ds-leading-sm);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-sm);
+  font-weight: 400;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.ds-save-note[data-state='saved'] {
+  animation: ds-fade var(--ds-dur-2) var(--ds-ease-out);
+}
+.ds-save-note[data-state='failed'] {
+  color: var(--studio-danger-text);
+}
+.ds-save-note > button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Inline-block so the pop's transform applies to the number. */
+.ds-count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+.ds-count[data-climbing] {
+  animation: ds-pop var(--ds-dur-3) var(--ds-ease-pop);
+}
+.ds-count > [data-step] {
+  display: inline-block;
+  animation: ds-count-step var(--ds-dur-2) var(--ds-ease-out);
+}
+@keyframes ds-count-step {
+  from {
+    opacity: 0.3;
+    transform: translateY(0.35em);
+  }
+}
+/* The small done mark matches SuccessCheck: a brand-blue disc with a white check in both themes. */
+.ds-tick {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: var(--studio-brand-fill, #5266eb);
+}
+.ds-tick circle {
+  fill: currentColor;
+}
+.ds-tick path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+}
+.ds-tick[data-draw] circle {
+  transform-origin: center;
+  animation: ds-pop var(--ds-dur-3) var(--ds-ease-pop) both;
+}
+.ds-tick[data-draw] path {
+  animation: ds-draw var(--ds-dur-5) var(--ds-ease-out) var(--ds-dur-1) both;
+}
+.ds-track {
+  position: relative;
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+}
+.ds-track > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--studio-brand);
+  transform: scaleX(var(--ds-track-ratio, 0));
+  transform-origin: left center;
+  transition:
+    transform var(--ds-dur-count) var(--ds-ease),
+    background-color var(--ds-dur-3) var(--ds-ease);
+}
+.ds-track[data-complete] > span {
+  background: var(--ds-success);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-count[data-climbing],
+  .ds-tick[data-draw] :is(circle, path) {
+    animation: none;
+  }
+}
+[data-reduce-motion='true'] :is(.ds-count[data-climbing], .ds-tick[data-draw] circle, .ds-tick[data-draw] path) {
+  animation: none;
+}
+[data-reduce-motion='true'] .ds-track > span {
+  transition: background-color var(--ds-dur-3) var(--ds-ease);
+}
+
+/* ---------- Screen frame ---------- */
+
+/* Every screen sits on one of two columns (app/tokens.css): tools and lists on
+   720, the event page on 1040. The header puts the title at the column's left
+   edge; a sub-screen's Back hangs in the gutter beside it (app/studio-home.css),
+   so Back and title keep one x on every tool, Plan's board included. */
+:root .ds-screen {
+  --ds-column: var(--ds-column-tool);
+  box-sizing: border-box;
+  width: min(100%, calc(var(--ds-column) + 2 * var(--ds-gutter)));
+  margin-inline: auto;
+  padding: var(--ds-space-10) var(--ds-gutter) var(--ds-space-16);
+}
+:root .ds-screen[data-column='event'] {
+  --ds-column: var(--ds-column-event);
+}
+/* A fixed 44px head row, so every screen's title sits at the same height whatever its actions. */
+:root .ds-screen-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 44px;
+  margin-bottom: var(--ds-space-8);
+}
+:root :is(.ds-screen-head > h1, .ds-screen-title) {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+@media (max-width: 640px) {
+  :root .ds-screen {
+    padding: var(--ds-space-4) var(--ds-gutter) var(--ds-space-10);
+  }
+  :root .ds-screen-head {
+    margin-bottom: var(--ds-space-6);
+  }
+  :root :is(.ds-screen-head > h1, .ds-screen-title) {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+}
+
+/* ---------- Composer ---------- */
+
+/* One component: Conversation sits inside the field at its left, the row is
+   centred on the content axis at the column's width, and a fade lets content
+   pass softly underneath instead of being cut. */
+:root .studio-workspace {
+  --ds-composer-width: var(--ds-column-tool);
+  --ds-composer-gutter: var(--ds-gutter);
+  --ds-composer-bottom: max(var(--ds-space-5), env(safe-area-inset-bottom));
+}
+:root .studio-workspace[data-screen='page'] {
+  --ds-composer-width: var(--ds-column-event);
+}
+:root .studio-composer-row {
+  width: min(calc(var(--ds-composer-width) + 2 * var(--ds-composer-gutter)), 100%);
+  padding: var(--ds-space-2) var(--ds-composer-gutter) var(--ds-composer-bottom);
+  gap: 0;
+}
+/* The composer floats over the scroll area (composer-row.tsx publishes its height): the scroll
+   area runs beneath it and reserves that height plus 24px, so the last line always comes to
+   rest above the composer, and anything passing behind it fades into the surface. */
+:root .studio-workspace:has(> .studio-composer-row) {
+  overflow-x: clip;
+}
+:root .studio-composer-row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--ds-space-6));
+  right: calc(50% - 50vw);
+  bottom: 0;
+  left: calc(50% - 50vw);
+  /* An eased fade with no solid band: it turns opaque only at the field's own top edge (the 24px
+     above the row plus the row's 8px top padding), so text passing behind fades out rather than
+     being sliced. Stops are lengths, not percentages, because the box runs to the row's bottom. */
+  --ds-fade-depth: calc(var(--ds-space-6) + var(--ds-space-2));
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--ds-surface) 30%, transparent) calc(var(--ds-fade-depth) * 0.3),
+    color-mix(in srgb, var(--ds-surface) 70%, transparent) calc(var(--ds-fade-depth) * 0.6),
+    color-mix(in srgb, var(--ds-surface) 92%, transparent) calc(var(--ds-fade-depth) * 0.85),
+    var(--ds-surface) var(--ds-fade-depth)
+  );
+  pointer-events: none;
+}
+/* While "Irsal is working" floats above the field, a second, taller fade lets the page pass behind
+   it too. It fades in and out, so nothing above the composer resizes or jumps. */
+:root .studio-composer-row::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * (var(--ds-space-6) + var(--ds-space-8)));
+  right: calc(50% - 50vw);
+  bottom: 0;
+  left: calc(50% - 50vw);
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--ds-surface) 85%, transparent) var(--ds-space-6),
+    var(--ds-surface) calc(var(--ds-space-6) + var(--ds-space-4))
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ds-dur-exit-2) var(--ds-ease-in);
+}
+:root .studio-composer-row:has(.event-composer-notice)::after {
+  opacity: 1;
+  transition: opacity var(--ds-dur-2) var(--ds-ease-out);
+}
+:root .studio-workspace:has(> .studio-composer-row) > :is(.zen-page-scroll, .studio-share-sheet) {
+  margin-bottom: calc(-1 * var(--studio-composer-h, var(--ds-composer-height)));
+}
+:root .studio-workspace:has(> .studio-composer-row) .zen-page-scroll {
+  padding-bottom: calc(var(--studio-composer-h, var(--ds-composer-height)) + var(--ds-space-6));
+  scroll-padding-bottom: calc(var(--studio-composer-h, var(--ds-composer-height)) + var(--ds-space-6));
+}
+/* While "Irsal is working" floats above the composer, the page's end clears it too, so every row
+   can scroll fully into view above the notice. */
+:root .studio-workspace:has(> .studio-composer-row .event-composer-notice) .zen-page-scroll {
+  padding-bottom: calc(var(--studio-composer-h, var(--ds-composer-height)) + var(--ds-space-6) + var(--ds-space-8));
+  scroll-padding-bottom: calc(var(--studio-composer-h, var(--ds-composer-height)) + var(--ds-space-6) + var(--ds-space-8));
+}
+:root .studio-composer-row .event-composer-container {
+  padding: 0;
+}
+:root .studio-composer-row:not(:has([data-voice-active])) > .studio-conversation-button {
+  position: absolute;
+  z-index: 30;
+  bottom: calc(var(--ds-composer-bottom) + var(--ds-composer-inset));
+  left: calc(var(--ds-composer-gutter) + var(--ds-composer-inset));
+  margin: 0;
+  color: var(--ds-ink-2);
+}
+:root .studio-composer-row:not(:has([data-voice-active])) .event-composer .image-chat-composer {
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+  grid-template-areas:
+    'comments comments comments comments comments'
+    'queued queued queued queued queued'
+    'attachments attachments attachments attachments attachments'
+    'conversation add input voice send';
+}
+/* One composer geometry for Create, the host composer and the Chat sheet (tokens.css): a
+   52px pill, 4px inset (3px padding inside the 1px border) and 44px circular actions,
+   so the placeholder, every action and the pill's curve share one centre line. */
+:root :is(.create-event-field, .event-composer .image-chat-composer, .ibx-compose) {
+  min-height: var(--ds-composer-field);
+  padding: calc(var(--ds-composer-inset) - 1px);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-composer-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-elev-1);
+}
+:root :is(.create-event-field, .event-composer .image-chat-composer, .ibx-compose):focus-within {
+  border-color: var(--ds-line-strong);
+  box-shadow: var(--ds-elev-2);
+}
+:root :is(.create-event-field-actions, .image-chat-actions, .ibx-compose) > button[data-slot],
+:root .studio-composer-row > button.studio-conversation-button {
+  min-width: var(--ds-composer-action);
+  height: var(--ds-composer-action);
+  border-radius: calc(var(--ds-composer-radius) - var(--ds-composer-inset));
+}
+:root :is(.create-event-field-actions, .image-chat-actions, .ibx-compose) > button[data-slot][data-size^='icon'],
+:root .studio-composer-row > button.studio-conversation-button {
+  width: var(--ds-composer-action);
+}
+:root .event-composer .image-chat-input textarea {
+  min-height: var(--ds-composer-action);
+  padding-block: calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2);
+  line-height: var(--ds-leading-md);
+}
+:root .studio-composer-row .event-composer.image-chat-dock {
+  width: 100%;
+}
+/* While typing, every composer stays the one 52px pill: a longer message scrolls inside its
+   line, and Expand opens the tall composer for it. The tall composer (expanded, or holding
+   queued comments or images) keeps the border, inset and actions with 20px corners. */
+/* The field has a 44px hit area while showing one 24px line. */
+:root .event-composer.image-chat-dock:not([data-expanded]) .image-chat-input textarea,
+:root .create-event-field:not([data-expanded]) textarea {
+  min-height: var(--ds-composer-action);
+  max-height: var(--ds-composer-action);
+  margin-block: 0;
+  padding-block: calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2);
+  overflow-y: auto;
+  border: 0;
+  box-shadow: none;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+}
+/* A scrolled message keeps its neighbouring lines out of view without shrinking the hit area. */
+:root .event-composer.image-chat-dock:not([data-expanded]) .image-chat-input textarea,
+:root :is(.create-event-field, .ibx-compose):not([data-expanded]) textarea {
+  --composer-line-inset: calc((var(--ds-composer-action) - var(--ds-leading-md)) / 2);
+  --composer-line-mask: linear-gradient(to bottom, transparent var(--composer-line-inset), #000 var(--composer-line-inset), #000 calc(var(--composer-line-inset) + var(--ds-leading-md)), transparent calc(var(--composer-line-inset) + var(--ds-leading-md)));
+  -webkit-mask-image: var(--composer-line-mask);
+  mask-image: var(--composer-line-mask);
+}
+:root .event-composer.image-chat-dock:not([data-expanded]) .image-chat-input:not([data-overflow]) .image-chat-expand {
+  display: none;
+}
+/* Expand is one more 44px action, just left of the trailing ones (voice, send), in every composer.
+   The event composer's sits in its action row by position, since its field owns the button. */
+:root .event-composer .image-chat-composer {
+  column-gap: var(--ds-space-1);
+}
+:root .event-composer .image-chat-input {
+  position: static;
+}
+:root .event-composer .image-chat-input .image-chat-expand {
+  position: absolute;
+  top: auto;
+  right: calc(var(--ds-composer-inset) - 1px + 2 * (var(--ds-composer-action) + var(--ds-space-1)));
+  bottom: calc(var(--ds-composer-inset) - 1px);
+  display: grid;
+  place-items: center;
+  width: var(--ds-composer-action);
+  height: var(--ds-composer-action);
+  padding: 0;
+  border-radius: 50%;
+}
+:root .event-composer .image-chat-input textarea {
+  padding-right: 0;
+}
+:root .event-composer.image-chat-dock:not([data-expanded]) .image-chat-input[data-overflow] textarea {
+  padding-right: calc(var(--ds-composer-action) + var(--ds-space-1));
+}
+/* The tall composer writes across its full width, with its actions in one row beneath. */
+:root .event-composer.image-chat-dock[data-expanded] .image-chat-composer {
+  grid-template-rows: auto minmax(0, auto) auto minmax(0, 1fr) auto;
+  grid-template-areas: 'comments comments comments comments' 'queued queued queued queued' 'attachments attachments attachments attachments' 'input input input input' 'add . voice send';
+}
+:root .studio-composer-row:not(:has([data-voice-active])) .event-composer.image-chat-dock[data-expanded] .image-chat-composer {
+  grid-template-areas:
+    'comments comments comments comments comments'
+    'queued queued queued queued queued'
+    'attachments attachments attachments attachments attachments'
+    'input input input input input'
+    'conversation add . voice send';
+}
+:root .event-composer.image-chat-dock[data-expanded] .image-chat-input textarea {
+  padding-inline: var(--ds-space-3);
+}
+:root :is(.create-event-field, .ibx-compose)[data-expanded] {
+  flex-wrap: wrap;
+}
+:root :is(.create-event-field, .ibx-compose)[data-expanded] > textarea,
+:root .studio-inbox .ibx-compose[data-expanded] > textarea {
+  order: -1;
+  flex: 1 0 100%;
+}
+:root .studio-inbox .ibx-compose[data-expanded] > textarea {
+  padding-inline: var(--ds-space-3);
+}
+:root .create-event-field[data-expanded] > .create-event-field-actions,
+:root .ibx-compose[data-expanded] > .composer-expand {
+  margin-left: auto;
+}
+:root .event-composer.image-chat-dock:is([data-expanded], :has(.image-chat-comment-strip, .chat-composer-images)) .image-chat-composer {
+  border-radius: var(--ds-radius-lg);
+}
+:root :is(.create-event-field, .ibx-compose):not([data-overflow], [data-expanded]) > * > .composer-expand,
+:root .ibx-compose:not([data-overflow], [data-expanded]) > .composer-expand {
+  display: none;
+}
+:root :is(.create-event-field, .ibx-compose)[data-expanded] {
+  border-radius: var(--ds-radius-lg);
+}
+/* The tall composer starts at three lines and grows with the message up to 240px. */
+:root .event-composer.image-chat-dock[data-expanded] .image-chat-input textarea,
+:root .create-event-field[data-expanded] textarea,
+:root .studio-inbox .ibx-compose[data-expanded] textarea {
+  min-height: calc(3 * var(--ds-leading-md));
+  max-height: min(40dvh, 240px);
+}
+:root .event-composer .image-chat-input textarea {
+  color: var(--ds-ink);
+  caret-color: var(--studio-brand);
+}
+:root .event-composer .image-chat-input textarea::placeholder {
+  color: var(--ds-ink-hint);
+}
+:root .event-composer :is(.image-chat-add, .event-composer-voice) {
+  color: var(--ds-ink-2);
+}
+:root .event-composer .image-chat-send:disabled {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-3);
+}
+:root .studio-unread-dot {
+  background: var(--studio-brand);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+@media (max-width: 640px) {
+  :root .studio-workspace {
+    --ds-composer-bottom: calc(max(var(--ds-space-3), env(safe-area-inset-bottom)) + var(--ds-space-2));
+  }
+  :root .event-shell .studio-composer-row .event-composer-container {
+    padding: 0;
+  }
+}
+
+/* ---------- Home ---------- */
+
+:root .studio-home-heading {
+  gap: var(--ds-space-2);
+}
+:root .studio-home-tools {
+  gap: var(--ds-space-2);
+}
+:root .studio-home-search {
+  /* Close sits inside the field, inset evenly on three sides, with a corner
+     concentric to the field's; the filter icon's glyph keeps the same inset. */
+  --search-field: 40px;
+  --search-inset: 4px;
+  margin-bottom: var(--ds-space-6);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .studio-home-search {
+    --search-field: 44px;
+  }
+}
+:root .studio-home-search > svg {
+  left: calc(var(--search-field) / 2 - 8px);
+  color: var(--ds-ink-3);
+}
+:root .studio-home-search input {
+  padding-left: calc(var(--search-field) / 2 + 14px);
+  padding-right: var(--ds-space-10);
+}
+:root .studio-home-search > button[data-slot='button'][data-size] {
+  position: absolute;
+  top: var(--search-inset);
+  right: var(--search-inset);
+  bottom: var(--search-inset);
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  border-radius: calc(var(--studio-control-radius) - var(--search-inset));
+  color: var(--ds-ink-3);
+}
+/* The visible target nests in the field; the touch target still covers the field's end. */
+:root .studio-home-search > button[data-slot='button'][data-size]::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--search-inset));
+}
+
+.studio-home-lead {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-8);
+  /* The poster's glow reaches two blur radii below it; the day list's opaque sticky headings start
+     after that, so they never cut it into a flat edge. */
+  padding-bottom: max(var(--ds-space-8), calc(2 * var(--ds-glow-blur)));
+  animation: ds-rise var(--ds-dur-4) var(--ds-ease-out) both;
+}
+.studio-home-lead-poster {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-fill-1);
+}
+.studio-home-lead-poster > img:not(.ds-poster-glow-light) {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  box-shadow: var(--ds-elev-1), var(--ds-edge);
+}
+.studio-home-lead-body {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+.studio-home-lead-title {
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--ds-radius-xs);
+}
+.studio-home-lead-title:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.studio-home-lead-title h2 {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-3xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-3xl);
+  letter-spacing: var(--ds-track-display);
+  overflow-wrap: anywhere;
+}
+.studio-home-lead-when,
+.studio-home-lead-place,
+.studio-home-lead-draft,
+.studio-home-lead-attention {
+  margin: 0;
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+}
+.studio-home-lead-when {
+  margin-top: var(--ds-space-2);
+  color: var(--ds-ink);
+}
+.studio-home-lead-place {
+  color: var(--ds-ink-2);
+}
+.studio-home-lead-attention {
+  margin-top: var(--ds-space-2);
+  color: var(--studio-brand-text);
+  font-size: var(--ds-text-sm);
+}
+.studio-home-lead-draft {
+  margin-top: var(--ds-space-5);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.studio-home-lead-count {
+  display: grid;
+  gap: var(--ds-space-3);
+  width: 100%;
+  margin-top: var(--ds-space-5);
+}
+.studio-home-lead-count > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--ds-space-2) var(--ds-space-6);
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.studio-home-lead-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.studio-home-lead-when > [data-width='narrow'] {
+  display: none;
+}
+.studio-home-lead-number {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+.studio-home-lead-action {
+  margin-top: var(--ds-space-5);
+}
+/* Everyone checked in: the tick and line close the count's row at its end, in success ink, as on
+   the event page. A column too narrow for both gives it a line of its own. */
+.studio-home-lead-moment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-left: auto;
+  white-space: nowrap;
+  align-self: center;
+  color: var(--ds-success);
+  font-weight: 500;
+  animation: ds-rise var(--ds-dur-3) var(--ds-ease-out) both;
+}
+
+:root .studio-home-day > h2 {
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-5) 0 var(--ds-space-2);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root .studio-home-day > h2 > span {
+  color: var(--ds-ink-3);
+}
+:root .studio-home-row {
+  gap: var(--ds-space-4);
+  min-height: 76px;
+  padding: var(--ds-space-2);
+  margin-inline: calc(-1 * var(--ds-space-2));
+  border-radius: var(--ds-radius-md);
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-home-row:hover {
+  background: var(--ds-fill-1);
+}
+:root .studio-home-row:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+:root .studio-home-thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 70px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-fill-1);
+  box-shadow: var(--ds-edge);
+}
+:root .studio-home-text {
+  gap: 2px;
+}
+:root .studio-home-text > strong {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-md);
+  font-weight: 500;
+  letter-spacing: var(--ds-track-md);
+}
+:root .studio-home-text > span {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+/* Phones set a row's organization or team on its own line, so it never cuts the place short. */
+@media (max-width: 640px) {
+  .studio-home-owner-dot {
+    display: none;
+  }
+  .studio-home-owner {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+/* Every row value speaks one way: quiet ink, tabular when it is a count; only a problem is blue. */
+:root .studio-home-trailing {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+:root .studio-home-past {
+  margin-top: var(--ds-space-8);
+}
+:root .studio-home-divider {
+  background: var(--ds-line);
+}
+:root .studio-home-status,
+:root .studio-home-empty {
+  color: var(--ds-ink-2);
+}
+
+@media (max-width: 640px) {
+  .studio-home-lead {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--ds-space-4);
+    padding-bottom: max(var(--ds-space-6), calc(2 * var(--ds-glow-blur)));
+  }
+  .studio-home-lead-title h2 {
+    font-size: var(--ds-text-2xl);
+    line-height: var(--ds-leading-2xl);
+    letter-spacing: var(--ds-track-xl);
+  }
+
+  .studio-home-lead-when,
+  .studio-home-lead-place {
+    font-size: var(--ds-text-sm);
+    line-height: var(--ds-leading-sm);
+  }
+  .studio-home-lead-when > [data-width='wide'] {
+    display: none;
+  }
+  .studio-home-lead-when > [data-width='narrow'] {
+    display: inline;
+  }
+  .studio-home-lead-moment {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .studio-home-lead-count,
+  .studio-home-lead-draft {
+    margin-top: var(--ds-space-3);
+  }
+  .studio-home-lead-number {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+  .studio-home-lead-action {
+    width: 100%;
+    height: 44px;
+    margin-top: var(--ds-space-4);
+  }
+  :root .studio-home-text > strong {
+    font-size: var(--ds-text-sm);
+    line-height: var(--ds-leading-sm);
+  }
+}
+
+/* ---------- Chat panel ---------- */
+
+/* A second content frame beside the screen: the same surface and 20px top corners, with an 8px
+   strip of the top bar's colour between the two frames. The screen narrows instead of being
+   covered, so nothing is dimmed; phones keep a sheet in the same frame language. Open and close
+   move the frame's edge and the panel together, so the strip between them never changes width. */
+:root {
+  --chat-panel-w: clamp(360px, 30vw, 420px);
+  --chat-panel-gap: var(--ds-space-2);
+  --chat-panel-pad: var(--ds-space-6);
+  /* Opening runs on the enter tokens; data-leaving switches both moving parts to the exit tokens. */
+  --chat-panel-dur: var(--ds-dur-4);
+  --chat-panel-ease: var(--ds-ease-out);
+}
+:root .studio-chat-sheet {
+  position: fixed;
+  top: calc(56px + env(safe-area-inset-top));
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--chat-panel-w);
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  background: var(--ds-surface);
+  --background: var(--ds-surface);
+  transition: translate var(--chat-panel-dur) var(--chat-panel-ease);
+}
+:root .studio-chat-sheet:focus {
+  outline: none;
+}
+:root .studio-chat-sheet[data-leaving] {
+  translate: calc(100% + var(--chat-panel-gap)) 0;
+  --chat-panel-dur: var(--ds-dur-exit-4);
+  --chat-panel-ease: var(--ds-ease-in);
+}
+@starting-style {
+  :root .studio-chat-sheet {
+    translate: calc(100% + var(--chat-panel-gap)) 0;
+  }
+}
+@media (min-width: 641px) {
+  :root .studio-workspace.event-workspace {
+    transition: margin-right var(--ds-dur-exit-4) var(--ds-ease-in);
+  }
+  :root .studio-workspace.event-workspace[data-chat-panel] {
+    transition-duration: var(--ds-dur-4);
+    transition-timing-function: var(--ds-ease-out);
+  }
+  :root .studio-workspace.event-workspace[data-chat-panel] {
+    margin-right: calc(var(--chat-panel-w) + var(--chat-panel-gap));
+  }
+  /* Dark draws the panel's top edge as the content frame does. */
+  .dark .studio-chat-sheet::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 25;
+    height: var(--ds-radius-lg);
+    border-top: 1px solid var(--ds-line);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+/* Beside the panel the event page keeps its padding, so the poster and title never move up or
+   down. The poster column gives up width continuously (420 to 280) while the body keeps 464px.
+   Below 1120px the body would drop under about 340px, so the page is one column at once: the
+   poster at 280px over the body, on one left edge. */
+@media (min-width: 1120px) {
+  :root .studio-workspace[data-chat-panel] .ep {
+    grid-template-columns: minmax(0, clamp(280px, 100% - var(--ds-space-16) - 464px, 420px)) minmax(0, 1fr);
+  }
+}
+@media (min-width: 641px) and (max-width: 1119px) {
+  :root .studio-workspace[data-chat-panel] .ep {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-10);
+  }
+  :root .studio-workspace[data-chat-panel] .ep-poster-column {
+    position: static;
+    width: min(100%, 280px);
+  }
+}
+
+/* The title at the panel's text edge and × at the right, inset from the top as far as from the
+   side, so no empty band sits above it. No divider: the transcript fades out over its top 32px. */
+:root .studio-chat-sheet-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-2);
+  min-height: 44px;
+  margin-top: calc(var(--chat-panel-pad) - (44px - var(--ds-leading-lg)) / 2);
+  padding: 0 calc(var(--chat-panel-pad) - var(--ds-space-3)) 0 var(--chat-panel-pad);
+}
+:root .studio-chat-sheet-heading > h2 {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg, -0.017em);
+}
+/* While the panel is open, work that is off screen in the transcript lists under its header. */
+:root .studio-chat-sheet > .running-activity {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: none;
+  width: auto;
+  margin: var(--ds-space-2) var(--chat-panel-pad) 0;
+  box-shadow: none;
+}
+:root .studio-chat-sheet-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+:root .studio-chat-sheet-body > * {
+  flex: 1;
+  min-height: 0;
+}
+/* Scrolled up from the end, the transcript ends on a 16px soft edge above the composer, and
+   Latest message sits at the right edge, clear of poster cards and their ↗ at the left. */
+@property --chat-end-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+:root .studio-chat-sheet .event-chat-scroll {
+  padding: var(--ds-space-3) var(--chat-panel-pad) var(--ds-space-8);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--ds-space-8),
+    #000 calc(100% - var(--chat-end-fade)),
+    transparent 100%
+  );
+  transition: --chat-end-fade var(--ds-dur-2) var(--ds-ease-out);
+}
+:root .studio-chat-sheet .event-chat-screen:has(> .event-chat-bottom[data-visible='true']) > .event-chat-scroll {
+  --chat-end-fade: var(--ds-space-4);
+}
+:root .studio-chat-sheet .event-chat-bottom[data-slot='button'] {
+  right: var(--chat-panel-pad);
+  bottom: var(--ds-space-3);
+  left: auto;
+  border-color: var(--ds-line);
+  background: var(--ds-overlay);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-elev-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .studio-chat-sheet .event-chat-scroll {
+    transition: none;
+  }
+}
+/* The composer is the page composer: the same 52px pill, 8px above and the page's bottom inset. */
+:root .studio-chat-sheet-composer .event-composer-container {
+  padding: var(--ds-space-2) var(--chat-panel-pad) var(--ds-composer-bottom);
+}
+:root .studio-chat-sheet-composer-gap {
+  height: calc(var(--ds-space-2) + var(--ds-composer-field) + var(--ds-composer-bottom));
+}
+
+/* Chat's own type scale: 14px messages and tool rows, 12px authors, a 32px rhythm. */
+:root .studio-chat-sheet .event-chat-transcript {
+  --chat-gap: var(--ds-space-8);
+  gap: var(--chat-gap);
+  padding-top: var(--ds-space-3);
+  padding-bottom: var(--chat-gap);
+}
+:root .studio-chat-sheet :is(.event-chat-markdown, .event-chat-text) {
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root .studio-chat-sheet .event-chat-author {
+  margin-bottom: var(--ds-space-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+}
+:root .studio-chat-sheet .agent-run {
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root .studio-chat-sheet .agent-tool {
+  border-bottom: 0;
+}
+:root .studio-chat-sheet :is(.agent-tool, .agent-group) > summary {
+  min-height: 36px;
+  margin-inline: calc(-1 * var(--ds-space-2));
+  padding-inline: var(--ds-space-2);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+:root .studio-chat-sheet .agent-tool > summary > svg:first-child {
+  color: var(--ds-ink-3);
+}
+:root .studio-chat-sheet .agent-tool-status {
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+}
+:root .studio-chat-sheet .event-chat-poster {
+  max-width: 220px;
+}
+/* A message's copy row lives inside the gap below it, so revealing it never shifts the transcript. */
+:root .studio-chat-sheet .event-chat-turn {
+  position: relative;
+}
+:root .studio-chat-sheet .event-chat-turn > .event-chat-copy {
+  --chat-copy: 32px;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--chat-gap);
+  padding-top: 2px;
+}
+/* The copy glyph, not its hit area, sits on the message's edge. */
+:root .studio-chat-sheet .event-chat-copy > button {
+  width: var(--chat-copy);
+  height: var(--chat-copy);
+  margin-inline: calc((14px - var(--chat-copy)) / 2);
+}
+/* A task result's disclosure clips its overflow for the height animation, so its actions stay in flow. */
+:root .studio-chat-sheet .agent-tool-result .event-chat-turn > .event-chat-copy {
+  position: static;
+  height: auto;
+  padding-top: var(--ds-space-1);
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .studio-chat-sheet .event-chat-transcript {
+    --chat-gap: var(--ds-space-12);
+  }
+  :root .studio-chat-sheet .event-chat-turn > .event-chat-copy {
+    --chat-copy: 44px;
+  }
+}
+
+/* Phones: a sheet with the same frame. It rises to 12px under the safe area with the frame's 20px
+   top corners over the plain dim, with the title at the left and × at the right. */
+@media (max-width: 640px) {
+  :root {
+    --chat-panel-pad: var(--ds-gutter);
+  }
+  /* The workspace isolates its layers below the header; the sheet must cover the phone header. */
+  :root .studio-workspace:has(> .studio-chat-sheet) {
+    z-index: 31;
+  }
+  :root .studio-chat-sheet {
+    top: calc(env(safe-area-inset-top) + var(--ds-space-3));
+    left: 0;
+    width: auto;
+    box-shadow:
+      0 0 0 100vmax var(--ds-scrim),
+      var(--ds-elev-3);
+    transition:
+      translate var(--chat-panel-dur) var(--chat-panel-ease),
+      box-shadow var(--chat-panel-dur) var(--chat-panel-ease);
+  }
+  :root .studio-chat-sheet[data-leaving] {
+    translate: 0 100%;
+    --chat-panel-dur: var(--ds-dur-exit-4);
+    --chat-panel-ease: var(--ds-ease-in);
+    box-shadow:
+      0 0 0 100vmax transparent,
+      var(--ds-elev-3);
+  }
+  @starting-style {
+    :root .studio-chat-sheet {
+      translate: 0 100%;
+      box-shadow:
+        0 0 0 100vmax transparent,
+        var(--ds-elev-3);
+    }
+  }
+  :root .studio-chat-sheet-heading {
+    min-height: 56px;
+    margin-top: 0;
+    padding: 0 var(--ds-space-1) 0 var(--chat-panel-pad);
+  }
+}
+
+/* ---------- Top bar and phone headers ---------- */
+
+:root .studio-shell.event-shell,
+:root .studio-header {
+  background: var(--ds-chrome);
+}
+:root .studio-header {
+  gap: var(--ds-space-2);
+  padding-inline: var(--ds-space-3) var(--ds-space-4);
+  color: var(--ds-ink);
+}
+:root .studio-header-title {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  letter-spacing: var(--ds-track-sm);
+}
+:root .studio-header-actions {
+  gap: var(--ds-space-1);
+}
+:root .studio-header :is([data-slot='button'][data-size^='icon'], a[data-size^='icon']) {
+  color: var(--ds-ink-2);
+  border-radius: var(--ds-radius-full);
+}
+:root .studio-header :is([data-slot='button'][data-size^='icon'], a[data-size^='icon']):is(:hover, [aria-current], [aria-pressed='true'], [aria-expanded='true']) {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+:root .studio-unread-dot {
+  box-shadow: 0 0 0 2px var(--ds-chrome);
+}
+/* The profile picture is neutral like every in-page avatar, and Settings shows where you are
+   with the same grey disc as Inbox. */
+:root .studio-header .nav-profile-avatar [data-slot='avatar-fallback'] {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+}
+:root .studio-header .nav-profile-trigger {
+  border-radius: var(--ds-radius-full);
+}
+@media (min-width: 641px) {
+  :root .studio-header .nav-profile-trigger {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    padding: 4px;
+  }
+}
+:root .studio-header .nav-profile-trigger[aria-current] {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+@media (hover: hover) {
+  :root .studio-header .nav-profile-trigger:hover {
+    background: var(--ds-fill-2);
+  }
+}
+:root .studio-workspace.event-workspace {
+  border-top-left-radius: var(--ds-radius-lg);
+  border-top-right-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+/* Dark mode draws the frame's top edge above the content, so sticky headers
+   with their own surface never cut it. */
+.dark .studio-workspace.event-workspace {
+  position: relative;
+}
+.dark .studio-workspace.event-workspace::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 25;
+  height: var(--ds-radius-lg);
+  border-top: 1px solid var(--ds-line);
+  border-radius: inherit;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  :root .studio-header {
+    padding-inline: var(--ds-space-1);
+  }
+  :root .studio-workspace.event-workspace {
+    border-radius: 0;
+  }
+  .dark .studio-workspace.event-workspace::after {
+    display: none;
+  }
+  /* The one filled action on phone Home: an orange circle inside a 44px target. */
+  :root .studio-header[data-phone] .studio-new-event {
+    color: var(--studio-brand-foreground);
+    background: transparent;
+    position: relative;
+  }
+  :root .studio-header[data-phone] .studio-new-event::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    z-index: -1;
+    border-radius: var(--ds-radius-full);
+    background: var(--studio-brand-fill);
+  }
+  :root .studio-header[data-phone] .studio-new-event {
+    isolation: isolate;
+  }
+  :root .studio-header[data-phone] .studio-new-event:hover::before {
+    background: var(--brand-hover);
+  }
+  :root .studio-header[data-phone] .studio-new-event:hover {
+    background: transparent;
+  }
+  :root .studio-header[data-phone] .studio-new-event:focus-visible {
+    outline-color: var(--ds-focus-on-brand);
+  }
+  /* On event day Home's Check in is the screen's one filled action; + steps back to neutral. */
+  :root .studio-shell:has(.studio-home-lead-action) .studio-header[data-phone] .studio-new-event {
+    color: var(--ds-ink);
+  }
+  :root .studio-shell:has(.studio-home-lead-action) .studio-header[data-phone] .studio-new-event::before {
+    background: var(--ds-fill-2);
+  }
+  /* Back, title, actions: equal side columns keep the title on the screen's centre line on every
+     screen, however many icons sit on the right. Each side is at least as wide as its own
+     controls, so a long title ellipsizes before the actions instead of running under them. */
+  :root .studio-header[data-phone]:not([data-kind='home']) {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
+  }
+  :root .studio-header[data-phone]:not([data-kind='home']) > .studio-back {
+    justify-self: start;
+  }
+  :root .studio-header[data-phone]:not([data-kind='home']) > .studio-header-actions {
+    justify-self: end;
+  }
+}
+/* The poster is the link to Poster: ↗ sits on its corner, and a pointer lifts it like the event
+   page's poster. */
+:root .event-chat-poster > button {
+  border: 0;
+  /* 20px corners keep ↗'s 24px circle, inset 8px, concentric with the card. */
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-elev-1), var(--ds-edge);
+  transition:
+    translate var(--ds-dur-2) var(--ds-ease-out),
+    box-shadow var(--ds-dur-2) var(--ds-ease-out);
+}
+:root .event-chat-poster > button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 3px;
+}
+:root .event-chat-poster > button > * {
+  grid-area: 1 / 1;
+}
+:root .event-chat-poster-open {
+  justify-self: end;
+  align-self: start;
+  margin: var(--ds-space-2);
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  padding: 5px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-overlay);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-elev-1);
+}
+@media (hover: hover) {
+  :root .event-chat-poster > button:hover {
+    translate: 0 -2px;
+    box-shadow: var(--ds-elev-2), var(--ds-edge);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .event-chat-poster > button:hover {
+    translate: none;
+  }
+}
+
+/* Search: a quiet field in the desktop top bar and an icon in phone headers, both opening the palette. */
+:root .studio-search-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  width: 220px;
+  height: 40px;
+  margin-inline-end: var(--ds-space-2);
+  padding: 0 var(--ds-space-2) 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+:root .studio-search-field:hover {
+  background: var(--ds-fill-2);
+}
+:root .studio-search-field:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+:root .studio-search-field > span {
+  flex: 1 1 auto;
+  text-align: left;
+}
+:root .studio-search-field > kbd {
+  padding: 0 var(--ds-space-1);
+  color: var(--ds-ink-3);
+  font: inherit;
+  font-size: var(--ds-text-xs);
+}
+
+/* The palette: one raised card over the screen's title row, a little wider than the column so it
+   covers the title and its actions whole instead of slicing them; grouped results below. */
+:root [data-slot='dialog-content'].studio-palette {
+  top: calc(var(--ds-bar-height) + var(--ds-space-8));
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: calc(var(--ds-column-tool) + 2 * var(--ds-space-4));
+  max-width: calc(100% - 2 * var(--ds-space-4));
+  max-height: calc(100dvh - 200px);
+  padding: 0;
+  overflow: hidden;
+  translate: -50% 0;
+  border-radius: var(--ds-radius-lg);
+}
+:root .studio-palette-field {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--ds-space-3);
+  height: 60px;
+  padding: 0 var(--ds-space-5);
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-ink-2);
+}
+:root .studio-palette-field > input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-md);
+}
+:root .studio-palette-field > input::placeholder {
+  color: var(--ds-ink-hint);
+}
+:root .studio-palette-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--ds-space-1) var(--ds-space-2) var(--ds-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:root .studio-palette-list:empty {
+  display: none;
+}
+:root .studio-palette-heading {
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-1);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+}
+:root .studio-palette-option {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 44px;
+  padding: 0 var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  cursor: pointer;
+}
+:root .studio-palette-option[aria-selected='true'] {
+  background: var(--ds-fill-1);
+}
+:root .studio-palette-lead {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+}
+:root .studio-palette-icon {
+  color: var(--ds-ink-2);
+}
+:root .studio-palette-thumb,
+:root .studio-palette-avatar {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+}
+:root .studio-palette-thumb {
+  width: 24px;
+  height: 30px;
+  border-radius: var(--ds-radius-xs);
+  background: var(--ds-fill-2);
+}
+:root .studio-palette-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:root .studio-palette-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-weight: 600;
+}
+:root .studio-palette-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-palette-detail {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:root .studio-palette-enter {
+  flex: 0 0 auto;
+  color: var(--ds-ink-3);
+}
+:root .studio-palette-empty {
+  display: block;
+  margin: 0;
+  padding: var(--ds-space-6) var(--ds-space-5);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  text-align: center;
+}
+/* Touch has no Enter key to hint at. */
+@media (hover: none) {
+  :root .studio-palette-enter {
+    display: none;
+  }
+}
+:root .studio-palette-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(-1 * var(--ds-space-3));
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: transparent;
+  color: var(--ds-ink-2);
+  cursor: pointer;
+}
+:root .studio-palette-close:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+/* On phones the palette takes the header: its field sits where the header was, edge to edge. */
+@media (max-width: 640px) {
+  :root [data-slot='dialog-content'].studio-palette {
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg);
+  }
+  :root .studio-palette-field {
+    height: var(--ds-bar-height);
+    padding: 0 var(--ds-space-2) 0 var(--ds-space-5);
+  }
+  :root .studio-palette-close {
+    margin-right: 0;
+  }
+  :root .studio-palette-option {
+    min-height: 48px;
+  }
+}
+
+/* ---------- Share on phones (wires the shared sheet footer; app/share-review.css owns Share) ---------- */
+
+@media (max-width: 640px) {
+  /* The header's Back is the one Back (main.tsx steps it back through Share). */
+  :root .share-review-toolbar > .share-review-back[data-slot='button'] {
+    display: none;
+  }
+}
+
+/* A scrolling list that ends on a container's edge fades its foot while more waits below, so no
+   row is cut by a hard line; at the end of the list the fade is gone (Plan's columns, the phone
+   Create sheet). Browsers without scroll-driven animations show the plain edge. */
+@property --ds-scroll-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+:root .event-task-cards {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--ds-scroll-fade)), transparent);
+}
+@supports (animation-timeline: scroll()) {
+  :root .event-task-cards {
+    animation: ds-scroll-fade linear both;
+    animation-timeline: scroll(self);
+    animation-range: calc(100% - var(--ds-scroll-fade-size, 32px)) 100%;
+  }
+}
+/* A mask clips everything outside its box, so the Create body takes it only where it scrolls. */
+@media (max-width: 640px) {
+  :root .create-event-body {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--ds-scroll-fade)), transparent);
+  }
+  @supports (animation-timeline: scroll()) {
+    :root .create-event-body {
+      animation: ds-scroll-fade linear both;
+      animation-timeline: scroll(self);
+      animation-range: calc(100% - var(--ds-scroll-fade-size, 32px)) 100%;
+    }
+  }
+}
+@keyframes ds-scroll-fade {
+  from {
+    --ds-scroll-fade: var(--ds-scroll-fade-size, 32px);
+  }
+  to {
+    --ds-scroll-fade: 0px;
+  }
+}

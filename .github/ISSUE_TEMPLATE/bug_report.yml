@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in Irsal doesn't work as it should.
+title: '[Bug]: '
+labels: [bug, needs-triage]
+body:
+  - type: checkboxes
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing issues and this bug isn't reported yet.
+          required: true
+        - label: This isn't a security vulnerability. Those go through SECURITY.md.
+          required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Studio Chat or voice
+        - Posters and Canvas
+        - Plan
+        - Guests, tickets or check-in
+        - Share or Monitoring
+        - Settings or sign-in
+        - Public pages (landing, RSVP, events)
+        - Running locally or self-hosting
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open an event
+        2. Select Canvas
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or date
+      description: The commit you ran, or the date you used irsal.ai.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Safari 26 on iPhone, Chrome 140 on macOS
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or errors
+      description: Remove secrets, cookies and personal data first.
+      render: shell
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or recordings

@@ -1,0 +1,388 @@
+.door {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.title {
+  display: grid;
+  align-items: center;
+}
+.title > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.title > [data-hidden] {
+  visibility: hidden;
+}
+/* Success messages take the title's place at the title's size, in ink, so the header never jumps. */
+.toast {
+  overflow: hidden;
+  color: var(--ds-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast:not(:empty) {
+  animation: ds-fade var(--ds-dur-3) var(--ds-ease-out);
+}
+.headingActions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+.modes {
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.headModes {
+  margin-left: var(--ds-space-2);
+}
+/* The door count: the event-day reward, at heading size over a thin track. */
+.progress {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-6);
+}
+.progress p {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+.progress b {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+.progress :global(.ds-track) {
+  height: 4px;
+}
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin-bottom: var(--ds-space-2);
+}
+.filters {
+  flex: 1;
+  /* The first filter's word, and its underline, start on the column edge. */
+  margin-inline-start: -10px;
+}
+.filters b {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--ds-ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.search {
+  width: 100%;
+  margin-bottom: var(--ds-space-3);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list > li + li {
+  border-top: 1px solid var(--ds-line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  /* The padding hangs outside the column so avatar and state line up with the title. */
+  width: calc(100% + 2 * var(--ds-space-3));
+  min-height: 68px;
+  margin-inline: calc(-1 * var(--ds-space-3));
+  padding: var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+button.row {
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+button.row:hover {
+  background: var(--ds-fill-1);
+}
+button.row:focus-visible {
+  outline: 2px solid var(--brand-focus, var(--studio-brand));
+  outline-offset: -2px;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+}
+/* One person row across Guests, Invite and Contacts: a 40px face, the name at 16px, its detail at 14px. */
+.who {
+  display: grid;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+.who strong {
+  overflow-wrap: anywhere;
+}
+.party {
+  color: var(--ds-ink-2);
+  font-weight: 400;
+}
+.state {
+  margin-left: auto;
+  flex: none;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.state[data-tone='in'] {
+  color: var(--ds-success);
+}
+.scan {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+.scan > .progress {
+  margin-bottom: var(--ds-space-3);
+}
+/* The viewfinder is a quiet well in ink until video frames arrive; only then does the picture
+   fill it and the brackets and status turn light over it. */
+/* The scan well names itself as the anchor the desktop check-in card centres on. */
+.camera {
+  anchor-name: --door-well;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(460px, 62vh);
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  box-shadow: var(--ds-edge);
+}
+.camera video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--ds-dur-3) var(--ds-ease);
+}
+.camera[data-active] {
+  color: #f3f2ed;
+}
+.camera[data-active] video {
+  opacity: 1;
+}
+.frame {
+  position: relative;
+  width: min(230px, 60%);
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-lg);
+}
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ds-ink-3);
+  border-radius: var(--ds-radius-lg);
+  clip-path: polygon(
+    0 0, 30% 0, 30% 3px, 70% 3px, 70% 0, 100% 0, 100% 30%, calc(100% - 3px) 30%,
+    calc(100% - 3px) 70%, 100% 70%, 100% 100%, 70% 100%, 70% calc(100% - 3px),
+    30% calc(100% - 3px), 30% 100%, 0 100%, 0 70%, 3px 70%, 3px 30%, 0 30%
+  );
+}
+.cameraStatus {
+  position: absolute;
+  inset-inline: var(--ds-space-4);
+  bottom: var(--ds-space-5);
+  z-index: 1;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-align: center;
+}
+.camera[data-active] .frame::before {
+  border-color: rgb(255 255 255 / 90%);
+}
+.camera[data-active] .cameraStatus {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 50%);
+}
+/* Under a guest's card the viewfinder steps back, so the card is the only thing on the door. */
+.frame,
+.cameraStatus {
+  transition: opacity var(--ds-dur-2) var(--ds-ease);
+}
+.camera[data-covered] :is(.frame, .cameraStatus) {
+  opacity: 0;
+}
+/* On desktop a guest's card replaces the well: the well's grey and edge step back with it. */
+@media (min-width: 641px) {
+  .camera[data-covered]:not([data-active]) {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+.startCamera {
+  position: relative;
+  z-index: 1;
+}
+.codeForm {
+  display: flex;
+  gap: var(--ds-space-2);
+  align-items: center;
+}
+.codeForm input {
+  flex: 1;
+  min-width: 0;
+}
+.sheet:global(.event-product-dialog) {
+  max-width: 440px;
+  text-align: center;
+}
+.sheetInitials {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: var(--ds-space-2) auto 0;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  transition: background-color var(--ds-dur-1) var(--ds-ease), color var(--ds-dur-1) var(--ds-ease);
+}
+/* The tick replaces the initials at once: a fading grey disc behind the springing one reads as a ring. */
+.sheetInitials[data-admitted] {
+  background: transparent;
+  transition: none;
+}
+.sheetHeader {
+  align-items: center;
+  text-align: center;
+}
+.sheetHeader :global([data-slot='dialog-title']) {
+  padding-inline: 0;
+  font-size: var(--ds-text-2xl);
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+.sheetHeader :global([data-slot='dialog-description']) {
+  color: var(--ds-ink-2);
+}
+.answers {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.answers div {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.answers dd {
+  margin: 0;
+  color: var(--ds-ink);
+}
+.admissions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.admissions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-3);
+  min-height: 44px;
+}
+.admissions li + li {
+  border-top: 1px solid var(--ds-line);
+}
+/* The card says it in ink; green stays on the tick and the door's track. */
+.checkedLine {
+  display: block;
+  margin: 0;
+  color: var(--ds-ink);
+  font-weight: 500;
+}
+.checkedLine[data-admitted] {
+  animation: ds-fade var(--ds-dur-2) var(--ds-ease-out);
+}
+.undo:global([data-slot='button']) {
+  justify-self: stretch;
+  margin-top: var(--ds-space-2);
+  animation: ds-fade var(--ds-dur-2) var(--ds-ease-out);
+}
+.undo[data-rest]:global([data-slot='button'][data-variant='outline']):hover:not(:disabled) {
+  background: transparent;
+}
+.sheetNote {
+  margin: 0;
+  color: var(--ds-ink-2);
+}
+.sheetActions {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-2);
+}
+@media (max-width: 640px) {
+  .sheetHeader :global([data-slot='dialog-title']) {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+  .heading :global([data-slot='button']) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  /* List and Scan sit in the head row as two icons, so the door never has a floating pill. */
+  /* The 48px track overhangs the 44px head row by 2px each way, so the title keeps its place. */
+  .headModes {
+    display: flex;
+    margin: -2px 0;
+  }
+  .headModes .modes button {
+    min-width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .modeLabel,
+  .photoLabel {
+    display: none;
+  }
+  .camera {
+    height: min(360px, 44vh);
+  }
+  .codeForm input {
+    font-size: var(--ds-text-md);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .cameraStatus {
+    transition: none;
+  }
+  .toast:not(:empty),
+  .checkedLine[data-admitted],
+  .undo:global([data-slot='button']) {
+    animation: none;
+  }
+}
+

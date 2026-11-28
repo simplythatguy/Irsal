@@ -1,0 +1,374 @@
+/* Design v2: Guests, Plan, Share, Poster, Message and Invite. See docs/DESIGN-SYSTEM.md. */
+
+/* Plan: one segmented control for its views, no hairlines between bands. */
+/* Every view's first box starts 32px under the tabs, so switching views moves nothing above it. */
+.event-plan-page .event-product-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--ds-space-8);
+  border-bottom: 0;
+}
+.event-plan-content > :first-child,
+.event-plan-content > .event-product-section > :first-child {
+  margin-top: 0;
+}
+.event-plan-page .event-product-section > header {
+  min-height: 40px;
+  margin-bottom: var(--ds-space-3);
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.event-plan-page .event-product-section > header:has(> .event-inline-actions:empty):not(:has(h2)) {
+  display: none;
+}
+.event-plan-page .event-product-section > header h2 {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+  letter-spacing: var(--ds-track-md);
+}
+.event-plan-page .event-checklist > header h2 {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-lg);
+  font-weight: 400;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+.event-plan-page .event-checklist > header h2 .ds-count {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+.event-checklist-track {
+  margin-bottom: var(--ds-space-4);
+}
+.event-plan-filters .event-filter-row button .ds-tick {
+  margin-inline-start: 2px;
+}
+.event-plan-focus {
+  margin-inline-start: auto;
+}
+/* Plan's main action stays at the title row's right on every view. */
+.event-plan-page > .ds-screen-head > .event-heading-actions {
+  gap: var(--ds-space-1);
+}
+/* An empty run of show or budget: the usual first entries as suggestions, then the plain Add row.
+   A suggestion is quiet ink with an open dashed ring where a saved item's mark would be and Add
+   at its right; the Add row keeps ink and its +. Picking either opens the editor, saving nothing. */
+.event-plan-starters,
+.event-plan-starters > ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.event-plan-starters button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.event-plan-starters li + li button::before,
+.event-plan-starters > ul + button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(16px + var(--ds-space-3));
+  border-top: 1px solid var(--ds-line);
+}
+.event-plan-starters button[data-suggestion] {
+  color: var(--ds-ink-2);
+  font-weight: 400;
+}
+.event-plan-starter-ring {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px dashed var(--ds-ink-3);
+  border-radius: var(--ds-radius-full);
+}
+.event-plan-starter-time {
+  color: var(--ds-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.event-plan-starter-add {
+  margin-inline-start: auto;
+  color: var(--ds-ink-2);
+  font-weight: 500;
+  transition: color var(--ds-dur-1) var(--ds-ease);
+}
+.event-plan-starters button[data-suggestion]:is(:hover, :focus-visible):not(:disabled) {
+  color: var(--ds-ink);
+}
+.event-plan-starters button:is(:hover, :focus-visible):not(:disabled) > :is(svg, .event-plan-starter-add) {
+  color: var(--studio-brand-text);
+}
+.event-plan-starters button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.event-plan-starters button:disabled {
+  color: var(--ds-ink-3);
+  cursor: default;
+}
+.event-plan-starters svg {
+  flex: none;
+  color: var(--ds-ink-2);
+  transition: color var(--ds-dur-1) var(--ds-ease);
+}
+@media (max-width: 640px) {
+  .event-plan-starters button {
+    min-height: 52px;
+  }
+}
+
+.event-plan-page .event-product-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-6) 0;
+}
+.event-plan-page .event-product-empty h3 {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 400;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: normal;
+}
+/* Notes are a document: no box, reading size. */
+/* Its first line sits where the other views' first line of text does, 8px into the first box. */
+.event-plan-page .event-reflection {
+  min-height: 50dvh;
+  padding: var(--ds-space-2) 0 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--ds-text-md);
+  line-height: 1.7;
+}
+.event-plan-page .event-reflection::placeholder {
+  color: var(--ds-ink-3);
+}
+.event-plan-page .event-reflection:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  :root .event-shell .event-plan-page .event-product-tabs.ds-segmented {
+    width: 100%;
+    margin-inline: 0;
+    margin-bottom: var(--ds-space-8);
+    padding: 2px;
+    border-radius: var(--ds-radius-md);
+  }
+  :root .event-shell .event-plan-page .event-product-tabs.ds-segmented > button[role='tab'] {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: var(--ds-space-1);
+    font-size: var(--ds-text-sm);
+  }
+  .event-plan-filters {
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
+}
+
+/* Poster: Back shares the title row with the poster's name and the pager. */
+@media (min-width: 641px) {
+  .studio-poster-screen {
+    position: relative;
+  }
+  .studio-poster-screen > .studio-back-row {
+    position: absolute;
+    top: 0;
+    left: max(
+      var(--ds-space-4),
+      calc(50% - var(--ds-column-tool) / 2 - var(--ds-space-10) - var(--ds-space-2))
+    );
+    z-index: 2;
+    align-items: center;
+    height: 56px;
+    padding: 0;
+  }
+}
+/* Poster's head is the shared screen head: 28px title (24 on phones) on the
+   tool column at the same height as every tool, the size as 12px meta. The
+   frame has the event page's 20px poster radius. */
+:root .studio-poster-screen .event-canvas-topline {
+  height: auto;
+  min-height: 44px;
+  margin-top: var(--ds-space-10);
+}
+:root .studio-poster-screen .event-poster-title {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+:root .studio-poster-screen .event-poster-title > span {
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  /* The inherited 34px line would stretch the line box and lift the title off the shared baseline. */
+  line-height: 1;
+}
+:root .studio-poster-screen .event-poster-image {
+  border-radius: var(--ds-radius-lg);
+}
+:root .studio-poster-screen .event-poster-image .poster-svg {
+  clip-path: inset(0 round var(--ds-radius-lg));
+}
+@media (min-width: 641px) {
+  :root .studio-poster-screen > .studio-back-row {
+    top: var(--ds-space-10);
+    height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  :root .studio-poster-screen .event-canvas-topline {
+    margin-top: var(--ds-space-4);
+  }
+  :root .studio-poster-screen .event-poster-title {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .event-canvas-topline {
+    padding-inline-start: calc(var(--ds-gutter) + var(--ds-space-10));
+  }
+}
+
+/* Value rows keep their own height inside the scroll area, whose generic 44px
+   button floor would otherwise shorten them below 1024px. */
+@media (max-width: 1023px) {
+  :root .zen-page-scroll :is(.ds-value-row, .studio-value-row) {
+    min-height: 52px;
+  }
+}
+@media (max-width: 640px) {
+  :root .zen-page-scroll :is(.ds-value-row, .studio-value-row) {
+    min-height: 56px;
+  }
+}
+
+/* A scanned ticket's card sits over the door without dimming it, so the
+   title's "Guest checked in." and the climbing count stay in view, and its top
+   edge stays put while the card changes height. */
+:root:has(.event-guest-sheet[data-scan]) [data-slot='dialog-overlay'] {
+  background: transparent;
+}
+/* On phones the card rises over the scan well itself, so a light scrim settles the well's
+   brackets and status behind it; the count above stays readable. */
+@media (max-width: 640px) {
+  :root:has(.event-guest-sheet[data-scan]) [data-slot='dialog-overlay'] {
+    background: color-mix(in srgb, var(--ds-scrim) 45%, transparent);
+  }
+}
+/* On desktop the card takes the scan well's place: centred on the well it covers, where the
+   browser can anchor to it, else one 24px inset below the well's top edge. */
+@media (min-width: 641px) {
+  :root .event-guest-sheet[data-scan] {
+    top: max(calc(var(--ds-space-24) * 2 + var(--ds-space-10) + var(--ds-space-6)), calc(26vh + var(--ds-space-6)));
+    --tw-translate-y: 0;
+  }
+  @supports (top: anchor(center)) {
+    :root .event-guest-sheet[data-scan] {
+      position-anchor: --door-well;
+      top: anchor(center);
+      --tw-translate-y: -50%;
+    }
+  }
+}
+/* On a phone the card rises from the bottom over a light scrim, so the fields behind it recede. */
+@media (max-width: 640px) {
+  :root:has(.event-guest-sheet[data-scan]) [data-slot='dialog-overlay'] {
+    background: color-mix(in srgb, var(--ds-scrim) 50%, transparent);
+  }
+}
+
+/* One task card at every width: 12px above the title and below the meta, 16px at the sides. The
+   menu is pinned to the card's corner, centred on the title's first 20px line; the title's first line stops one
+   small gap before it and the lines below use the full width, never leaving a lone word. */
+:root .event-shell .event-task-card {
+  position: relative;
+  padding: var(--ds-space-3) var(--ds-space-4);
+}
+:root .event-shell .event-task-card-top {
+  align-items: flex-start;
+  min-height: 0;
+  margin: 0;
+}
+:root .event-shell .event-task-card-title {
+  display: grid;
+  align-content: start;
+  min-height: 0;
+  margin-block: calc(-1 * var(--ds-space-3));
+  padding-block: var(--ds-space-3);
+}
+:root .event-shell .event-task-card-title > span {
+  text-wrap: pretty;
+}
+:root .event-shell .event-task-card-top > [data-slot='dropdown-menu-trigger'] {
+  position: static;
+  flex-shrink: 0;
+  margin: calc(2px - var(--ds-space-3)) calc(2px - var(--ds-space-4)) 0 0;
+}
+:root .event-shell .event-task-card-meta {
+  margin-top: var(--ds-space-1);
+  padding: 0;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .event-shell .event-task-card-top > [data-slot='dropdown-menu-trigger'] {
+    margin-top: calc(-1 * var(--ds-space-3));
+  }
+}
+
+/* Poster: its tools sit one 24px gap under the poster, outside its shadow, and on phones the
+   poster and its tools are centred together between the title and the composer. */
+:root .event-poster-tools {
+  padding-top: var(--ds-space-6);
+}
+@media (max-width: 640px) {
+  :root .event-canvas-scene {
+    align-items: safe center;
+    padding-top: 0;
+  }
+}
+
+/* Off switches (Tickets, Settings and every tool): the track keeps its neutral fill and gains an
+   ink-3 ring, 3:1 against the surface in both themes (WCAG 1.4.11), so off still reads as a
+   control. Extends the switch block in v2-shell.css. */
+:root [data-slot='switch'][data-unchecked] {
+  border-color: var(--ds-ink-3);
+}
+
+/* A full-page writing field (Message, Plan → Notes; marked data-writing-surface) is the screen's
+   one text input. While it is on screen the composer folds to its conversation button, a 52px
+   circle at the composer's left edge that opens the Chat sheet and its composer. Active voice
+   keeps the orb on screen. */
+:root .studio-workspace:has([data-writing-surface]) > .studio-composer-row:not(:has([data-voice-active])) > .studio-composer-field {
+  display: none;
+}
+:root .studio-workspace:has([data-writing-surface]) > .studio-composer-row:not(:has([data-voice-active])) > .studio-conversation-button {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: var(--ds-composer-field);
+  height: var(--ds-composer-field);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+}

@@ -1,0 +1,127 @@
+.studio-voice {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: var(--foreground);
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+}
+.studio-voice-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.studio-voice-images {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 640px);
+  min-width: 0;
+}
+.studio-voice-images .chat-composer-images {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px;
+  margin: 0;
+}
+.studio-voice-images > button {
+  flex-shrink: 0;
+}
+.studio-voice .studio-voice-utility {
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+}
+:root .zen-shell .studio-voice button.studio-voice-orb {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  min-height: 88px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  background: var(--studio-brand);
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:root .zen-shell .studio-voice button.studio-voice-orb:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 5px;
+}
+.voice-orb-artwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  isolation: isolate;
+  pointer-events: none;
+  background: var(--studio-brand-fill);
+}
+.voice-orb-artwork canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.voice-orb-artwork canvas[data-renderer='webgl'] {
+  opacity: 1;
+}
+:root .zen-shell .studio-voice-muted {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+  fill: currentColor;
+  stroke-width: 0;
+}
+.studio-voice-status {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 18px;
+}
+.studio-voice-error {
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 18px;
+}
+@media (max-width: 760px) {
+  .studio-voice-images {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .studio-voice-images .chat-composer-images {
+    flex-basis: 100%;
+  }
+  :root .zen-shell .studio-voice button.studio-voice-orb {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+  }
+}
+@media (forced-colors: active) {
+  :root .zen-shell .studio-voice button.studio-voice-orb {
+    border: 2px solid ButtonText;
+  }
+  .voice-orb-artwork {
+    background: ButtonFace;
+  }
+  .voice-orb-artwork canvas {
+    visibility: hidden;
+  }
+  :root .zen-shell .studio-voice-muted {
+    color: ButtonText;
+  }
+}

@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a new feature or a change to how Irsal behaves.
+title: '[Feature]: '
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: Features need the maintainer's approval before anyone writes code. Please don't open a pull request until this issue is approved.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do for your event, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+  - type: checkboxes
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to build this myself once it's approved.

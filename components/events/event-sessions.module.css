@@ -1,0 +1,146 @@
+.root {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  color: var(--foreground, #242523);
+  font: 400 14px/1.5 var(--studio-font, Inter, sans-serif);
+}
+.root * {
+  box-sizing: border-box;
+}
+.root :is(h2, h3, p) {
+  margin: 0;
+}
+.root h2,
+.root h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.header,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header {
+  justify-content: space-between;
+}
+.section,
+.row {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  border-top: 1px solid var(--border, #d9dcd4);
+  padding-top: 20px;
+}
+.fields {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.root :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--input, #767871);
+  border-radius: 10px;
+  background: var(--background, #fff);
+  color: inherit;
+  font: inherit;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.check input {
+  accent-color: var(--studio-brand, #5266eb);
+  width: 18px;
+  height: 18px;
+}
+.muted {
+  color: var(--muted-foreground, #62645f);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.error {
+  color: var(--studio-danger-text, #bd2028);
+  overflow-wrap: anywhere;
+}
+.notice {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--muted, #eeefeb);
+}
+.review {
+  display: grid;
+  gap: 16px;
+  max-height: 50dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.primary,
+.secondary {
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 9px 16px;
+  font: 500 14px/20px var(--studio-font, Inter, sans-serif);
+  cursor: pointer;
+}
+.primary {
+  border: 1px solid transparent;
+  background: var(--studio-brand-fill, #5266eb);
+  color: var(--studio-brand-foreground, #ffffff);
+}
+.secondary {
+  border: 1px solid var(--border, #d9dcd4);
+  background: transparent;
+  color: inherit;
+}
+.root button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.root :is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--studio-brand, #5266eb);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .root {
+    gap: 20px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .root :is(button, input:not([type='checkbox']), select) {
+    min-height: 44px;
+  }
+}
+
+.dialog {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.root :is(h2, h3, p, output) {
+  overflow-wrap: anywhere;
+}
+.root button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

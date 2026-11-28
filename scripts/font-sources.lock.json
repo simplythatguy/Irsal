@@ -1,0 +1,1073 @@
+{
+  "plus-jakarta-sans": {
+    "name": "@fontsource-variable/plus-jakarta-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-/l/4r0yyWK9JzAlmA0LiYgGgmJe/Gswt4jTJEzr5QhJfwMbvJZDmYWyW0M4X7yCK69BajMVlV/Lx8g7WDc1+sw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/plus-jakarta-sans/-/plus-jakarta-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "sora": {
+    "name": "@fontsource-variable/sora",
+    "version": "5.3.0",
+    "integrity": "sha512-h8kHta4Z8SkfUGeI82TUy1n3rbrKpBRGwuk4t4qCwto5oEHxlbOFD2yGP+Df5fbmTXwKGn+o667vYp0E4K8Whw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/sora/-/sora-5.3.0.tgz",
+    "variable": true
+  },
+  "figtree": {
+    "name": "@fontsource-variable/figtree",
+    "version": "5.3.0",
+    "integrity": "sha512-VRVodD7OiG7apQwE8/2fMjaqpY/a0qRJqL5HtYj8CKIVps+9amaFcdfKmDIf7iqYQx6iPLlArVXAfKeIZmVcNQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/figtree/-/figtree-5.3.0.tgz",
+    "variable": true
+  },
+  "onest": {
+    "name": "@fontsource-variable/onest",
+    "version": "5.3.1",
+    "integrity": "sha512-xaaw6G4HDB2/RczsWLD/2bnib4ykmQlTlBUN3GOEOiyErilZukQWVJG95h9zwAy0i8KY+QzDa+COPfqhI72Acw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/onest/-/onest-5.3.1.tgz",
+    "variable": true
+  },
+  "wix-madefor-text": {
+    "name": "@fontsource-variable/wix-madefor-text",
+    "version": "5.3.0",
+    "integrity": "sha512-p5zs3NakLybEkOyWMXROb6P9kAyIzsRJXgommBy0QC5RaFTb+Te2OdWikitQ+6KGBPMvACLUEIXgPOBQMK5NUg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/wix-madefor-text/-/wix-madefor-text-5.3.0.tgz",
+    "variable": true
+  },
+  "wix-madefor-display": {
+    "name": "@fontsource-variable/wix-madefor-display",
+    "version": "5.3.0",
+    "integrity": "sha512-Qjo4/iJ7cIhm2cb6X4x5vgv5w5KxXrer2yVwEV6nEARm3roRYQ+AcYgf9S91nX/d52wLbjjv58jlBGzR0a8D0A==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/wix-madefor-display/-/wix-madefor-display-5.3.0.tgz",
+    "variable": true
+  },
+  "hanken-grotesk": {
+    "name": "@fontsource-variable/hanken-grotesk",
+    "version": "5.3.0",
+    "integrity": "sha512-DOd0FqL+3cH2dfNy0JtSq9tUfxBz5mLmHMjTU0DOr3E9Zo6wxuatCl53DIPNrSPgCsnuKyM739BTIG5glCLirw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/hanken-grotesk/-/hanken-grotesk-5.3.0.tgz",
+    "variable": true
+  },
+  "public-sans": {
+    "name": "@fontsource-variable/public-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-AVfkmAt50BMXWpOO21FAntiJFKGX6xTc2dSL8dxtDteONe9IuRXJWGbs0EbG955vAMCq23ENeuopuW87cGWDSQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/public-sans/-/public-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "albert-sans": {
+    "name": "@fontsource-variable/albert-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-Uptsmb61n0fXHHqcdGyarvWAGlMd3UEEY3XjwV5gSZrcRxeM1MVKiTtsWhmWmPt4gYV2NWXyxYKu7llZ1Oz9wg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/albert-sans/-/albert-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "red-hat-display": {
+    "name": "@fontsource-variable/red-hat-display",
+    "version": "5.3.0",
+    "integrity": "sha512-8u4FI+i3fkB8erlN9lMGa7Hm7aBCRP34y/aPwriBUiDYoxmS/N1QvBrd/hghUBnHJKrVKRg3h4Oubpyl2H8smw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/red-hat-display/-/red-hat-display-5.3.0.tgz",
+    "variable": true
+  },
+  "red-hat-text": {
+    "name": "@fontsource-variable/red-hat-text",
+    "version": "5.3.0",
+    "integrity": "sha512-DvwcJ6vj6ZR4xGnrcBpzWEnl35TXXroCYHGoTIdWpkgeYKq/Hda7JhvNuJFplKoGpu4DsCO2ZnyJjiGxvn4Etg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/red-hat-text/-/red-hat-text-5.3.0.tgz",
+    "variable": true
+  },
+  "karla": {
+    "name": "@fontsource-variable/karla",
+    "version": "5.3.0",
+    "integrity": "sha512-CypH/IGhvpU0I4sue6YG+ZDyx5heglFJAiU2NClTkKOh+jsqjZ7AAgWKGG59+X1dGCN/9L4BLLacCXD7TBBETA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/karla/-/karla-5.3.0.tgz",
+    "variable": true
+  },
+  "mulish": {
+    "name": "@fontsource-variable/mulish",
+    "version": "5.3.0",
+    "integrity": "sha512-CLh1WAcz2noJmoAun0/dsE7+0ZO6Kq/MBd+x00CcZ9dmThXqYqdhSssXGOdqb3G9YVaeGOmVkMS5yrZd1BHr9Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/mulish/-/mulish-5.3.0.tgz",
+    "variable": true
+  },
+  "lato": {
+    "name": "@fontsource/lato",
+    "version": "5.3.0",
+    "integrity": "sha512-0WhF/4rhrw+ErIyneKvhHn2YAl+xf8GDtllgOgOzDmeaSlLQtjpChXaQOpWhG2BchQW0WJy2zLV12Hdg0ndOMw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lato/-/lato-5.3.0.tgz",
+    "variable": false
+  },
+  "nunito-sans": {
+    "name": "@fontsource-variable/nunito-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-Vk1PSfckNDwgw2yGcsvJP3o/0zEW8Rp6KzbD8Ql/6iRHQshnhhAjt+cSIfAUyp5vQuSlleGHFW2LfYaaex0diw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/nunito-sans/-/nunito-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "rubik": {
+    "name": "@fontsource-variable/rubik",
+    "version": "5.3.0",
+    "integrity": "sha512-yQUf8qle24MJYA+EuauyF+cqjjN6I715nGjitt3sGmwZA0XfA4fWJcLq1C/diREZl4Qzn1E80nLMc0ipC/a4Lg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/rubik/-/rubik-5.3.0.tgz",
+    "variable": true
+  },
+  "raleway": {
+    "name": "@fontsource-variable/raleway",
+    "version": "5.3.0",
+    "integrity": "sha512-aSV2k+V6Zz+od0dHpBOzkVxEzmgEdiXcxDfant39jLOx+T89dielQRrZylukwK3Fp+FY255gPqz67ruOfs1rqA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/raleway/-/raleway-5.3.0.tgz",
+    "variable": true
+  },
+  "montserrat": {
+    "name": "@fontsource-variable/montserrat",
+    "version": "5.3.0",
+    "integrity": "sha512-7PaZoxaxrWLAyrhO46v65An9LhUhfkTExWLhfbywYZCnZEgg/W1rEHnlNmZKjNZ3nJTVYyicqxlJt10z/26yTA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/montserrat/-/montserrat-5.3.0.tgz",
+    "variable": true
+  },
+  "poppins": {
+    "name": "@fontsource/poppins",
+    "version": "5.3.0",
+    "integrity": "sha512-cms1nM7U6SN8epIV1WMVOV8VsA645aSm3wHfzIQnkk188U341ThbJGSl2Sv54V29gnDbT2arMPfLzvVIIVCceQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/poppins/-/poppins-5.3.0.tgz",
+    "variable": false
+  },
+  "jost": {
+    "name": "@fontsource-variable/jost",
+    "version": "5.3.0",
+    "integrity": "sha512-9FS8iBMJnfyPqQOi9dfMjSwYBIWd0kBD3/jl8VvtbIMY2pK+CSp3oAaTLS1V60rDoM7AfyPvuT+IUfJfGeCTKg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/jost/-/jost-5.3.0.tgz",
+    "variable": true
+  },
+  "assistant": {
+    "name": "@fontsource-variable/assistant",
+    "version": "5.3.0",
+    "integrity": "sha512-rH3USV32Zb1TmyFIkuvJfL/ySKWgDAxEDsso5fY5Pnsgg8rzKk3TSNWiCZllFrDwRiJjEgUgMlaoR+PsYdAnZA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/assistant/-/assistant-5.3.0.tgz",
+    "variable": true
+  },
+  "asap": {
+    "name": "@fontsource-variable/asap",
+    "version": "5.3.0",
+    "integrity": "sha512-muKYZYKww2t16U8T83yo/wcFU+yxdY5kPaCxx0ZVlfRAyI7YMPmoUGVHOZIfe5FIrNM97ZwAi6eo18Kz1Z3mNQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/asap/-/asap-5.3.0.tgz",
+    "variable": true
+  },
+  "epilogue": {
+    "name": "@fontsource-variable/epilogue",
+    "version": "5.3.0",
+    "integrity": "sha512-atoQ7bIqgDLX+zlxbxmYpNZ7nqkwwZczkhJhWdaX+UBZufhPWP3vrcKaLVaNcCbRyHeSoX/y/HJNGjKhewEsAg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/epilogue/-/epilogue-5.3.0.tgz",
+    "variable": true
+  },
+  "golos-text": {
+    "name": "@fontsource-variable/golos-text",
+    "version": "5.3.0",
+    "integrity": "sha512-D+Evz5yqXYh6tsalc537FS+cPDWn2FTdO8j/K1ZZuFAvA7ib6WnusTiihciq7mMnm6GBo6XTlh0JXPrhBsam2g==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/golos-text/-/golos-text-5.3.0.tgz",
+    "variable": true
+  },
+  "schibsted-grotesk": {
+    "name": "@fontsource-variable/schibsted-grotesk",
+    "version": "5.3.0",
+    "integrity": "sha512-ndS6H/KICWANchlHF3q4UdZD+xrZ3Ji0rUobIuXlgvDUzDfqZDsVuXPXZb636nJZMHE9zZ9Fmwgqazm8hMB50Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/schibsted-grotesk/-/schibsted-grotesk-5.3.0.tgz",
+    "variable": true
+  },
+  "barlow": {
+    "name": "@fontsource/barlow",
+    "version": "5.3.0",
+    "integrity": "sha512-tGR0y6QObRtKv71MOth44222+mdNFM/ZWFWDV1VLzNbG4oK9PNRlyJzmkck4vHAi9ibHBXgt4SlY51amFP55CA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/barlow/-/barlow-5.3.0.tgz",
+    "variable": false
+  },
+  "merriweather-sans": {
+    "name": "@fontsource-variable/merriweather-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-kM7cyNiIs48Vtln0iNkqFKiuskOo9mLOBrik7p37+pP1DSxP9Js488/UNZVkrEUHGW60T8Mah+USyzPIc6QrDg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/merriweather-sans/-/merriweather-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "alegreya-sans": {
+    "name": "@fontsource/alegreya-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-Uf0RbuwzhSS3NQrBFcRzEUm7TxDQW3qdAbQ6JIOhsIW6V+YN2dqlR99lhfEE38R3GHgMCMJBzqSp7aJxhNXSOw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/alegreya-sans/-/alegreya-sans-5.3.0.tgz",
+    "variable": false
+  },
+  "lunasima": {
+    "name": "@fontsource/lunasima",
+    "version": "5.3.0",
+    "integrity": "sha512-30WRt/zNKUoKxwjeiOv5lPKDN0NTRZtkVbyA4GyxUYN1K2hFS/QdSOrYK+0Stp+jx5HAyxARR97K4y2KdjYD+w==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lunasima/-/lunasima-5.3.0.tgz",
+    "variable": false
+  },
+  "noto-sans": {
+    "name": "@fontsource-variable/noto-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-e3ZuxzY9AL2psXPZlhwhnYrHUHv6PMoyK9MQ7croF0CUgURLqu9EMjW7q2FgVLwij1tjLsIHQrnwQ8aUcg4BiA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/noto-sans/-/noto-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "nunito": {
+    "name": "@fontsource-variable/nunito",
+    "version": "5.3.0",
+    "integrity": "sha512-tw0ch7evIDSwoeUy+0XzocYHfbRWLeCRPJy22KgbrLjDLAbNw/fErBiil10Ssrs3Sjr55zaZrr36a975j8cBkQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-5.3.0.tgz",
+    "variable": true
+  },
+  "quicksand": {
+    "name": "@fontsource-variable/quicksand",
+    "version": "5.3.0",
+    "integrity": "sha512-EMyoXnGC0uIbjyHDB01MTJoQuODsMo7Q/4XLEwN97YJEeV1WIVFI0QBiW2exGnxvhnMHb+IwQ9E5QZDgGMWCHw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/quicksand/-/quicksand-5.3.0.tgz",
+    "variable": true
+  },
+  "m-plus-rounded-1c": {
+    "name": "@fontsource/m-plus-rounded-1c",
+    "version": "5.3.0",
+    "integrity": "sha512-eB/JxJBRXLdfTsBDElsAZDMtHXM58Hf1tKkHoDVZAaUN7a+qYfwNKh4Q2f7Fk9YNg4xPFjTwooVlQyqbhi8CWQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/m-plus-rounded-1c/-/m-plus-rounded-1c-5.3.0.tgz",
+    "variable": false
+  },
+  "varela-round": {
+    "name": "@fontsource/varela-round",
+    "version": "5.3.0",
+    "integrity": "sha512-g+A+D+L4jFceYaD7NsejZNLDejU4sKdhqsKo6BqLO5X+YriSmPJtUe9RnP2o5kGo1/nSnrGUHvVL8N3t8Djatw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/varela-round/-/varela-round-5.3.0.tgz",
+    "variable": false
+  },
+  "comfortaa": {
+    "name": "@fontsource-variable/comfortaa",
+    "version": "5.3.0",
+    "integrity": "sha512-al/XR/3rUwZRLPAgAN7VsHKudQ27++W2sEQPhRpkg7x9a8VISekS3eQr4c3lICNWDfflz+gVes8dfekL/yY+Ng==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/comfortaa/-/comfortaa-5.3.0.tgz",
+    "variable": true
+  },
+  "barlow-condensed": {
+    "name": "@fontsource/barlow-condensed",
+    "version": "5.3.0",
+    "integrity": "sha512-RA7MmIx0v3eQ6Gcf74qLVLOwLB0GpPOzx+eU9iG/AmCnSJGcIWYeU8y6CEMGZ210MGwGg5CZhzLkkvyZdTTk1g==",
+    "tarball": "https://registry.npmjs.org/@fontsource/barlow-condensed/-/barlow-condensed-5.3.0.tgz",
+    "variable": false
+  },
+  "barlow-semi-condensed": {
+    "name": "@fontsource/barlow-semi-condensed",
+    "version": "5.3.0",
+    "integrity": "sha512-EdpQ1GlLMofGqDsQhEw+g6DonNKmzt21p8y/oNbTl4BFzEkqYkFyE2fj25YGxmZBL/LZZGAxe74FlvEWcgc31w==",
+    "tarball": "https://registry.npmjs.org/@fontsource/barlow-semi-condensed/-/barlow-semi-condensed-5.3.0.tgz",
+    "variable": false
+  },
+  "league-gothic": {
+    "name": "@fontsource-variable/league-gothic",
+    "version": "5.3.0",
+    "integrity": "sha512-M6jy6u+IOa7FcxikicKhwGkHk7dUimbLQPoaaLopPy0A0oIHhLJ3+hhxV0DreSyXzI7hd+qK/lv8Yjon5kdf5Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/league-gothic/-/league-gothic-5.3.0.tgz",
+    "variable": true
+  },
+  "anton": {
+    "name": "@fontsource/anton",
+    "version": "5.3.0",
+    "integrity": "sha512-OR1D5n124n2XRs66SbX7IjcOSptljEJE8FcDNnlni2y1/M6KpTx7cU2PIWzTSsBj4WFkHPw24On8qw3qkQZuTw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/anton/-/anton-5.3.0.tgz",
+    "variable": false
+  },
+  "teko": {
+    "name": "@fontsource-variable/teko",
+    "version": "5.3.0",
+    "integrity": "sha512-/Pq5z/kpf3QgAIjuGXRnSt9boC/jeIEsXtQnxfNlAov9mpwsznCZikofAuZMU8JCphWwjtZwugkvlq0iyq8Ywg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/teko/-/teko-5.3.0.tgz",
+    "variable": true
+  },
+  "staatliches": {
+    "name": "@fontsource/staatliches",
+    "version": "5.3.0",
+    "integrity": "sha512-vYQgZ76FapaXZeiZQLUqy49+XmpyPLNgOsmqqqyX8pMFvb+rdODYDtc/vIgO/g5oTsESnSoD85DQozd8D6mUEA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/staatliches/-/staatliches-5.3.0.tgz",
+    "variable": false
+  },
+  "fjalla-one": {
+    "name": "@fontsource/fjalla-one",
+    "version": "5.3.0",
+    "integrity": "sha512-KYJMzU/5Ab7cD7lMiSM8SlqYSuWIb7GOKLH408VfeTZ9JT13j6ctuIbjFYmgQlNYJRVxDf/fxo0TAH9bt/YhMw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/fjalla-one/-/fjalla-one-5.3.0.tgz",
+    "variable": false
+  },
+  "six-caps": {
+    "name": "@fontsource/six-caps",
+    "version": "5.3.0",
+    "integrity": "sha512-G5+n7J8VsemEex0vSKgXuuHcjoDWtNRYND8Wb4EJrDFCtvgKDDrVYGq/DrJzpMqOWxQzRr/Z4VKzqzn3+RSkgw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/six-caps/-/six-caps-5.3.0.tgz",
+    "variable": false
+  },
+  "big-shoulders-display": {
+    "name": "@fontsource-variable/big-shoulders-display",
+    "version": "5.3.0",
+    "integrity": "sha512-7k1REXMZFEa7gSWOURbmCJW5Gv9D0EbEFQgosZidM8Ob/qpPlK96vqyIzCTnNZ/C0XFZWxeKU53D3QdeHctYCA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/big-shoulders-display/-/big-shoulders-display-5.3.0.tgz",
+    "variable": true
+  },
+  "antonio": {
+    "name": "@fontsource-variable/antonio",
+    "version": "5.3.0",
+    "integrity": "sha512-FQ9cRyhAHuHqeDbCh7bMeSy6Wf0mtO9BaxI1Zq9q3asJzE+4A405m7tV0ADHraVyqxUnYc5sOusH26sNzvQlRw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/antonio/-/antonio-5.3.0.tgz",
+    "variable": true
+  },
+  "roboto-condensed": {
+    "name": "@fontsource-variable/roboto-condensed",
+    "version": "5.3.0",
+    "integrity": "sha512-RpYyF6G0h0nsVcCDLRIbZbK+l8cVDoe1PVbzvzVhtLzCiPqIEEGDs9xB9ZWPJawKS4bJzpKn42KgZFISF/AOuQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/roboto-condensed/-/roboto-condensed-5.3.0.tgz",
+    "variable": true
+  },
+  "pathway-gothic-one": {
+    "name": "@fontsource/pathway-gothic-one",
+    "version": "5.3.0",
+    "integrity": "sha512-r2++lTyUa/wxgxiMcQYvhx3G5Q8eFuk6mitIw60ZJeqXVKsjxF9ZJs1Q4rFURVtwXbtEQVPbK2AOuEcF1kBahw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/pathway-gothic-one/-/pathway-gothic-one-5.3.0.tgz",
+    "variable": false
+  },
+  "literata": {
+    "name": "@fontsource-variable/literata",
+    "version": "5.3.0",
+    "integrity": "sha512-1Jw7xvOcoGyB83lxB2nG4bfNbqtX2/TTbdh9sHAOmU064SvmSdulDtA5RBu5JYWf64fdaKX7xU+z3GO1T2bCHA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-5.3.0.tgz",
+    "variable": true
+  },
+  "eb-garamond": {
+    "name": "@fontsource-variable/eb-garamond",
+    "version": "5.3.0",
+    "integrity": "sha512-656OJsA9Vv24yhqRZFEzXnzS2AYgKdEILLgHJYLzzXndgcWFKfSXFqzbRI5/6Yk1Yt7UfWrUeppE5nRQPQMwlQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/eb-garamond/-/eb-garamond-5.3.0.tgz",
+    "variable": true
+  },
+  "crimson-pro": {
+    "name": "@fontsource-variable/crimson-pro",
+    "version": "5.3.0",
+    "integrity": "sha512-CmtGOKsw1H/JcXOcncu8SWOnhWlyLaAMbCVlG9yR5kz95hrxYU3A1+0DxdRbz/MFhCJGxchgqwPxLAlL0cWvdQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/crimson-pro/-/crimson-pro-5.3.0.tgz",
+    "variable": true
+  },
+  "alegreya": {
+    "name": "@fontsource-variable/alegreya",
+    "version": "5.3.0",
+    "integrity": "sha512-K+DFrm7tnqsG6di2w3eW/o4Ic6XNFLtZCKcPldeHEnE9f8uWy4llIp1CqQAu+ByI9MFfs1C7eLv4Rv84yEIerw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/alegreya/-/alegreya-5.3.0.tgz",
+    "variable": true
+  },
+  "brygada-1918": {
+    "name": "@fontsource-variable/brygada-1918",
+    "version": "5.3.0",
+    "integrity": "sha512-BbsFcgXc6HkA8JJs0YMdHe9JxF2aUjOQuSSJIpuz+yv749Kv5KxPkP3L7X6sJZQsFvYZ8WW+m5d12xhqu46SiA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/brygada-1918/-/brygada-1918-5.3.0.tgz",
+    "variable": true
+  },
+  "vollkorn": {
+    "name": "@fontsource-variable/vollkorn",
+    "version": "5.3.0",
+    "integrity": "sha512-EYzMw2FGZXrR6oB7A3/pck3HY2ZjIGfoTFIZV5OsXexLu0nqPELuCmOoS7oQiQ6TkNjlQ3UgUIU24tNvxEKzcw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/vollkorn/-/vollkorn-5.3.0.tgz",
+    "variable": true
+  },
+  "bitter": {
+    "name": "@fontsource-variable/bitter",
+    "version": "5.3.0",
+    "integrity": "sha512-TNGusdX+fjWE2b8pTG7kH1A615DbjjSj8/PwVm+iyiFiLFtioHXt6eH5jIFE2kmiA3Ogp03jEyZDsukotzC+4Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/bitter/-/bitter-5.3.0.tgz",
+    "variable": true
+  },
+  "zilla-slab": {
+    "name": "@fontsource/zilla-slab",
+    "version": "5.3.0",
+    "integrity": "sha512-xbdDx5OESJDQqp3GIp4pjBgI+qpcg4AxnHLN15ekfJbG+ZYaOXg3uBjDpYlkuPQpey91afxHBNaqZgzluJ2FWA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/zilla-slab/-/zilla-slab-5.3.0.tgz",
+    "variable": false
+  },
+  "roboto-slab": {
+    "name": "@fontsource-variable/roboto-slab",
+    "version": "5.3.0",
+    "integrity": "sha512-eByKAjLM9td0qsXCOZhlUGfhsjen//epd6/cAJOg+o73RtYBijrI1jz+lTp2X0ebwTCLmKB1+Kt/QiRMgmNPTw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/roboto-slab/-/roboto-slab-5.3.0.tgz",
+    "variable": true
+  },
+  "arvo": {
+    "name": "@fontsource/arvo",
+    "version": "5.3.0",
+    "integrity": "sha512-BV8Exol50MVqbu3CfLYt7YKP150FnXb5lRpVxQ0es33nUdZ3Ma0wO2F1klXv5ROY9p4vZGH27O4lnD0fYLjdww==",
+    "tarball": "https://registry.npmjs.org/@fontsource/arvo/-/arvo-5.3.0.tgz",
+    "variable": false
+  },
+  "merriweather": {
+    "name": "@fontsource-variable/merriweather",
+    "version": "5.3.0",
+    "integrity": "sha512-wK7S4NtPXWUWll/sZCdub93pqSCnFkpKFbnoOE8fh+9Ut6JFjgkc9UlBxHJ0RVMkDpoWwGwMwYYTMvd3G9aAXA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/merriweather/-/merriweather-5.3.0.tgz",
+    "variable": true
+  },
+  "dm-serif-text": {
+    "name": "@fontsource/dm-serif-text",
+    "version": "5.3.0",
+    "integrity": "sha512-4G+/AwGx1RMTVSvLNA4k2X/yzzuA5npFNnFu2VgcNZbbvQacEjGOqYubItnt/6yVKwfKxQ0C7Iyddhd6nYnjOQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/dm-serif-text/-/dm-serif-text-5.3.0.tgz",
+    "variable": false
+  },
+  "petrona": {
+    "name": "@fontsource-variable/petrona",
+    "version": "5.3.0",
+    "integrity": "sha512-GgXjpWkw/7xnWfBDE1CqPPybuND11bn8WICzTyrRe48F91/+5ElGAaf3OxzN1+bbWWOLas771FeCNkwfHv/e6Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/petrona/-/petrona-5.3.0.tgz",
+    "variable": true
+  },
+  "linden-hill": {
+    "name": "@fontsource/linden-hill",
+    "version": "5.3.0",
+    "integrity": "sha512-/LHl+YBqoO+MNTSwGFddHtvn6RRIhPivy77SVwdfseJ1lrYCJLFVXF40w35viP5RQbenO6ik2w1zQUMzUG4g6Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource/linden-hill/-/linden-hill-5.3.0.tgz",
+    "variable": false
+  },
+  "gentium-plus": {
+    "name": "@fontsource/gentium-plus",
+    "version": "5.3.0",
+    "integrity": "sha512-b66LAeYwBdHu0NL9ESFiq9NBIn4vIbl+L1kFKbSv5rjg2fRqzPFMtzAaQnqvgfdIK12LbMJHvDtybMk9N5lsJw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/gentium-plus/-/gentium-plus-5.3.0.tgz",
+    "variable": false
+  },
+  "young-serif": {
+    "name": "@fontsource/young-serif",
+    "version": "5.3.0",
+    "integrity": "sha512-/ay2kPm7QzGKW/9tL7UVh+B5meX3J6gh2PLnHV2ohlIbQSMRGTuyzNNVWpzsHc3P3bcpMm1IPfuO7GRtFrXWvQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/young-serif/-/young-serif-5.3.0.tgz",
+    "variable": false
+  },
+  "gloock": {
+    "name": "@fontsource/gloock",
+    "version": "5.3.0",
+    "integrity": "sha512-vGvBRavw/y3aTCsz1uTNydQjCfRLGNOnSpmn/Qs3EZDqPAKBg6Id4OdHGnWLWXQ57IkzuNk/e9+KdMze+azOxA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/gloock/-/gloock-5.3.0.tgz",
+    "variable": false
+  },
+  "prata": {
+    "name": "@fontsource/prata",
+    "version": "5.3.0",
+    "integrity": "sha512-8f3WPCd930Cv1QoP1dSX/b86psNNIWd/8R7Dd1HmWn95Am5X795bqkEpinPJofcTBxPfleszkM5c0vc2amg2Ew==",
+    "tarball": "https://registry.npmjs.org/@fontsource/prata/-/prata-5.3.0.tgz",
+    "variable": false
+  },
+  "yeseva-one": {
+    "name": "@fontsource/yeseva-one",
+    "version": "5.3.0",
+    "integrity": "sha512-9R6Rk4nInFQnnoghsjsGN+3EqE9Pb4OjfV9rUy20uqFGjs7r1Z/miSVvM0HMYK21y1RVIzALCtuHifCfzN/gSw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/yeseva-one/-/yeseva-one-5.3.0.tgz",
+    "variable": false
+  },
+  "abril-fatface": {
+    "name": "@fontsource/abril-fatface",
+    "version": "5.3.0",
+    "integrity": "sha512-voKCJEhGGZNdlk+OS3uFRSDV/HWbs6TAy7qKe9wXq96Uzwadfksyk5eyXLa1T5FkEazBgpHRMRSFBKfA3rbKbg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/abril-fatface/-/abril-fatface-5.3.0.tgz",
+    "variable": false
+  },
+  "vidaloka": {
+    "name": "@fontsource/vidaloka",
+    "version": "5.3.0",
+    "integrity": "sha512-426th33LSsBGNp8DtdgzzLGDg63wz4elLTwyiq7wsJQz0s/xvGNvMpwS3gTk1Wkevjgkewv7f96w3LLde/NZzQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/vidaloka/-/vidaloka-5.3.0.tgz",
+    "variable": false
+  },
+  "oranienbaum": {
+    "name": "@fontsource/oranienbaum",
+    "version": "5.3.0",
+    "integrity": "sha512-AB9D7JTbWUceEExPfGMn4gaJ3a9wb4F60ijNQIB2xPILgSjXlyonCHGqCmjfxRZmuK5yaF0blFmU3sNrIx82Qg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/oranienbaum/-/oranienbaum-5.3.0.tgz",
+    "variable": false
+  },
+  "bellefair": {
+    "name": "@fontsource/bellefair",
+    "version": "5.3.0",
+    "integrity": "sha512-cS1NiCWjlAjG/XsM86PgevJy7Z7YNJTEauJcOqfhTZ4efjS5emaBUMbEYGHDFIzoeXiWcN6Zj+jx0wz8jbpgCg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bellefair/-/bellefair-5.3.0.tgz",
+    "variable": false
+  },
+  "marcellus": {
+    "name": "@fontsource/marcellus",
+    "version": "5.3.0",
+    "integrity": "sha512-cMnanjpiPIC7Rq4GXIA/Zal5WLSoDV5Mc681tMkWsWfKHXnRnLGlhuGeBnLF6HrqtFkiSdiuy4NCSPfOrz266w==",
+    "tarball": "https://registry.npmjs.org/@fontsource/marcellus/-/marcellus-5.3.0.tgz",
+    "variable": false
+  },
+  "italiana": {
+    "name": "@fontsource/italiana",
+    "version": "5.3.0",
+    "integrity": "sha512-B8+XUGaaNXlfll5aqFlCVd/4kboQJWIy/laWO73CN00F8E08vPu07Cqn4NTQcmQvzJU3+FIBdThvpqto0+M9mQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/italiana/-/italiana-5.3.0.tgz",
+    "variable": false
+  },
+  "cormorant-infant": {
+    "name": "@fontsource-variable/cormorant-infant",
+    "version": "5.3.0",
+    "integrity": "sha512-/iQG6KR3uQybzy4NcruZ2nx+/ek1J8+LLINigIrNp+/eHuolFcGce0NifciXFpcl47I4njmBEW1hWjERER4Tag==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/cormorant-infant/-/cormorant-infant-5.3.0.tgz",
+    "variable": true
+  },
+  "bodoni-moda-sc": {
+    "name": "@fontsource-variable/bodoni-moda-sc",
+    "version": "5.3.0",
+    "integrity": "sha512-Z1qxid7jRyfT2oXQhxO5ee8safgGffdfI0xY84yva+k4qoSmjZ+iwp8SnDVDZDgaErz+CU+MivtNVuL63xdMOg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/bodoni-moda-sc/-/bodoni-moda-sc-5.3.0.tgz",
+    "variable": true
+  },
+  "castoro-titling": {
+    "name": "@fontsource/castoro-titling",
+    "version": "5.3.0",
+    "integrity": "sha512-fBwDoQ7tglU5npOTZiFCquaqgDh4ugjlwERNMK/OT1XIg7J+g2bm51pySeopTEuBgZneK2WsZf4UeWVvBQwsWQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/castoro-titling/-/castoro-titling-5.3.0.tgz",
+    "variable": false
+  },
+  "fredoka": {
+    "name": "@fontsource-variable/fredoka",
+    "version": "5.3.0",
+    "integrity": "sha512-13w98iw2RcmYfZQRZPLSu+0YJK3HHm5A2XrpU26moFIAePmfiKfvkmEJUgkc8r5GNR+pbDijOueS1KdGAMAWmQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/fredoka/-/fredoka-5.3.0.tgz",
+    "variable": true
+  },
+  "baloo-2": {
+    "name": "@fontsource-variable/baloo-2",
+    "version": "5.3.0",
+    "integrity": "sha512-F7UfemLyAzp22LWRuy0IumnAPy/us+H5sxlDUsJ5a6LxinGf1BZaauL5kxBiLkvsfvoQWpY7DuUZ7GSdz+cR7g==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/baloo-2/-/baloo-2-5.3.0.tgz",
+    "variable": true
+  },
+  "dynapuff": {
+    "name": "@fontsource-variable/dynapuff",
+    "version": "5.3.0",
+    "integrity": "sha512-NGAwywo+CPXGntaiXjQ0B6PQj57bQkJZwk2lha1TZVHcMey+TozSlbbJthyzwEYzAQiMif+T3/19XP0yZ5W7Kg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/dynapuff/-/dynapuff-5.3.0.tgz",
+    "variable": true
+  },
+  "grandstander": {
+    "name": "@fontsource-variable/grandstander",
+    "version": "5.3.0",
+    "integrity": "sha512-vD2bm4My0+kgUxIZ6J+CSKMonbbxxMF0dWq4uQYJP2ZNyHC+ss1XZPu/WCRB72K15+gaLs97UfR6UWU6a2GmvA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/grandstander/-/grandstander-5.3.0.tgz",
+    "variable": true
+  },
+  "lilita-one": {
+    "name": "@fontsource/lilita-one",
+    "version": "5.3.0",
+    "integrity": "sha512-bNW3tD+m5pOsAQpW/NvtRbFthFe+B73hDJK2DLLCFCtF+1p+UMBgo7ibxdcb9Sftr06LKAVbt080wiMdSqGbOg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lilita-one/-/lilita-one-5.3.0.tgz",
+    "variable": false
+  },
+  "paytone-one": {
+    "name": "@fontsource/paytone-one",
+    "version": "5.3.0",
+    "integrity": "sha512-lcj8KVRMrRP5PoIj66yATp7tuagtNW3VPnaR3hWbrPS5o3NiY2Th5TfwjAr6gwh21a8p+RduNR0+WFi/6yopiA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/paytone-one/-/paytone-one-5.3.0.tgz",
+    "variable": false
+  },
+  "bowlby-one-sc": {
+    "name": "@fontsource/bowlby-one-sc",
+    "version": "5.3.0",
+    "integrity": "sha512-MIotGvS9UrEAGMW5z0ZUMmdho+EsgyqX5lQe2hm4phxmECPQhk8l+S0QWXzEgTji9XCR5tE7eBtqF4GhRNgvuA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bowlby-one-sc/-/bowlby-one-sc-5.3.0.tgz",
+    "variable": false
+  },
+  "bungee": {
+    "name": "@fontsource/bungee",
+    "version": "5.3.0",
+    "integrity": "sha512-vKwbDE7yMrqfGxgFan+diPLwgWp9j4FGYaLm+OhUoqYO6Pr02QIi/p0KiTW0E/7uiXqfTd6cMj+/E4h2sc3Ocg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bungee/-/bungee-5.3.0.tgz",
+    "variable": false
+  },
+  "bungee-shade": {
+    "name": "@fontsource/bungee-shade",
+    "version": "5.3.0",
+    "integrity": "sha512-m1OmkGDHBSkIpr/AR7jZXiD5qRrleJeQ8jQLLB+LZdAp1NcMN8QHrAN3uA/vh9/Pt48WlV1wGOSz0vttE0Jd1A==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bungee-shade/-/bungee-shade-5.3.0.tgz",
+    "variable": false
+  },
+  "bungee-inline": {
+    "name": "@fontsource/bungee-inline",
+    "version": "5.3.0",
+    "integrity": "sha512-IIjDG7HiC9d5JuL8/CSEPuL/OAtf5ZWssdUni/h8az6EHj7YFry9JbFIyY0gnwAdhcIUO3SkM9PYrcq5Nc0PZQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bungee-inline/-/bungee-inline-5.3.0.tgz",
+    "variable": false
+  },
+  "rammetto-one": {
+    "name": "@fontsource/rammetto-one",
+    "version": "5.3.0",
+    "integrity": "sha512-4RG7l5IOjjChMK7CdrHNvE43Z7ULRqP2o6my4x/euwQjeduOq6NdzDSnV1JsVEDmRQsR9b/jmFSwtPURS3XuqQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/rammetto-one/-/rammetto-one-5.3.0.tgz",
+    "variable": false
+  },
+  "titan-one": {
+    "name": "@fontsource/titan-one",
+    "version": "5.3.0",
+    "integrity": "sha512-PpYfmhzzC3OVK+tQ2T5n5gx/+L6u+B0u//hu0/wqs0XBx45o8nPhFySl1/+NGYt92WE0MUuUVl0P2mF0/8xykw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/titan-one/-/titan-one-5.3.0.tgz",
+    "variable": false
+  },
+  "modak": {
+    "name": "@fontsource/modak",
+    "version": "5.3.0",
+    "integrity": "sha512-1dzSAYssNBg0Xgug7C3rbvmdfEXNYNRCyasfw+/L1poo4CY9L78Enoq49y+k6a9eHkN7VeLccrH6gAQMZoBdpQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/modak/-/modak-5.3.0.tgz",
+    "variable": false
+  },
+  "coiny": {
+    "name": "@fontsource/coiny",
+    "version": "5.3.0",
+    "integrity": "sha512-l0KHH1SqIngBsQcZAsHujZldFMA+oMNSX/FJbIZCYtfRoHbXZPOa2xe6oPIxu7ye8JZI2fotbml3tqiF8myL/w==",
+    "tarball": "https://registry.npmjs.org/@fontsource/coiny/-/coiny-5.3.0.tgz",
+    "variable": false
+  },
+  "luckiest-guy": {
+    "name": "@fontsource/luckiest-guy",
+    "version": "5.3.0",
+    "integrity": "sha512-wCtuVkExxmKeW0FngmKVTcCK9T0elvjoP4/ZZaINqsUjlk9CB17Rr9FQ6pIDlN4nzouDMGSuqYvge3VoKqslPA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/luckiest-guy/-/luckiest-guy-5.3.0.tgz",
+    "variable": false
+  },
+  "righteous": {
+    "name": "@fontsource/righteous",
+    "version": "5.3.0",
+    "integrity": "sha512-xr3w0E1jtc7xoXLfgJrcaKqWjvh5XiAAthVLrl9v9HKC7TfwMy3nARytetfi2GIgo51+aWsEJ51Uyd3XEXbj/A==",
+    "tarball": "https://registry.npmjs.org/@fontsource/righteous/-/righteous-5.3.0.tgz",
+    "variable": false
+  },
+  "russo-one": {
+    "name": "@fontsource/russo-one",
+    "version": "5.3.0",
+    "integrity": "sha512-loHnqTq6D+H2WQdOB2pnAeCHbbsGqobmxnxU79MNFKjPWV2TPXdc78dbbkOAcWuKWDEY+FNXZFZ1nhaQvCWNAw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/russo-one/-/russo-one-5.3.0.tgz",
+    "variable": false
+  },
+  "audiowide": {
+    "name": "@fontsource/audiowide",
+    "version": "5.3.0",
+    "integrity": "sha512-ECBdWgQPaCSuwlFyeXzV0i2DAGq0SKID7jxD1oHhYTObx3wz26YKs3F9Ic/EO369Anzld9IqxflRukJm6nVxpw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/audiowide/-/audiowide-5.3.0.tgz",
+    "variable": false
+  },
+  "changa-one": {
+    "name": "@fontsource/changa-one",
+    "version": "5.3.0",
+    "integrity": "sha512-ACriykYOe12aupip0QfAaNo9/XNEt0WD1U1CiL/ZUGnrzIXFizJEkUzjnXWg+M4GXkY4n0o/W6TUtcNqMn0GrA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/changa-one/-/changa-one-5.3.0.tgz",
+    "variable": false
+  },
+  "black-ops-one": {
+    "name": "@fontsource/black-ops-one",
+    "version": "5.3.0",
+    "integrity": "sha512-kDqkJFtvMErjajEeMXv6nyIW3t6UKb5usW+1/sQox9vA5q8dyMpAdAW9tU6+aIWo6xIQlatqNrfUlrBdJu6D4A==",
+    "tarball": "https://registry.npmjs.org/@fontsource/black-ops-one/-/black-ops-one-5.3.0.tgz",
+    "variable": false
+  },
+  "fugaz-one": {
+    "name": "@fontsource/fugaz-one",
+    "version": "5.3.0",
+    "integrity": "sha512-KmS+yUDCgoShtLcGdYfgWqkjTSrUkgAxMVCDI/BYuRP1m2locOog+L7BTDbrU1Q7aTO8+/2H9K8RMtvVrc8qFA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/fugaz-one/-/fugaz-one-5.3.0.tgz",
+    "variable": false
+  },
+  "monoton": {
+    "name": "@fontsource/monoton",
+    "version": "5.3.0",
+    "integrity": "sha512-pXZyTe7Gr6Ow5NhDbmCSMWfpp+qwoQB/615gNSdlU5jEQ9CTUKxbkEjm2CY0dEGbW4gFA204MxdiPKEBQ61tOA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/monoton/-/monoton-5.3.0.tgz",
+    "variable": false
+  },
+  "londrina-solid": {
+    "name": "@fontsource/londrina-solid",
+    "version": "5.3.0",
+    "integrity": "sha512-tFmgGjs1jfabUQ1chutoptW31U706uuVsTHVcCvuGKhTGNnwxSkLbfTE6zMgI0IzLJikyG25bVpoMjLGn5NYjQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/londrina-solid/-/londrina-solid-5.3.0.tgz",
+    "variable": false
+  },
+  "kablammo": {
+    "name": "@fontsource-variable/kablammo",
+    "version": "5.3.0",
+    "integrity": "sha512-LO38l0wwcz0nognKZDJpQSuEaOB+rEMHi4uhWvWdry1s57qXwXTR/zlnPXps8SyJ17DHi9GNf/VnUq2OcTiyPw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/kablammo/-/kablammo-5.3.0.tgz",
+    "variable": true
+  },
+  "notable": {
+    "name": "@fontsource/notable",
+    "version": "5.3.0",
+    "integrity": "sha512-toL3PoyKrH+II1sO8LEm6JoEzDe5lfPn2Q2z7M/YNexGxchkLKEMkbHPPxW604sFi3UzmckZNMFhOP5JzewpYw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/notable/-/notable-5.3.0.tgz",
+    "variable": false
+  },
+  "climate-crisis": {
+    "name": "@fontsource-variable/climate-crisis",
+    "version": "5.3.0",
+    "integrity": "sha512-ICcCLKN+DfkUIRnPY/wKzv3kEVjB7es0kDV82YI6taHh0v8N9coMOXSyoVVlXi2h6tq87IQPuXRW447xp+Rkxg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/climate-crisis/-/climate-crisis-5.3.0.tgz",
+    "variable": true
+  },
+  "cherry-bomb-one": {
+    "name": "@fontsource/cherry-bomb-one",
+    "version": "5.3.0",
+    "integrity": "sha512-iSBbBw+xmNsvws9m3m12J+2X5tlC0FORiuk0oLe7LWOzuolvFb/Paeck36eLONiXRzad4RVcZ+ip77hjFB1zQA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/cherry-bomb-one/-/cherry-bomb-one-5.3.0.tgz",
+    "variable": false
+  },
+  "bagel-fat-one": {
+    "name": "@fontsource/bagel-fat-one",
+    "version": "5.3.0",
+    "integrity": "sha512-rT3HoY0O7+rfK8WA4ddkIc+6ushm/yjbdoc5l7jo58Si6S2XPUae8whLdLqFcrcXF9DGLaxin9FNAUaAKX5N+A==",
+    "tarball": "https://registry.npmjs.org/@fontsource/bagel-fat-one/-/bagel-fat-one-5.3.0.tgz",
+    "variable": false
+  },
+  "rubik-bubbles": {
+    "name": "@fontsource/rubik-bubbles",
+    "version": "5.3.0",
+    "integrity": "sha512-b0ZQsu6LTUFziwzdicuDNQnPI8+2ovufGMuAwjI+dMmjtsGz2u4ndYu+WSiNEF/XEgCU7f6B7HH45oqNAstUuw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/rubik-bubbles/-/rubik-bubbles-5.3.0.tgz",
+    "variable": false
+  },
+  "acme": {
+    "name": "@fontsource/acme",
+    "version": "5.3.0",
+    "integrity": "sha512-D/btsH0bkMlfLH6pxvHo1LdEbj0CeT8DLnKlliy4HPwfWQaPilxL+jlw5f/QaJDj7iKi9qcAFcfF0zrEi5zi1g==",
+    "tarball": "https://registry.npmjs.org/@fontsource/acme/-/acme-5.3.0.tgz",
+    "variable": false
+  },
+  "concert-one": {
+    "name": "@fontsource/concert-one",
+    "version": "5.3.0",
+    "integrity": "sha512-psuupLxnpChrPf93XAYCJCkaMNyS5FP4FSTGHqMrGjuOEhGyHM/9xSbgUe7bfiJGQuh57VGe7cIG5lJjsbpqNg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/concert-one/-/concert-one-5.3.0.tgz",
+    "variable": false
+  },
+  "ultra": {
+    "name": "@fontsource/ultra",
+    "version": "5.3.0",
+    "integrity": "sha512-mV1do792j1WQTTNVpRiv0zaLhd4U6hLSKnYFKZJyoMVwGXy5QrU7EtjikO57Gm4guRB3UNi9wbJhKLuveUlomw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/ultra/-/ultra-5.3.0.tgz",
+    "variable": false
+  },
+  "unica-one": {
+    "name": "@fontsource/unica-one",
+    "version": "5.3.0",
+    "integrity": "sha512-TqyYf/z3UCrQ9/wBoSXeFFDkPSmQdy18V1vJIWqPcZRzVF5HT+quDZIcD07UCCrrrhmSNGPMJ7C5cBSMN6cAfw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/unica-one/-/unica-one-5.3.0.tgz",
+    "variable": false
+  },
+  "caveat": {
+    "name": "@fontsource-variable/caveat",
+    "version": "5.3.0",
+    "integrity": "sha512-Q3mjghoYIlXgwqBPJKZ4q6f3zu921Gq7UU76r9Z+NAmhapHfX130GIFpOCYf8vt2SIcgCi9RHDT7anfJKg/kiA==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/caveat/-/caveat-5.3.0.tgz",
+    "variable": true
+  },
+  "kalam": {
+    "name": "@fontsource/kalam",
+    "version": "5.3.0",
+    "integrity": "sha512-FDkVoDfPDCSN/eO81FOYtUI67eMgpVBJmjBtAqSL0PmEhJyeFY2biC+CR+yEttksgXR9+swpFdYmQTyjwBq80Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource/kalam/-/kalam-5.3.0.tgz",
+    "variable": false
+  },
+  "patrick-hand": {
+    "name": "@fontsource/patrick-hand",
+    "version": "5.3.0",
+    "integrity": "sha512-V8C38IlIFfdWg0Xtri3F7sLCVpm069rUwn6w4n+oyn38gt7H4arOJmuReg3tAw1Q6jHqZp89wTnAAJagq4Atxw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/patrick-hand/-/patrick-hand-5.3.0.tgz",
+    "variable": false
+  },
+  "architects-daughter": {
+    "name": "@fontsource/architects-daughter",
+    "version": "5.3.0",
+    "integrity": "sha512-uezOgAlbhmf9nDW69VYq31lXNA+0uRFWXBGCSFWLXVcrNESFHpNjvu11kJss1PMsfH/YKz1hnnYB+JSNI/t+ew==",
+    "tarball": "https://registry.npmjs.org/@fontsource/architects-daughter/-/architects-daughter-5.3.0.tgz",
+    "variable": false
+  },
+  "handlee": {
+    "name": "@fontsource/handlee",
+    "version": "5.3.0",
+    "integrity": "sha512-bginDzMq4WhtYCcCR5O/WUh6mjXgZ17miwY4mSCR6+Z5iXaUGc71GuFHdFKsZBTO+9CZqRRfXaGtTSz4IIf29Q==",
+    "tarball": "https://registry.npmjs.org/@fontsource/handlee/-/handlee-5.3.0.tgz",
+    "variable": false
+  },
+  "klee-one": {
+    "name": "@fontsource/klee-one",
+    "version": "5.3.0",
+    "integrity": "sha512-1mnMRQO70AnTCHaWy5ovYKjbvszpOp7//bMDZ+PnjBMmar5YRcbskVzM4u+Syd8CMWw353R3BvsrsKQrwVRnEw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/klee-one/-/klee-one-5.3.0.tgz",
+    "variable": false
+  },
+  "gochi-hand": {
+    "name": "@fontsource/gochi-hand",
+    "version": "5.3.0",
+    "integrity": "sha512-IW6Xo3wbZuTLyx7hZzIr7+VSQwQ3oEiLZRphBnuNVaK+dhdxwYw57/r1NVi8x1ubX4OYyCG2S04mH6tLhanIsQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/gochi-hand/-/gochi-hand-5.3.0.tgz",
+    "variable": false
+  },
+  "shantell-sans": {
+    "name": "@fontsource-variable/shantell-sans",
+    "version": "5.3.0",
+    "integrity": "sha512-FPdHvSi6cngE/DMVCm7Xlls70U0b4/NMJLlcAPvVoq6eot1X8tNOZMRc22Rh9KoAfmmBz7yjsSXvpsYmkhXXVQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/shantell-sans/-/shantell-sans-5.3.0.tgz",
+    "variable": true
+  },
+  "indie-flower": {
+    "name": "@fontsource/indie-flower",
+    "version": "5.3.0",
+    "integrity": "sha512-Wo5eN/ruEQcyC3+ArzhlpqWQgph3VuCNbJlEkVw17LUd0uyTHOb9bTec4g9njQzjiL/ijACF27sSwy90L6kZBg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/indie-flower/-/indie-flower-5.3.0.tgz",
+    "variable": false
+  },
+  "permanent-marker": {
+    "name": "@fontsource/permanent-marker",
+    "version": "5.3.0",
+    "integrity": "sha512-ZO/NtYW4SCc/iY8N3dmjWyDITcXJ/vhWZFgnwRcvzwCKKnScMrM/a2/6VHlsjCVuIgmPzNrCFbedEYhv+/jJBg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/permanent-marker/-/permanent-marker-5.3.0.tgz",
+    "variable": false
+  },
+  "rock-salt": {
+    "name": "@fontsource/rock-salt",
+    "version": "5.3.0",
+    "integrity": "sha512-3Zy0QtrDbq5jrAoMz1I3fXSitSpD46m6S+5W/+hfTZtpbxq9YAC1QoXkwUYDQxtfc8O0k8Qtl76gULQ+uCMznQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/rock-salt/-/rock-salt-5.3.0.tgz",
+    "variable": false
+  },
+  "gloria-hallelujah": {
+    "name": "@fontsource/gloria-hallelujah",
+    "version": "5.3.0",
+    "integrity": "sha512-U4gt7qqWGn4bysvZZ9BBv8dlRzb11dFUMV8t7xQg26th2zPou/obRjR7MlxeTvVxYd1geWnvZAJprh/bQOG3dw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/gloria-hallelujah/-/gloria-hallelujah-5.3.0.tgz",
+    "variable": false
+  },
+  "pacifico": {
+    "name": "@fontsource/pacifico",
+    "version": "5.3.0",
+    "integrity": "sha512-bWv0fHR1n36p7scRn+maaEaVeQCOq9yvfVfjyAeUzKrK4Y/3qiRAEj4hJgfxj/sjgZZGkeHyKPrbWdDaZtpCVw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/pacifico/-/pacifico-5.3.0.tgz",
+    "variable": false
+  },
+  "sacramento": {
+    "name": "@fontsource/sacramento",
+    "version": "5.3.0",
+    "integrity": "sha512-KkqN52aTsJ0pSBva/NREqFljs0M1TwMIpNcqdSQc2EKR/mVU1CvM2dazf9eG19rHMTIssjbia83nGG705SlD1w==",
+    "tarball": "https://registry.npmjs.org/@fontsource/sacramento/-/sacramento-5.3.0.tgz",
+    "variable": false
+  },
+  "dancing-script": {
+    "name": "@fontsource-variable/dancing-script",
+    "version": "5.3.0",
+    "integrity": "sha512-5Z/flvW1UPkznr0hzejY+Wq72GV3hmtJiDGw2hWMu7n6TmCTB6O2jsfySl7+xuMp6R6bWyuNrKjdpT0yt91sfw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/dancing-script/-/dancing-script-5.3.0.tgz",
+    "variable": true
+  },
+  "satisfy": {
+    "name": "@fontsource/satisfy",
+    "version": "5.3.0",
+    "integrity": "sha512-dQ+Cy85XdwYnwlzWcbkmA2Qkpxam0ZHDaGm/qoGHlyHKRVgM/BJN8RLHpRm31R0REFBQe5Yl8Ke5oTdpcKdPIA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/satisfy/-/satisfy-5.3.0.tgz",
+    "variable": false
+  },
+  "courgette": {
+    "name": "@fontsource/courgette",
+    "version": "5.3.0",
+    "integrity": "sha512-WIJoNC4W4ur9pvqknO8SJUld0L7U0YDjgv23f8pE+Ec/nMDCVQ6NUNc3xdPSDIKTsXxVJ8lMOkk2UrkIrcc9VQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/courgette/-/courgette-5.3.0.tgz",
+    "variable": false
+  },
+  "kaushan-script": {
+    "name": "@fontsource/kaushan-script",
+    "version": "5.3.0",
+    "integrity": "sha512-Kdcvr76wOGp2jgKkkmAOETmPcw/a34RU/qcGW2+gSKzkKyr03vEaLWSbSABoVKWuyuoqWoulcmC4571vq3BYvg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/kaushan-script/-/kaushan-script-5.3.0.tgz",
+    "variable": false
+  },
+  "oleo-script": {
+    "name": "@fontsource/oleo-script",
+    "version": "5.3.0",
+    "integrity": "sha512-/DFdINi2wSoH/zJ0ExW7fM9HlMzcgHcRlFm6GRyQLG2CAsH5UQmxWgc968t1E9iSSSjDPE+CTq5OaQR72BBrng==",
+    "tarball": "https://registry.npmjs.org/@fontsource/oleo-script/-/oleo-script-5.3.0.tgz",
+    "variable": false
+  },
+  "lobster": {
+    "name": "@fontsource/lobster",
+    "version": "5.3.0",
+    "integrity": "sha512-jt+RDk/8Sstl1Omhox62gTbvRSLbh06kn5BNfDFgf4rNuDPHF+19eWYFxzq5FsdkalbRJNtc5p5C3qE0+leNVg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lobster/-/lobster-5.3.0.tgz",
+    "variable": false
+  },
+  "great-vibes": {
+    "name": "@fontsource/great-vibes",
+    "version": "5.3.0",
+    "integrity": "sha512-1w60cXzXnC9V4y943po8044O1mqRQBiTTK75h7OpZE+1VQtx+KlAAzoIyEE5KNzu05gUpxaCQg7cbL7ITSwegQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/great-vibes/-/great-vibes-5.3.0.tgz",
+    "variable": false
+  },
+  "petit-formal-script": {
+    "name": "@fontsource/petit-formal-script",
+    "version": "5.3.0",
+    "integrity": "sha512-tBsoEOWIbK1Kjf/X2hBi8kKlzHPoBS9xPYOhy4NfkG6fTMSR0Nth8Puute+rYSNn9W97d+6Zs4ZIDytHceRRyg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/petit-formal-script/-/petit-formal-script-5.3.0.tgz",
+    "variable": false
+  },
+  "allura": {
+    "name": "@fontsource/allura",
+    "version": "5.3.0",
+    "integrity": "sha512-UqloNNVxl03+psvtIXCYuo7/v2mD9XmX2HGiczhK6NmDDwbFJJDjrbHZ5tpNuVXKsMEQPc46tZu3hewYN82/YA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/allura/-/allura-5.3.0.tgz",
+    "variable": false
+  },
+  "parisienne": {
+    "name": "@fontsource/parisienne",
+    "version": "5.3.0",
+    "integrity": "sha512-YbfjZDYy7FMTVE0HRgejkGX3T5iFfgagOYtAAAymq9GklviFAZ1GqIdlyviNe23TiR20f2K7zxsL4AECtWnkEQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/parisienne/-/parisienne-5.3.0.tgz",
+    "variable": false
+  },
+  "yellowtail": {
+    "name": "@fontsource/yellowtail",
+    "version": "5.3.0",
+    "integrity": "sha512-atz4CIdbP7otppxRaObJiygnkyJzIuLFpPRjWspXvXhBWLB0sk35cCu5r6gSkDomRtEWakJ8//bWbyBjJbilGg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/yellowtail/-/yellowtail-5.3.0.tgz",
+    "variable": false
+  },
+  "tajawal": {
+    "name": "@fontsource/tajawal",
+    "version": "5.3.0",
+    "integrity": "sha512-R2GUdHHAebeZ+CyYvulaSECfZe3BWbNjEWX3TXG0Csnx4RADO/zyqk6Y//NYdSx5n74zRJh9HTvd61mpX/UzZQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/tajawal/-/tajawal-5.3.0.tgz",
+    "variable": false
+  },
+  "almarai": {
+    "name": "@fontsource/almarai",
+    "version": "5.3.0",
+    "integrity": "sha512-btLbQO3LSL6F6KLQeZqTFwmS3wArSDJxHdXAYJMaKLyxhp8C7ZQqTYjPFqENx+SwROzDyAyFRK5fKFWh5+uZtQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource/almarai/-/almarai-5.3.0.tgz",
+    "variable": false
+  },
+  "readex-pro": {
+    "name": "@fontsource-variable/readex-pro",
+    "version": "5.3.0",
+    "integrity": "sha512-ebrEcz8sjzQk92x6K3WtYzOgEKTIDe5D+iPqef0YYvPdqCfxzVkRgpsog5POX4sWa7e4wccCQ1IhmMuRka2hZg==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/readex-pro/-/readex-pro-5.3.0.tgz",
+    "variable": true
+  },
+  "noto-kufi-arabic": {
+    "name": "@fontsource-variable/noto-kufi-arabic",
+    "version": "5.3.0",
+    "integrity": "sha512-I2VKOHPcXg2ltFjSnVY7tfhI/gpWl+kuKzDdC8mv9lSlNQOgbSZBbKSrARDNVJ/d4tWS5ma1POH6OczJV9HL5w==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/noto-kufi-arabic/-/noto-kufi-arabic-5.3.0.tgz",
+    "variable": true
+  },
+  "alexandria": {
+    "name": "@fontsource-variable/alexandria",
+    "version": "5.3.0",
+    "integrity": "sha512-SIMkP0elELBKNl58Ak7IhTeLQqclV9ziwC/BAAF7n26cBIuz5kNFQdCUmbaHxLJW1WZlGbfK6WE3rdFmuJHC5A==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/alexandria/-/alexandria-5.3.0.tgz",
+    "variable": true
+  },
+  "vazirmatn": {
+    "name": "@fontsource-variable/vazirmatn",
+    "version": "5.3.0",
+    "integrity": "sha512-ZA68W8JHbMdNzzwjYHUWKB2PH22QpxNEnk0ukcXM+XiqYMV6ZWJZAKuNXcrMR2JjuIAwsfAU3KknCXPI6wXUvw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/vazirmatn/-/vazirmatn-5.3.0.tgz",
+    "variable": true
+  },
+  "mada": {
+    "name": "@fontsource-variable/mada",
+    "version": "5.3.0",
+    "integrity": "sha512-nWIjGUUL/JiEnK80VKk0iz7umgw7Hdfpz0RoCcbOGkTuLuGLmMjs1KgyDRGC3+59Z0ZVlzNzTmm8K10wGK8h9A==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/mada/-/mada-5.3.0.tgz",
+    "variable": true
+  },
+  "harmattan": {
+    "name": "@fontsource/harmattan",
+    "version": "5.3.0",
+    "integrity": "sha512-l6BwKdqTrY4Z0Jfh0Bw8us2jTM83z/w0sz3Iep0XyXrH6jpc9AMUFqvHt46vJNwuaa0pj3jcuZxSDbcDNwv6tg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/harmattan/-/harmattan-5.3.0.tgz",
+    "variable": false
+  },
+  "lateef": {
+    "name": "@fontsource/lateef",
+    "version": "5.3.0",
+    "integrity": "sha512-GdLQqylMupFHukxvMdppJNYeYmg/EwiKNqVbe67N+USixebnRxTUhD5JxRolIjU8aYoL3RhtdOJL58NLaQTsIA==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lateef/-/lateef-5.3.0.tgz",
+    "variable": false
+  },
+  "markazi-text": {
+    "name": "@fontsource-variable/markazi-text",
+    "version": "5.3.0",
+    "integrity": "sha512-Lg63OxmiMdTH/cDgXQ4cn9d5zVsvtf5+aGzHFFdTcDM6qbz0K6Liu/YBeTjFp6nE+5b3ElIaziPSaGXZXyDtJQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/markazi-text/-/markazi-text-5.3.0.tgz",
+    "variable": true
+  },
+  "scheherazade-new": {
+    "name": "@fontsource/scheherazade-new",
+    "version": "5.3.0",
+    "integrity": "sha512-ITPWHoj0LLfikl6X4XS4nEQpP9p6iByRoUypqlAyO4NvgLbYpHTVdo7K199Alc+Uhm3xAnYtXvqRcuVAz2zBBw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/scheherazade-new/-/scheherazade-new-5.3.0.tgz",
+    "variable": false
+  },
+  "noto-nastaliq-urdu": {
+    "name": "@fontsource-variable/noto-nastaliq-urdu",
+    "version": "5.3.0",
+    "integrity": "sha512-VoUH7liMhQncJTBOLUKWtQ2maXp41466eaVheNhnh0Xeckm+VDaIyvtjreC89mH1cTqXWzSzeHnNj6cXyLgn2w==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/noto-nastaliq-urdu/-/noto-nastaliq-urdu-5.3.0.tgz",
+    "variable": true
+  },
+  "lalezar": {
+    "name": "@fontsource/lalezar",
+    "version": "5.3.0",
+    "integrity": "sha512-ptwEfWP7OlucVaRHpuMo6tfvw9xDcBEoaiIvzSDUb7z5pih+DZIRKLarulkJunVR+DnQ5VaJVjuVVOwrqiq7Cw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/lalezar/-/lalezar-5.3.0.tgz",
+    "variable": false
+  },
+  "reem-kufi": {
+    "name": "@fontsource-variable/reem-kufi",
+    "version": "5.3.0",
+    "integrity": "sha512-Q2MbKKWX2JVUIGbs0GTdFp2GTahGmink5mFCo7kKLPYfbY9S8xdvCFC+eMSDI33jj8Cvox5QpWrifTUQol07iw==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/reem-kufi/-/reem-kufi-5.3.0.tgz",
+    "variable": true
+  },
+  "mirza": {
+    "name": "@fontsource/mirza",
+    "version": "5.3.0",
+    "integrity": "sha512-mXKahBIWHDQxYL63z8vBZ6FPdk0uHq9SHglI3nsXOUGOAqznUGLSayvjT1jXooMeI4uncl7xNoQVdy+VQlG5kg==",
+    "tarball": "https://registry.npmjs.org/@fontsource/mirza/-/mirza-5.3.0.tgz",
+    "variable": false
+  },
+  "katibeh": {
+    "name": "@fontsource/katibeh",
+    "version": "5.3.0",
+    "integrity": "sha512-dt0u2FXwpTneCLA52nEGbZUexQIjf/R0fjrH1LGRT38xJAKvYhV2ya3h+12P/A0PbnRcUNDoncVPMIq2i3E6Yw==",
+    "tarball": "https://registry.npmjs.org/@fontsource/katibeh/-/katibeh-5.3.0.tgz",
+    "variable": false
+  },
+  "lemonada": {
+    "name": "@fontsource-variable/lemonada",
+    "version": "5.3.0",
+    "integrity": "sha512-igIIZxq+hVg2+8JZU6TrSBRZvI3i9+qvfbl3iwwPLK0zZ53xft7CzxFTj/gmh3FDnYD+S61FaUa5sPQmz0vwTQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/lemonada/-/lemonada-5.3.0.tgz",
+    "variable": true
+  },
+  "jomhuria": {
+    "name": "@fontsource/jomhuria",
+    "version": "5.3.0",
+    "integrity": "sha512-rm5vhNdUYVCw3CACMJjS41S9zHgO696jogKsO/G9JbnNPup3/NXiMm/mLwmQwW/ymKcsRFHtoJk30wFFWbI+Ww==",
+    "tarball": "https://registry.npmjs.org/@fontsource/jomhuria/-/jomhuria-5.3.0.tgz",
+    "variable": false
+  },
+  "baloo-bhaijaan-2": {
+    "name": "@fontsource-variable/baloo-bhaijaan-2",
+    "version": "5.3.0",
+    "integrity": "sha512-StJtquhPlMmOyv/wUN7lATgXSG56gJfG3YQ5fltULrgydL4DqgW5/3vJX9ArWyanjN/V6ShoGKwjjlP+fSTIOQ==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/baloo-bhaijaan-2/-/baloo-bhaijaan-2-5.3.0.tgz",
+    "variable": true
+  },
+  "kufam": {
+    "name": "@fontsource-variable/kufam",
+    "version": "5.3.0",
+    "integrity": "sha512-N76j7Tt6IJdTFbH9lce9pMWfMrrKUbUfemi4OUfEo1H6BrKe14C3LL8yj1yKp7MMeG2MX7p6NS8eskIbVdYEag==",
+    "tarball": "https://registry.npmjs.org/@fontsource-variable/kufam/-/kufam-5.3.0.tgz",
+    "variable": true
+  }
+}

@@ -1,0 +1,63 @@
+/* Irsal accents and readable orange fills share one semantic palette. */
+:root {
+  --studio-brand: #5266eb;
+  --studio-brand-fill: #5266eb;
+  --studio-brand-foreground: #ffffff;
+  --studio-danger: #ff2c2c;
+  --studio-danger-foreground: #18181b;
+  --danger-soft: color-mix(in srgb, var(--studio-danger) 10%, transparent);
+  --danger-hover: var(--studio-danger);
+  --brand-hover: #4558e0;
+  --studio-brand-text: #4558e0;
+  --studio-danger-text: #bd2028;
+  --studio-control-radius: var(--ds-radius-sm);
+  --studio-menu-radius: var(--ds-radius-md);
+  --studio-font: var(--ds-font);
+  --studio-text: 14px;
+  --studio-text-small: 12px;
+  --studio-title: var(--ds-text-2xl);
+  --studio-control-height: 40px;
+  --studio-motion-fast: var(--ds-dur-2);
+  --studio-motion-normal: var(--ds-dur-3);
+  --studio-ease: var(--ds-ease);
+  --brand-soft: color-mix(in srgb, var(--studio-brand) 8%, transparent);
+  --brand-line: color-mix(in srgb, var(--studio-brand) 24%, transparent);
+  --brand-focus: color-mix(in srgb, var(--studio-brand) 44%, transparent);
+  --brand-glow: color-mix(in srgb, var(--studio-brand) 4%, transparent);
+  --irsal-accent: var(--studio-brand);
+  --irsal-ink: var(--ds-ink);
+  --background: var(--ds-chrome);
+  --foreground: var(--ds-ink);
+  --primary: var(--studio-brand-fill);
+  --primary-foreground: var(--studio-brand-foreground);
+  --secondary: var(--ds-fill-1);
+  --muted: var(--ds-fill-1);
+  --muted-foreground: var(--ds-ink-2);
+  --accent: var(--brand-soft);
+  --border: var(--ds-line);
+  --color-ring: var(--studio-brand);
+  --color-sidebar: var(--ds-chrome);
+  --color-sidebar-foreground: var(--ds-ink-2);
+  --color-sidebar-accent: var(--brand-soft);
+  --color-sidebar-accent-foreground: var(--studio-brand);
+  --color-sidebar-border: var(--ds-line);
+  --color-sidebar-ring: var(--studio-brand);
+  --color-sidebar-primary: var(--studio-brand-fill);
+}
+body {
+  background: var(--background);
+}
+.dark {
+  --studio-brand-text: #9aa7ff;
+  --studio-danger-text: #ff8585;
+}
+/* Public pages and sign-in carry the brand blue; Studio keeps orange until its redesign ships. :root:has() also reaches their portaled dialogs. */
+:root:has(:is(.public-event-page, .payment-return, .irsal-sign-in)) {
+  --studio-brand: #5266eb;
+  --studio-brand-fill: #5266eb;
+  --brand-hover: #4558e0;
+  --studio-brand-text: #4558e0;
+}
+:root.dark:has(.irsal-sign-in) {
+  --studio-brand-text: #9aa7ff;
+}

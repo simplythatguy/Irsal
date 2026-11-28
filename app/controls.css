@@ -1,0 +1,1010 @@
+/* Shared controls. Components own roles; these rules bridge retained native controls. */
+:root [data-slot='button'] {
+  font-family: var(--studio-font);
+  font-size: var(--studio-text);
+  font-weight: 500;
+  line-height: 20px;
+}
+:root [data-slot='button'][data-size='xs'] {
+  font-size: var(--studio-text-small);
+}
+:root [data-slot='tabs-trigger'] {
+  font-size: var(--studio-text);
+  line-height: 20px;
+  min-height: 40px;
+  border-radius: var(--studio-control-radius);
+}
+:root :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+  border-radius: 16px;
+  min-width: 0;
+}
+:root
+  :is(
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'],
+    [data-slot='popover-content'],
+    [data-slot='select-content'],
+    [data-slot='sheet-content'],
+    [data-slot='dropdown-menu-content'],
+    [data-slot='dropdown-menu-sub-content']
+  ) {
+  overscroll-behavior: contain;
+}
+:root :is([data-slot='dialog-title'], [data-slot='alert-dialog-title']) {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.015em;
+}
+:root [data-slot='button'][data-variant='default'] {
+  color: var(--primary-foreground);
+  background: var(--studio-brand-fill);
+}
+:root [data-slot='button'][data-variant='default']:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+:root [data-slot='button'][data-variant='outline'] {
+  color: var(--foreground);
+  border-color: var(--studio-hairline, var(--border));
+  background: var(--background);
+}
+:root
+  [data-slot='button'][data-variant='outline']:is(
+    :hover,
+    [aria-pressed='true']
+  ):not(:disabled) {
+  background: var(--muted);
+}
+:root [data-slot='button'][data-variant='destructive'],
+:root [data-slot='button'][data-variant='destructive']:hover:not(:disabled) {
+  color: var(--studio-danger-foreground);
+  background: var(--studio-danger);
+  border-color: transparent;
+}
+:root [data-slot='button'][data-variant='link'] {
+  color: var(--studio-brand-text);
+}
+:root [data-slot='input'],
+:root [data-slot='textarea'],
+:root [data-slot='select-trigger'] {
+  border-radius: var(--studio-control-radius);
+}
+:root [data-slot='button']:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 2px;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root button[data-size] {
+    min-height: 44px;
+  }
+  :root [data-slot='tabs-trigger'] {
+    min-height: 44px;
+  }
+  :root button[data-size^='icon'] {
+    min-width: 44px;
+  }
+  :root
+    :is(
+      [data-slot='input'],
+      [data-slot='textarea'],
+      [data-slot='select-trigger']
+    ) {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root [data-slot='button'] {
+    transition: none;
+  }
+}
+[data-reduce-motion='true']
+  :is(
+    [data-slot='button'],
+    [data-slot='tabs-trigger'],
+    [data-slot='input'],
+    [data-slot='textarea']
+  ) {
+  transition: none;
+}
+/* Shared control geometry: rounded text actions and fields, circular icon actions. Hover, focus and open states retain their shape. */
+:root [data-slot='button'],
+:root .zen-shell [data-slot='button'],
+:root
+  :is(
+    .design-stage-switch,
+    .campaign-filter-tabs,
+    .export-type-switch,
+    .canvas-side-actions,
+    .board-controls,
+    .board-mobile-navigation,
+    .image-chat-comment-strip,
+    .image-chat-attachments,
+    .queued-image-comment,
+    .image-comment-editor,
+    .social-media-kind,
+    .social-schedule-mode,
+    .social-activity-filters,
+    .feature-example-tabs,
+    .feature-example-formats,
+    .landing-gallery-controls,
+    .landing-dialog-heading
+  )
+  > button,
+:root
+  :is(
+    .social-icon-button,
+    .social-text-button,
+    .social-account-chip,
+    .nav-campaign-selector,
+    .social-error > button,
+    .nav-shortcuts-empty button,
+    .export-select-all,
+    .library-back,
+    .image-chat-send,
+    .image-chat-add,
+    .image-chat-expand,
+    .image-chat-dismiss,
+    .nav-rail-action,
+    .canvas-confirm-delete,
+    .custom-size-link,
+    .irsal-google-sign-in,
+    .irsal-sign-in-submit,
+    .irsal-sign-in-back,
+    .profile-sign-out,
+    .landing-feature-arrow,
+    .landing-nav-cta,
+    .landing-contact-submit
+  ) {
+  border-radius: var(--studio-control-radius);
+}
+
+/* The lasso comment composer is a text action surface too. */
+:root .image-comment-editor {
+  border-radius: 16px;
+}
+
+/* Menus do not change the shape of the control that opens them. */
+:root [data-slot='button'][aria-haspopup],
+:root .zen-shell button[aria-haspopup],
+:root [data-slot='select-trigger'],
+:root [role='combobox'] {
+  border-radius: var(--studio-control-radius);
+}
+
+/* Opening a menu does not change an icon button's circular hover surface. Icon links drawn as
+   buttons, such as a tool screen's Back, take the same circle. */
+:root button[data-size^='icon'],
+:root a[data-slot='button'][data-size^='icon'],
+:root .zen-shell button[data-size^='icon'],
+:root
+  :is(
+    .workspace-more,
+    .nav-rail-action,
+    .nav-profile-trigger,
+    .nav-footer-action,
+    .image-chat-add,
+    .image-chat-expand,
+    .social-icon-button,
+    [data-slot='dialog-close'],
+    [data-slot='sheet-close']
+  ),
+:root .zen-shell button:is(.workspace-more, .nav-rail-action, .image-chat-add),
+:root .zen-shell .canvas-side-actions > button:not(.canvas-format-trigger) {
+  border-radius: 50%;
+}
+
+/* Studio dropdown surfaces and their rows share one clean contour. */
+:root
+  :is(
+    .studio-menu,
+    .studio-select-menu,
+    .studio-choice-menu,
+    [data-slot='dropdown-menu-content'],
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-sub-content']
+  ) {
+  --studio-menu-radius: 14px;
+  border-radius: var(--studio-menu-radius);
+}
+:root
+  :is(
+    .studio-menu,
+    .studio-select-menu,
+    .studio-choice-menu,
+    [data-slot='dropdown-menu-content'],
+    [data-slot='select-content'],
+    [data-slot='dropdown-menu-sub-content']
+  )
+  :is(
+    [role^='menuitem'],
+    [role='option'],
+    [data-slot^='dropdown-menu-item'],
+    [data-slot='dropdown-menu-sub-trigger'],
+    [data-slot='select-item']
+  ) {
+  border-radius: var(--studio-menu-radius);
+}
+:root .studio-menu [role^='menuitem'],
+:root .studio-select-menu [role='option'] {
+  min-height: 40px;
+  padding-inline: 14px;
+}
+:root .studio-menu [role='menuitemradio'],
+:root .studio-menu [role='menuitemcheckbox'] {
+  padding-right: 32px;
+}
+/* Keep grouped menu rows inset by the same amount on every edge.  The
+   project picker adds a padded radio group inside the already padded menu,
+   which otherwise doubles only the top and bottom whitespace. */
+:root .studio-menu > [data-slot='dropdown-menu-radio-group'],
+:root .studio-menu > [data-slot='dropdown-menu-group'] {
+  padding-block: 0;
+}
+:root .image-comment-editor button,
+:root .queued-image-comment button,
+:root .image-chat-comment-strip button:last-child {
+  border-radius: 50%;
+}
+:root .campaign-color button:hover,
+:root .campaign-logos button:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+/* Utility actions are quiet until hovered, with a visible keyboard target. */
+:root
+  :is(
+    .social-icon-button,
+    .social-text-button,
+    .studio-date-trigger,
+    .nav-campaign-selector,
+    .image-chat-add,
+    .image-chat-expand
+  ):focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 3px;
+}
+:root :is(.social-error, .nav-shortcuts-empty) > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  background: var(--secondary);
+  color: var(--foreground);
+  text-decoration: none;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  :root .studio-menu [role^='menuitem'],
+  :root .studio-select-menu [role='option'] {
+    min-height: 44px;
+  }
+}
+
+:root input[type='search'] {
+  border-radius: var(--studio-control-radius);
+}
+.editable-title {
+  min-width: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: text;
+  text-align: left;
+}
+.editable-title:focus-visible {
+  outline: 0;
+  background: #f5f3f1;
+  box-shadow: inset 0 0 0 1px #d9d4cf;
+}
+.editable-title strong {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: inherit;
+}
+.editable-title-measure {
+  visibility: hidden;
+}
+:root .editable-title .editable-title-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  outline: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  caret-color: currentColor;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+
+.campaign-required {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.campaign-required[data-welcome] {
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--background);
+}
+.campaign-required h1 {
+  max-width: 720px;
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.campaign-required p {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.campaign-welcome-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(440px, 100%);
+}
+.campaign-welcome-content h1 {
+  font-size: var(--studio-title);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+:root .campaign-welcome-create {
+  height: 44px;
+  gap: 10px;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .campaign-welcome-content {
+    width: min(340px, 100%);
+    gap: 24px;
+  }
+}
+@media (max-height: 560px) {
+  .campaign-welcome-content {
+    gap: 16px;
+  }
+  .campaign-welcome-content h1 {
+    font-size: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .zen-design[data-empty] {
+    padding-top: 32px;
+    padding-bottom: calc(var(--composer-height) + 32px);
+  }
+}
+
+/* Text actions keep enough horizontal breathing room at every shared size. */
+:root [data-slot='button'][data-size='xs'] {
+  padding-inline: 10px;
+}
+:root [data-slot='button'][data-size='sm'] {
+  padding-inline: 12px;
+}
+:root [data-slot='button'][data-size='default'] {
+  padding-inline: 16px;
+}
+:root [data-slot='button'][data-size='lg'] {
+  padding-inline: 20px;
+}
+:root .social-delivery-actions [data-slot='button']:not([data-size^='icon']) {
+  min-height: 36px;
+  height: auto;
+  padding: 8px 20px;
+}
+
+/* Tool groups use the same capsule outline as actions, with room at each end. */
+:root
+  :is(
+    .board-pagination,
+    .board-navigation,
+    .board-topbar .canvas-side-actions,
+    .zen-canvas-actions
+  ) {
+  border-radius: 999px;
+  padding-inline: 6px;
+}
+:root :is(.board-pagination, .board-navigation) button {
+  border-radius: 999px;
+}
+:root .image-chat-composer {
+  border-radius: 16px;
+}
+@media (max-width: 767px) {
+  :root .image-chat-composer {
+    border-radius: 16px;
+  }
+  :root :is(.board-pagination, .board-topbar .canvas-side-actions) {
+    padding-inline: 3px;
+  }
+}
+
+/* Platform tabs reveal a small, visual catalog of composition sizes. */
+.canvas-ratio-popover.canvas-social-formats {
+  --canvas-format-radius: 14px;
+  width: 368px;
+  max-width: calc(100vw - 24px);
+  max-height: min(
+    var(--available-height, 100dvh),
+    calc(var(--studio-viewport-height, 100dvh) - 24px)
+  );
+  overflow-y: auto;
+  padding: 18px;
+  border-radius: var(--canvas-format-radius);
+}
+.canvas-format-tabs {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 14px 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.canvas-format-tabs button {
+  flex: 1 0 40px;
+  min-width: 40px;
+  display: grid;
+  place-items: center;
+  height: 36px;
+  padding: 0;
+  color: var(--foreground);
+  border-radius: 999px;
+  background: transparent;
+}
+.canvas-format-tabs button[aria-selected='true'] {
+  background: var(--muted);
+}
+.canvas-format-tabs [data-platform='instagram'] svg {
+  width: 21px;
+  height: 21px;
+}
+.canvas-format-tabs [data-platform='facebook'] svg {
+  width: 20px;
+  height: 20px;
+}
+.canvas-format-tabs [data-platform='linkedin'] svg {
+  width: 18px;
+  height: 18px;
+}
+.canvas-format-tabs [data-platform='x'] svg {
+  width: 20px;
+  height: 20px;
+}
+.canvas-format-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+:root .canvas-ratio-popover .canvas-format-presets > [data-slot='button'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: auto;
+  min-height: 88px;
+  padding: 12px 10px;
+  text-align: left;
+  border: 1px solid transparent;
+  color: var(--foreground);
+}
+:root .canvas-ratio-popover .canvas-format-presets > button,
+:root .canvas-social-formats .custom-size-link {
+  border-radius: var(--canvas-format-radius);
+}
+.canvas-format-presets > button:hover:not(:disabled) {
+  background: var(--secondary);
+}
+.canvas-format-presets > button[aria-pressed='true'] {
+  background: var(--secondary);
+  border-color: var(--border);
+}
+.canvas-format-presets > button > svg {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--muted-foreground);
+}
+.canvas-format-shape {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 36px;
+}
+.canvas-format-shape i {
+  border: 1px solid #9b938b;
+  border-radius: 3px;
+  background: #ffffff88;
+}
+.canvas-format-description {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  white-space: normal;
+}
+.canvas-format-description strong {
+  font-size: var(--studio-text);
+  font-weight: 550;
+}
+.canvas-format-description > span {
+  font-size: var(--studio-text);
+  line-height: 1.25;
+}
+.canvas-format-description small {
+  font-size: var(--studio-text-small);
+  color: var(--muted-foreground);
+}
+.canvas-social-formats .custom-size-link {
+  padding: 10px 14px;
+  margin-top: 10px;
+  border: 0;
+  background: var(--secondary);
+}
+.canvas-format-tabs button:focus-visible,
+.canvas-format-presets button:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .canvas-format-tabs button {
+    height: 44px;
+  }
+}
+@media (max-width: 1023px) {
+  :root .zen-page-scroll [data-slot='button'][data-size^='icon'],
+  :root .zen-page-scroll .social-icon-button {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}
+:root [data-slot='select-trigger'].studio-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  height: auto;
+  padding: 9px 14px;
+  border-radius: var(--studio-control-radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--studio-text);
+  box-shadow: none;
+  max-width: 100%;
+}
+.studio-choice [data-slot='select-value'] {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-choice-menu {
+  padding: 5px;
+  min-width: max(180px, var(--anchor-width));
+  max-width: min(380px, calc(100vw - 24px));
+  max-height: min(360px, var(--available-height));
+  border-radius: var(--studio-menu-radius);
+}
+.studio-choice-menu [data-slot='select-item'] {
+  padding: 10px 32px 10px 14px;
+  font-size: var(--studio-text);
+  min-height: 40px;
+  border-radius: 14px;
+}
+.studio-choice-menu [data-slot='select-item'] > :first-child {
+  min-width: 0;
+  flex-shrink: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.studio-choice-menu [data-highlighted] {
+  background: var(--secondary);
+}
+.studio-choice-menu [data-slot='select-label'] {
+  padding: 8px 10px 5px;
+  font-size: var(--studio-text-small);
+  color: var(--muted-foreground);
+}
+@media (max-width: 1023px) {
+  :root [data-slot='select-trigger'].studio-choice,
+  .studio-choice-menu [data-slot='select-item'] {
+    min-height: 44px;
+  }
+}
+.studio-date-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--studio-control-radius);
+  /* Like the other fields, the date field shows the surface it sits on. */
+  background: transparent;
+  font-size: var(--studio-text);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.studio-date-trigger[data-invalid] {
+  border-color: var(--studio-danger);
+}
+.studio-date-trigger > svg {
+  color: var(--muted-foreground);
+}
+.studio-date-popup {
+  width: auto;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border-radius: 14px;
+}
+.studio-date-popup > * {
+  flex-shrink: 0;
+}
+.studio-date-popup .rdp-root {
+  --cell-size: clamp(32px, calc((100vw - 70px) / 7), 40px);
+  --cell-radius: 999px;
+}
+:root .studio-date-popup [data-day] {
+  padding: 0;
+  border-radius: 8px;
+}
+.studio-date-popup [data-selected-single='true'] {
+  background: var(--muted);
+  color: var(--foreground);
+}
+/* DateField (17 October): field-shaped trigger, type-in box, calendar and a
+   one-click quarter-hour list. Neutral selection; orange only for focus. */
+.studio-date-field {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+.studio-date-field > .studio-date-trigger {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.studio-date-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio-date-trigger[data-empty] > span {
+  color: var(--muted-foreground);
+}
+.studio-date-trigger:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .studio-date-trigger:not(:disabled):hover {
+    background: var(--muted);
+  }
+}
+.studio-date-popup {
+  gap: 10px;
+}
+.studio-date-type {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.studio-date-type input {
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--studio-control-radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--studio-text);
+}
+.studio-date-type input[aria-invalid] {
+  border-color: var(--studio-danger);
+}
+.studio-date-error {
+  grid-column: 1 / -1;
+  color: var(--studio-danger-text);
+  font-size: var(--studio-text-small);
+}
+.studio-date-body {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+.studio-date-calendar {
+  display: grid;
+  gap: 6px;
+}
+.studio-date-shortcuts {
+  display: flex;
+  gap: 6px;
+}
+.studio-date-shortcuts button,
+.studio-time-list button {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--studio-text);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.studio-date-shortcuts button {
+  border: 1px solid var(--border);
+}
+.studio-date-shortcuts button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+:is(.studio-date-shortcuts, .studio-time-list) button[aria-pressed='true'] {
+  background: var(--muted);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  :is(.studio-date-shortcuts, .studio-time-list)
+    button:not(:disabled):hover {
+    background: var(--muted);
+  }
+}
+:is(.studio-date-shortcuts, .studio-time-list, .studio-date-type)
+  :is(button, input):focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 1px;
+}
+.studio-time-list {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 112px;
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: 4px;
+  scrollbar-width: thin;
+}
+.studio-time-list button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.studio-date-popup[data-mode='datetime'] .studio-time-list {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 12px;
+}
+.studio-date-popup[data-mode='time'] .studio-time-list {
+  width: 100%;
+  max-height: 260px;
+}
+.studio-date-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .studio-date-body {
+    flex-direction: column;
+  }
+  .studio-date-popup[data-mode='datetime'] .studio-time-list {
+    width: 100%;
+    max-height: 176px;
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+    padding: 8px 0 0;
+  }
+  .studio-date-shortcuts button,
+  .studio-time-list button,
+  .studio-date-type input {
+    min-height: 44px;
+  }
+}
+@media (max-width: 1023px) {
+  .studio-date-trigger {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .studio-date-popup {
+    max-width: calc(100vw - 8px);
+    padding: 8px 2px;
+  }
+  .studio-date-popup .rdp-root {
+    padding: 0;
+  }
+}
+
+/* Event product system (October 2026): compact text actions and fields use the
+   same rounded rectangle. Standalone icon utilities retain circular targets. */
+:root {
+  --studio-control-radius: 10px;
+}
+:root .event-shell [data-slot='button']:not([data-size^='icon']),
+:root
+  [data-slot='dialog-content']
+  [data-slot='button']:not([data-size^='icon']),
+:root
+  [data-slot='alert-dialog-content']
+  [data-slot='button']:not([data-size^='icon']),
+:root .event-shell :is([data-slot='input'], [data-slot='select-trigger']),
+:root
+  [data-slot='dialog-content']
+  :is([data-slot='input'], [data-slot='select-trigger']) {
+  border-radius: var(--studio-control-radius);
+}
+
+.studio-date-popup .rdp-weekday {
+  font-size: var(--studio-text-small);
+}
+.studio-date-popup [data-day] {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .canvas-format-tabs button {
+    min-width: 44px;
+  }
+}
+
+.canvas-ratio-popover [data-slot='popover-title'] {
+  font-size: 16px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .studio-date-popup :is(.rdp-button_previous, .rdp-button_next) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  :root .social-delivery-actions [data-slot='button']:not([data-size^='icon']),
+  :root .inbox-filters :is(input, select),
+  :root .audience-page select,
+  :root .event-currency-select,
+  :root .event-search-field {
+    min-height: 44px;
+  }
+  .social-check,
+  .share-check {
+    min-height: 44px;
+    align-items: center;
+  }
+  .social-check input {
+    margin-top: 0;
+  }
+  .carousel-poster-list label {
+    display: flex;
+    min-height: 44px;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* The one search field (SearchField): the shared input, its glyph inside the start. */
+.ds-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.ds-search > svg {
+  position: absolute;
+  left: var(--ds-space-3);
+  color: var(--ds-ink-3);
+  pointer-events: none;
+}
+:root .ds-search > [data-slot='input'] {
+  padding-left: calc(var(--ds-space-3) + 16px + var(--ds-space-2));
+}
+.ds-search > [data-slot='input']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .ds-search > [data-slot='input'] {
+    height: 44px;
+  }
+}
+
+/* The public link: one field with Copy inside its end. It spans its group, so the field and
+   the buttons under it share one width and one set of edges; Copy is concentric with it. */
+.ds-link-field {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 4px 0 var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-align: start;
+}
+.ds-link-field-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-link-field-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--ds-space-1);
+  height: 32px;
+  padding: 0 var(--ds-space-2);
+  border: 0;
+  border-radius: var(--ds-radius-xs);
+  background: transparent;
+  color: var(--ds-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ds-link-field-copy:hover {
+  background: var(--ds-fill-2);
+}
+.ds-link-field-copy:focus-visible {
+  outline: 2px solid var(--studio-brand);
+  outline-offset: -2px;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .ds-link-field {
+    height: 44px;
+  }
+  .ds-link-field-copy {
+    height: 36px;
+  }
+}

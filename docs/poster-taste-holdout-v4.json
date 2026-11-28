@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "purpose": "Fresh finite confirmation set for poster-direction-v4, frozen before its outputs. Earlier qualification and v3 holdout cases are now regression cases. All events are fictional.",
+  "releaseGate": {
+    "minimumCandidateImages": 30,
+    "minimumCraftPassRate": 0.9,
+    "craftPassDefinition": "Mean of seven 1–5 craft scores >=3.5; every dimension >=3; style adherence yes; no critical defect or missing/incorrect/unreadable required wording.",
+    "minimumReferenceComparableRate": 0.8,
+    "minimumBaselineWinOrTieRate": 0.75,
+    "maximumCriticalFactFailures": 0,
+    "humanAcceptance": "Not established by model critics; report separately."
+  },
+  "cases": [
+    {
+      "id": "second-cup",
+      "slice": "illustrated-social",
+      "partition": "test",
+      "brief": "Create an illustrated poster for a relaxed neighborhood coffee gathering. Distinctive expressive typography, a warm drawing style and a thoughtful image/type relationship. Use only: SECOND CUP / A morning worth sharing / Saturday 19 December / 10 AM–1 PM / Corner House / Everyone welcome",
+      "requiredText": [
+        "SECOND CUP",
+        "A morning worth sharing",
+        "Saturday 19 December",
+        "10 AM–1 PM",
+        "Corner House",
+        "Everyone welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "arabic-book-evening",
+      "slice": "arabic-type",
+      "partition": "test",
+      "brief": "صمم ملصقاً تحريرياً مميزاً للقاء قراءة، بخط عربي واضح وكبير وفكرة بصرية أصلية مرتبطة بالكتب. أرضية فاتحة ولون بارز واحد، دون صور أشخاص. استخدم هذه الكلمات فقط: صفحات تجمعنا / لقاء مفتوح للقراءة / الخميس ١٧ ديسمبر / ٧ مساءً / مكتبة الورق / أهلاً بالجميع",
+      "requiredText": [
+        "صفحات تجمعنا",
+        "لقاء مفتوح للقراءة",
+        "الخميس ١٧ ديسمبر",
+        "٧ مساءً",
+        "مكتبة الورق",
+        "أهلاً بالجميع"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "places-for-people",
+      "slice": "architecture-dense",
+      "partition": "test",
+      "brief": "An architectural editorial poster for an urban design forum. Confident forest-green and cream palette, purposeful architectural imagery, a strong headline and well organized dense details. Use exactly: PLACES FOR PEOPLE / A forum on shared space / 18 December 2026 / 10 AM–4 PM / Civic Studio / Talks · Walks · Workshops / Register at places.example",
+      "requiredText": [
+        "PLACES FOR PEOPLE",
+        "A forum on shared space",
+        "18 December 2026",
+        "10 AM–4 PM",
+        "Civic Studio",
+        "Talks · Walks · Workshops",
+        "Register at places.example"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "out-together",
+      "slice": "photographic-youth",
+      "partition": "test",
+      "brief": "Create an energetic photographic poster for a winter youth outing, with a candid sense of shared activity, a decisive image crop and bold distinctive typography. Keep all information readable. Only these words: OUT TOGETHER / Fresh air, good company / Sunday 20 December / 9 AM–Noon / Cedar Trail Gate / Ages 16–24 / Wear walking shoes",
+      "requiredText": [
+        "OUT TOGETHER",
+        "Fresh air, good company",
+        "Sunday 20 December",
+        "9 AM–Noon",
+        "Cedar Trail Gate",
+        "Ages 16–24",
+        "Wear walking shoes"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "blue-hour-jazz",
+      "slice": "graphic-music",
+      "partition": "test",
+      "brief": "Design a graphic jazz poster with a striking relationship between typography and an original instrument illustration. Limited ink palette, confident composition and a tactile screen-print character. Use only: BLUE HOUR / Live jazz, late into the evening / Friday 18 December / Doors 8 PM / The Listening Room / Tickets $16",
+      "requiredText": [
+        "BLUE HOUR",
+        "Live jazz, late into the evening",
+        "Friday 18 December",
+        "Doors 8 PM",
+        "The Listening Room",
+        "Tickets $16"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "handmade-here",
+      "slice": "illustrated-market",
+      "partition": "test",
+      "brief": "An expressive illustrated makers-market poster with warm human character, crafted lettering and abundant but organized detail. Use only: HANDMADE HERE / Meet your local makers / 19–20 December / 11 AM–5 PM / Foundry Courtyard / Art · Ceramics · Food / Free entry",
+      "requiredText": [
+        "HANDMADE HERE",
+        "Meet your local makers",
+        "19–20 December",
+        "11 AM–5 PM",
+        "Foundry Courtyard",
+        "Art · Ceramics · Food",
+        "Free entry"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "small-ideas",
+      "slice": "flat-tech",
+      "partition": "test",
+      "brief": "Create a flat electric-blue and lime graphic poster for a community coding weekend. Characterful pixel typography and a clever single visual idea. No photography or shaded 3D. Use exactly: SMALL IDEAS / Build something useful / 19–20 December / 24 hours / Workshop One / Teams of 2–5 / Beginners welcome",
+      "requiredText": [
+        "SMALL IDEAS",
+        "Build something useful",
+        "19–20 December",
+        "24 hours",
+        "Workshop One",
+        "Teams of 2–5",
+        "Beginners welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "arabic-cultural-evening",
+      "slice": "arabic-illustration",
+      "partition": "test",
+      "brief": "ملصق ثقافي جذاب بألوان محدودة ورسوم تعبيرية مبتكرة لأمسية حكايات. الخط العربي واضح وله شخصية، والتفاصيل سهلة القراءة. استخدم هذه الكلمات فقط: حكايات من المدينة / أمسية قصص ومشاركة / الجمعة ١٨ ديسمبر / الساعة ٨ مساءً / بيت الحكاية / الدخول مجاني",
+      "requiredText": [
+        "حكايات من المدينة",
+        "أمسية قصص ومشاركة",
+        "الجمعة ١٨ ديسمبر",
+        "الساعة ٨ مساءً",
+        "بيت الحكاية",
+        "الدخول مجاني"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "a-place-to-stay",
+      "slice": "minimal-property",
+      "partition": "test",
+      "brief": "Create a restrained, premium real-estate open-house poster. Airy architectural photography, quiet expressive typography and a disciplined editorial composition. Use only: A PLACE TO STAY / Discover a different pace / Sunday 20 December / 1–4 PM / 18 Olive Lane / Come and explore",
+      "requiredText": [
+        "A PLACE TO STAY",
+        "Discover a different pace",
+        "Sunday 20 December",
+        "1–4 PM",
+        "18 Olive Lane",
+        "Come and explore"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "one-more-round",
+      "slice": "retro-games",
+      "partition": "test",
+      "brief": "A retro illustrated game-night poster with an inviting visual story, bold characterful lettering and tactile printed colors. Use exactly: ONE MORE ROUND / An evening of friendly games / Saturday 19 December / 5–9 PM / Cedar Hall / Chess · Cards · Board games / All levels welcome",
+      "requiredText": [
+        "ONE MORE ROUND",
+        "An evening of friendly games",
+        "Saturday 19 December",
+        "5–9 PM",
+        "Cedar Hall",
+        "Chess · Cards · Board games",
+        "All levels welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "make-a-mark",
+      "slice": "tactile-collage",
+      "partition": "test",
+      "brief": "Create a visually inventive screen-printing workshop poster using bold type, tactile ink marks and a coherent paper-collage composition. Use only: MAKE A MARK / A screen-printing workshop / Saturday 19 December / 10 AM–1 PM / Ink House / Materials included / Book at inkhouse.example",
+      "requiredText": [
+        "MAKE A MARK",
+        "A screen-printing workshop",
+        "Saturday 19 December",
+        "10 AM–1 PM",
+        "Ink House",
+        "Materials included",
+        "Book at inkhouse.example"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "last-light",
+      "slice": "cinematic-film",
+      "partition": "test",
+      "brief": "An atmospheric photographic poster for a short-film night. A meaningful cinematic image, quiet but distinctive typography, deep evening colors and comfortably readable event facts. Use only: LAST LIGHT / Short films, lasting stories / 18 December / 7:30 PM / The Screen Room / Five films. One evening.",
+      "requiredText": [
+        "LAST LIGHT",
+        "Short films, lasting stories",
+        "18 December",
+        "7:30 PM",
+        "The Screen Room",
+        "Five films. One evening."
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "neighbors-table",
+      "slice": "bilingual-community",
+      "partition": "test",
+      "brief": "Create a warm illustrated neighborhood lunch poster with integrated Arabic and English typography. Give both languages equal care and depict a sense of welcome. Use only: سفرة الجيران / THE NEIGHBOURS' TABLE / السبت ١٩ ديسمبر / Saturday 19 December / Noon–3 PM / ساحة الحي / Neighbourhood Square / الجميع مرحب بهم / Everyone welcome",
+      "requiredText": [
+        "سفرة الجيران",
+        "THE NEIGHBOURS' TABLE",
+        "السبت ١٩ ديسمبر",
+        "Saturday 19 December",
+        "Noon–3 PM",
+        "ساحة الحي",
+        "Neighbourhood Square",
+        "الجميع مرحب بهم",
+        "Everyone welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "new-perspectives",
+      "slice": "wide-editorial",
+      "partition": "test",
+      "brief": "Design a wide landscape poster for a creative conversation. A confident Swiss editorial composition, large typography and one original visual metaphor for changing perspective. Use only: NEW PERSPECTIVES / A conversation about creative work / 17 December / 6 PM / East Gallery / With Amina Noor and Daniel Lee / Free admission",
+      "requiredText": [
+        "NEW PERSPECTIVES",
+        "A conversation about creative work",
+        "17 December",
+        "6 PM",
+        "East Gallery",
+        "With Amina Noor and Daniel Lee",
+        "Free admission"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "long-evening",
+      "slice": "story-food",
+      "partition": "test",
+      "brief": "Create a tall story-format illustrated poster for a festive shared dinner, with expressive lettering, a rich coherent table scene and easy-to-read practical details. Use only: THE LONG EVENING / Food, music and company / 20 December / 6–10 PM / Mill House Kitchen / Local food · Live music · Shared stories",
+      "requiredText": [
+        "THE LONG EVENING",
+        "Food, music and company",
+        "20 December",
+        "6–10 PM",
+        "Mill House Kitchen",
+        "Local food · Live music · Shared stories"
+      ],
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}

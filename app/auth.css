@@ -1,0 +1,196 @@
+.irsal-sign-in {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--ds-space-8) var(--ds-space-5);
+  background: var(--ds-chrome);
+  color: var(--ds-ink);
+  font-family: var(--ds-font);
+}
+.irsal-sign-in-content {
+  width: min(100%, 360px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: ds-rise var(--ds-dur-4) var(--ds-ease-out) both;
+}
+.auth-notifications {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.irsal-sign-in-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto var(--ds-space-10);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink);
+  font-size: 36px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+.irsal-sign-in-brand img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.irsal-sign-in-wordmark > span {
+  color: var(--studio-brand);
+}
+.irsal-sign-in-title {
+  margin: 0 0 var(--ds-space-8);
+  color: var(--ds-ink);
+  text-align: center;
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+.irsal-sign-in form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+.irsal-google-sign-in,
+.irsal-sign-in-submit,
+.irsal-sign-in-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  min-height: 44px;
+  padding: 0 var(--ds-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    border-color var(--ds-dur-2) var(--ds-ease),
+    scale var(--ds-dur-1) var(--ds-ease);
+}
+.irsal-sign-in :is(.irsal-google-sign-in, .irsal-sign-in-submit):not(:disabled):active {
+  scale: 0.98;
+}
+.irsal-google-sign-in {
+  border-color: var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  box-shadow: var(--ds-elev-1);
+}
+.irsal-google-sign-in:hover:not(:disabled) {
+  background: var(--ds-raised);
+  border-color: var(--ds-ink-3);
+}
+.irsal-sign-in-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  margin: var(--ds-space-3) 0;
+}
+.irsal-sign-in-divider::before,
+.irsal-sign-in-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ds-line);
+}
+.irsal-sign-in input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  caret-color: var(--studio-brand);
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow var(--ds-dur-2) var(--ds-ease);
+}
+.irsal-sign-in input:focus-visible {
+  outline: none;
+  border-color: var(--ds-line-strong);
+  box-shadow: 0 0 0 2px var(--brand-focus);
+}
+.irsal-sign-in input::placeholder {
+  color: var(--ds-ink-2);
+}
+.irsal-sign-in input.irsal-sign-in-code {
+  height: 56px;
+  text-align: center;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4em;
+  padding-left: calc(20px + 0.4em);
+}
+.irsal-sign-in-submit {
+  background: var(--studio-brand-fill);
+  color: var(--studio-brand-foreground);
+}
+.irsal-sign-in input[type='email'] + .irsal-sign-in-submit {
+  margin-top: var(--ds-space-2);
+}
+.irsal-sign-in-submit:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.irsal-sign-in button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.irsal-sign-in :is(button, a):focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.irsal-sign-in .irsal-sign-in-submit:focus-visible {
+  outline-color: var(--ds-focus-on-brand);
+}
+.irsal-sign-in-hint {
+  margin: calc(-1 * var(--ds-space-4)) 0 var(--ds-space-4);
+  color: var(--ds-ink-2);
+  text-align: center;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  overflow-wrap: anywhere;
+}
+.irsal-sign-in-back {
+  min-height: 40px;
+  background: transparent;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+.irsal-sign-in-back:hover:not(:disabled) {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink);
+}
+.irsal-sign-in [data-sonner-toast][data-type='error'] {
+  background: var(--studio-danger) !important;
+  border-color: var(--studio-danger) !important;
+  color: var(--studio-danger-foreground) !important;
+}
+@media (max-width: 480px) {
+  .irsal-sign-in-title {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .irsal-sign-in :is(button, input) {
+    transition: none;
+  }
+  .irsal-sign-in-content {
+    animation: none;
+  }
+}
+

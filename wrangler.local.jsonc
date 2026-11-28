@@ -1,0 +1,38 @@
+// Vite's local R2 binding lives in vite.config.ts. PostgreSQL uses DATABASE_URL.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "irsal-studio-local",
+  "compatibility_date": "2026-05-15",
+  "vars": {
+    "IMAGE_PROVIDER": "runware",
+    "RUNWARE_IMAGE_MODEL": "openai:gpt-image@2.5-sunburst",
+    "RUNWARE_IMAGE_EDIT_MODEL": "openai:gpt-image@2.5-sunburst",
+    "POSTER_TASTE_RELEASE": "event-posters-20260923",
+    "POSTER_TASTE_DIRECTION_MODEL": "gpt-6-astra",
+    "POSTER_PROMPT_MODEL": "gpt-6-astra",
+    "POSTER_PROMPT_SERVICE_TIER": "fast",
+    "OPENAI_SERVICE_TIER": "fast",
+    "STUDIO_AGENT_SERVICE_TIER": "fast",
+  },
+  "queues": {
+    "producers": [
+      {
+        "binding": "GENERATION_QUEUE",
+        "queue": "irsal-generation-local",
+      },
+      { "binding": "PUBLISH_QUEUE", "queue": "irsal-publishing-local" },
+    ],
+    "consumers": [
+      {
+        "queue": "irsal-publishing-local",
+        "max_batch_size": 5,
+        "max_batch_timeout": 1,
+      },
+      {
+        "queue": "irsal-generation-local",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+      },
+    ],
+  },
+}

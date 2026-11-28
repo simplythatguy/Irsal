@@ -1,0 +1,259 @@
+/* The event's moment on the host event page: up to four live rows, then Manage. */
+/* One rhythm: 12px from a title to its rows, 48px between groups and sections. */
+.ep-stage {
+  margin-top: var(--ds-space-12);
+}
+.ep-stage-group + .ep-stage-group {
+  margin-top: var(--ds-space-12);
+}
+.ep-stage-group {
+  display: grid;
+  gap: var(--ds-space-3);
+}
+.ep-stage-group > .ds-track {
+  margin-bottom: var(--ds-space-1);
+}
+.ep-stage-group > h2 {
+  margin: 0;
+  color: var(--ep-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+  line-height: var(--ds-leading-md);
+  letter-spacing: var(--ds-track-md);
+}
+/* Rows share the v2 value-row shape with Manage; the fill bleeds past the text edge. */
+.ep-stage-rows {
+  margin: 0 calc(-1 * var(--ds-space-3));
+  padding: 0;
+  list-style: none;
+}
+.ep-stage-rows > li {
+  position: relative;
+  animation: ds-rise var(--ds-dur-3) var(--ds-ease-out) both;
+}
+.ep-stage-rows > li + li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--ds-space-3);
+  /* Inset to the text, past the 20px mark. */
+  left: calc(2 * var(--ds-space-3) + 20px);
+  border-top: 1px solid var(--ep-line);
+  transition: opacity var(--ds-dur-2) var(--ds-ease);
+}
+.ep-stage-rows > li:has(:hover, :focus-visible)::before,
+.ep-stage-rows > li:has(:hover, :focus-visible) + li::before {
+  opacity: 0;
+}
+.ep-stage-row {
+  display: flex;
+  gap: var(--ds-space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  color: var(--ep-ink);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  text-align: left;
+  cursor: pointer;
+}
+.ep-stage-row:hover {
+  background: var(--ds-fill-1);
+}
+.ep-stage-row:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+.ep-stage-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+/* Values wrap rather than clip, like Manage's value rows. */
+.ep-stage-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  color: var(--ep-muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ep-stage-chevron {
+  flex: none;
+  margin-left: calc(-1 * var(--ds-space-1));
+  color: var(--ds-ink-3);
+  transition: translate var(--ds-dur-2) var(--ds-ease);
+}
+.ep-stage-row:hover .ep-stage-chevron {
+  translate: 2px 0;
+}
+/* A nudge ends in what to do next, in the needs-you ink, like Manage's next step. */
+.ep-stage-value[data-tone='needs'] {
+  color: var(--studio-brand-text);
+  font-weight: 500;
+}
+.ep-stage-icon,
+.ep-stage-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ep-muted);
+}
+.ep-stage-icon[data-platform] > svg {
+  width: 18px;
+  height: 18px;
+}
+.ep-stage-mark {
+  border-radius: var(--ds-radius-full);
+}
+.ep-stage-mark[data-tone='attention'] {
+  border: 1.5px solid var(--ep-action);
+}
+
+/* The next Plan task joins the list as a row; its circle still completes in place. */
+.ep-stage .ep-next {
+  max-width: none;
+  min-height: 56px;
+  margin: 0;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  border-radius: var(--ds-radius-md);
+  background: transparent;
+  gap: var(--ds-space-3);
+}
+.ep-stage .ep-next:has(.ep-next-open:hover) {
+  background: var(--ds-fill-1);
+}
+.ep-stage .ep-next-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.ep-stage .ep-next-mark::before {
+  inset: 0;
+}
+/* The ring stays round where touch layouts raise every button to 44px; its
+   ::after supplies the 44px hit area instead. */
+.ep-stage .ep-next button.ep-next-mark {
+  min-height: 0;
+}
+/* A 44px hit area around the 20px ring. */
+.ep-stage .ep-next-mark::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+.ep-stage .ep-next-open {
+  gap: var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+}
+.ep-stage .ep-next-text {
+  display: flex;
+  gap: var(--ds-space-3);
+  align-items: center;
+}
+.ep-stage .ep-next-title {
+  flex: 1;
+  white-space: normal;
+}
+.ep-stage .ep-next-due {
+  flex: none;
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+/* A task with no due day or owner names its stage under its title, in quiet ink. */
+.ep-stage .ep-next-text:has(> .ep-next-meta) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.ep-stage .ep-next-meta {
+  flex-basis: 100%;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.ep-stage .ep-next-open > svg {
+  margin-left: calc(-1 * var(--ds-space-1));
+  color: var(--ds-ink-3);
+}
+.ep-stage .ep-next[data-complete] .ep-next-mark {
+  color: var(--ep-ok);
+}
+
+.ep-stage-manage {
+  display: inline-flex;
+  gap: var(--ds-space-1);
+  align-items: center;
+  min-height: 40px;
+  margin-top: var(--ds-space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ep-muted);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.ep-stage-manage:hover {
+  color: var(--ep-ink);
+}
+.ep-stage-manage:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-xs);
+}
+
+@media (max-width: 640px) {
+  .ep-stage-detail {
+    display: none;
+  }
+  .ep-stage,
+  .ep-stage-group + .ep-stage-group {
+    margin-top: var(--ds-space-10);
+  }
+  .ep-stage-row,
+  .ep-stage .ep-next {
+    min-height: 56px;
+  }
+  .ep-stage-value {
+    max-width: 45%;
+  }
+  .ep-stage .ep-next-text {
+    display: grid;
+    gap: 2px;
+  }
+  .ep-stage .ep-next-due {
+    font-size: var(--ds-text-xs);
+    line-height: var(--ds-leading-xs);
+  }
+  .ep-stage-manage {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-stage-rows > li {
+    animation: none;
+  }
+  .ep-stage-chevron {
+    transition: none;
+  }
+}
+
+/* Manage grouped by job: values that carry their state. */
+:root .studio-value-row-value[data-tone='needs'] {
+  color: var(--studio-brand-text);
+  font-weight: 500;
+}
+:root .studio-value-row-value[data-tone='result'] {
+  color: var(--ds-success);
+  font-weight: 500;
+}

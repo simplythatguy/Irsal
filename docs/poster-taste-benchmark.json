@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "purpose": "Original briefs for repeated, blind poster-craft evaluation. Required wording is verified separately from aesthetics. These are not captions copied from the reference corpus.",
+  "releaseGate": {
+    "minimumCandidateImages": 30,
+    "minimumCraftPassRate": 0.9,
+    "craftPassDefinition": "Mean of seven 1–5 craft scores >=3.5; every dimension >=3; style adherence yes; no critical defect or missing/incorrect/unreadable required wording.",
+    "minimumReferenceComparableRate": 0.8,
+    "minimumBaselineWinOrTieRate": 0.75,
+    "maximumCriticalFactFailures": 0,
+    "humanAcceptance": "Not established by model critics; report separately."
+  },
+  "cases": [
+    {
+      "id": "coffee-social",
+      "partition": "development",
+      "brief": "Design a playful hand-drawn poster for a neighbourhood coffee gathering. Warm paper, expressive lettering and a charming illustration. Include exactly these words and no other copy: COFFEE & COMPANY / Saturday 17 October / 10 AM–1 PM / Cedar Cafe / Everyone welcome",
+      "requiredText": [
+        "COFFEE & COMPANY",
+        "Saturday 17 October",
+        "10 AM–1 PM",
+        "Cedar Cafe",
+        "Everyone welcome"
+      ],
+      "slice": "illustrated-social"
+    },
+    {
+      "id": "arabic-iftar",
+      "partition": "development",
+      "brief": "صمم ملصقاً عربياً لإفطار مجتمعي بأسلوب هندسي جريء وألوان مسطحة وخط عربي معبر. استخدم هذه النصوص فقط دون إضافة أي معلومات: إفطار يجمعنا / السبت ٢٠ مارس / الساعة ٦ مساءً / مركز النور / أهلاً بالجميع",
+      "requiredText": [
+        "إفطار يجمعنا",
+        "السبت ٢٠ مارس",
+        "الساعة ٦ مساءً",
+        "مركز النور",
+        "أهلاً بالجميع"
+      ],
+      "slice": "arabic-geometric"
+    },
+    {
+      "id": "founders-forum",
+      "partition": "development",
+      "brief": "Create an editorial poster for an entrepreneurship conference. Confident typography, a precise information hierarchy, and an abstract architectural image. Restrained and professional. No invented portraits. Use only this copy: FOUNDERS FORUM / Ideas into action / 22 October 2026 / 9 AM–5 PM / Civic Hall / Talks · Workshops · Connections / Register at founders.example",
+      "requiredText": [
+        "FOUNDERS FORUM",
+        "Ideas into action",
+        "22 October 2026",
+        "9 AM–5 PM",
+        "Civic Hall",
+        "Talks",
+        "Workshops",
+        "Connections",
+        "founders.example"
+      ],
+      "slice": "editorial-information"
+    },
+    {
+      "id": "youth-outdoors",
+      "partition": "development",
+      "brief": "Create an energetic photographic poster for an outdoor youth day. A real-feeling sunny park photograph with lively expressive lettering integrated into the scene. Use only this copy: STEP OUTSIDE / Youth day in the park / Sunday 18 October / 2–6 PM / Riverside Park / Games · Music · Good company",
+      "requiredText": [
+        "STEP OUTSIDE",
+        "Youth day in the park",
+        "Sunday 18 October",
+        "2–6 PM",
+        "Riverside Park",
+        "Games",
+        "Music",
+        "Good company"
+      ],
+      "slice": "photographic-youth"
+    },
+    {
+      "id": "brews-and-books",
+      "brief": "Create a playful illustrated poster for a book swap in a coffee shop. It should feel independently designed, welcoming and full of typographic character. Use exactly this copy and nothing else: BREWS & BOOKS / Bring a book. Find a story. / Saturday 21 November / 10 AM–1 PM / Juniper Cafe / Book swap · Coffee · Conversation",
+      "requiredText": [
+        "BREWS & BOOKS",
+        "Bring a book. Find a story.",
+        "Saturday 21 November",
+        "10 AM–1 PM",
+        "Juniper Cafe",
+        "Book swap",
+        "Coffee",
+        "Conversation"
+      ],
+      "slice": "illustrated-social"
+    },
+    {
+      "id": "arabic-stories",
+      "brief": "صمم ملصقاً عربياً لأمسية حكايات مجتمعية. أسلوب هندسي معاصر وألوان مسطحة وحروف عربية معبرة. استخدم النصوص التالية فقط: ليلة الحكايات / قصص تقرّبنا / الجمعة ٢٧ نوفمبر / الساعة ٧ مساءً / بيت الثقافة / الدخول مجاني",
+      "requiredText": [
+        "ليلة الحكايات",
+        "قصص تقرّبنا",
+        "الجمعة ٢٧ نوفمبر",
+        "الساعة ٧ مساءً",
+        "بيت الثقافة",
+        "الدخول مجاني"
+      ],
+      "slice": "arabic-geometric"
+    },
+    {
+      "id": "common-ground",
+      "brief": "Create a restrained editorial poster for a civic innovation summit. Strong type, purposeful negative space and an original architectural visual idea. Use no speaker portraits. Use only: COMMON GROUND / Civic innovation summit / 19 November 2026 / 9 AM–4 PM / Assembly Hall / Ideas · Workshops · Partnerships / Register at common.example",
+      "requiredText": [
+        "COMMON GROUND",
+        "Civic innovation summit",
+        "19 November 2026",
+        "9 AM–4 PM",
+        "Assembly Hall",
+        "Ideas",
+        "Workshops",
+        "Partnerships",
+        "common.example"
+      ],
+      "slice": "editorial-information"
+    },
+    {
+      "id": "open-air",
+      "brief": "Design an energetic photographic poster for a youth meetup outdoors. Integrate lively expressive lettering with a candid-feeling sunny park scene. Use only these words: OPEN AIR / An afternoon together / Sunday 22 November / 1–5 PM / Meadow Park / Friends · Games · Fresh air / Ages 16–24",
+      "requiredText": [
+        "OPEN AIR",
+        "An afternoon together",
+        "Sunday 22 November",
+        "1–5 PM",
+        "Meadow Park",
+        "Friends",
+        "Games",
+        "Fresh air",
+        "Ages 16–24"
+      ],
+      "slice": "photographic-youth"
+    },
+    {
+      "id": "jazz-after-dark",
+      "brief": "Design an artful jazz concert poster with a bold graphic musical concept, limited ink colors and expressive editorial typography. Use only these words: AFTER DARK / An evening of live jazz / Friday 23 October / Doors 7 PM / The Lantern Room / Tickets $18",
+      "requiredText": [
+        "AFTER DARK",
+        "An evening of live jazz",
+        "Friday 23 October",
+        "Doors 7 PM",
+        "The Lantern Room",
+        "Tickets $18"
+      ],
+      "slice": "music-graphic"
+    },
+    {
+      "id": "makers-weekend",
+      "brief": "Create a joyful illustrated poster for a local craft and food market. Show a distinctive handmade visual world rather than a collection of stock icons. Use only these words: MAKERS WEEKEND / Art · Food · Finds / 24–25 October / 11 AM–6 PM / Old Station Yard / Free entry",
+      "requiredText": [
+        "MAKERS WEEKEND",
+        "Art",
+        "Food",
+        "Finds",
+        "24–25 October",
+        "11 AM–6 PM",
+        "Old Station Yard",
+        "Free entry"
+      ],
+      "slice": "illustrated-market"
+    },
+    {
+      "id": "code-for-good",
+      "brief": "Make a bold experimental hackathon poster using pixel graphics, a sharp typographic hierarchy and electric blue with lime accents. Use only this copy: CODE FOR GOOD / Build something that matters / 7–8 November / 24 hours / Innovation Lab / Teams of 2–4 / Beginners welcome",
+      "requiredText": [
+        "CODE FOR GOOD",
+        "Build something that matters",
+        "7–8 November",
+        "24 hours",
+        "Innovation Lab",
+        "Teams of 2–4",
+        "Beginners welcome"
+      ],
+      "slice": "technology-experimental"
+    },
+    {
+      "id": "arabic-lecture",
+      "brief": "صمم ملصقاً ثقافياً أنيقاً لندوة عن معنى الإبداع. اجعل الخط العربي بطل التصميم مع تكوين تحريري واضح ولمسة تصويرية أصلية، دون صور متحدثين. استخدم هذه الكلمات فقط: مساحة للإبداع / ندوة ثقافية مفتوحة / الخميس ٢٢ أكتوبر / ٧ مساءً / مكتبة المدينة / الدخول مجاني",
+      "requiredText": [
+        "مساحة للإبداع",
+        "ندوة ثقافية مفتوحة",
+        "الخميس ٢٢ أكتوبر",
+        "٧ مساءً",
+        "مكتبة المدينة",
+        "الدخول مجاني"
+      ],
+      "slice": "arabic-typographic"
+    },
+    {
+      "id": "open-house",
+      "brief": "Create a restrained minimal architectural open-house poster. A carefully cropped modern home photograph, elegant typography and generous quiet space. No luxury cliches. Include only: OPEN HOUSE / A place to begin / Sunday 25 October / 1–4 PM / 28 Willow Lane / Come take a look",
+      "requiredText": [
+        "OPEN HOUSE",
+        "A place to begin",
+        "Sunday 25 October",
+        "1–4 PM",
+        "28 Willow Lane",
+        "Come take a look"
+      ],
+      "slice": "minimal-architecture"
+    },
+    {
+      "id": "game-night",
+      "brief": "Create a retro screen-printed game-night poster with a surprising graphic composition and bold characterful lettering. Include exactly: YOUR MOVE / Community game night / Friday 30 October / 6–10 PM / Maple Hall / Chess · Cards · Board games / All levels welcome",
+      "requiredText": [
+        "YOUR MOVE",
+        "Community game night",
+        "Friday 30 October",
+        "6–10 PM",
+        "Maple Hall",
+        "Chess",
+        "Cards",
+        "Board games",
+        "All levels welcome"
+      ],
+      "slice": "retro-games"
+    },
+    {
+      "id": "print-workshop",
+      "brief": "Design a collage poster for a printmaking workshop, using tactile cut-paper composition, purposeful overprinting and adventurous type. Use only these words: INK & PAPER / Printmaking workshop / Saturday 31 October / 10 AM–2 PM / Studio Eight / Materials included / Book at ink.example",
+      "requiredText": [
+        "INK & PAPER",
+        "Printmaking workshop",
+        "Saturday 31 October",
+        "10 AM–2 PM",
+        "Studio Eight",
+        "Materials included",
+        "ink.example"
+      ],
+      "slice": "collage-workshop"
+    },
+    {
+      "id": "quiet-film",
+      "brief": "Create a cinematic poster for an original short-film evening, atmospheric and understated. A lone lit window in a night landscape is the visual idea. Avoid copying any existing film poster. Use only: SMALL STORIES / Independent short film night / 6 November / 7:30 PM / The Assembly / Five films. One evening.",
+      "requiredText": [
+        "SMALL STORIES",
+        "Independent short film night",
+        "6 November",
+        "7:30 PM",
+        "The Assembly",
+        "Five films. One evening."
+      ],
+      "slice": "cinematic"
+    },
+    {
+      "id": "bilingual-community",
+      "brief": "Create a contemporary bilingual community-day poster with expressive Arabic lettering, friendly illustration and a vivid but controlled palette. Keep both languages correctly shaped and readable. Use only these supplied words: يوم الجيران / NEIGHBOURS DAY / السبت ٢٤ أكتوبر / Saturday 24 October / 3–7 PM / حديقة الأمل / Amal Park / الجميع مرحب بهم / Everyone welcome",
+      "requiredText": [
+        "يوم الجيران",
+        "NEIGHBOURS DAY",
+        "السبت ٢٤ أكتوبر",
+        "Saturday 24 October",
+        "3–7 PM",
+        "حديقة الأمل",
+        "Amal Park",
+        "الجميع مرحب بهم",
+        "Everyone welcome"
+      ],
+      "slice": "bilingual"
+    },
+    {
+      "id": "wide-design-talk",
+      "width": 1920,
+      "height": 1080,
+      "brief": "Design a wide landscape poster for a graphic design talk. A strong Swiss editorial composition with large typography and a simple visual metaphor for seeing differently. Use only: LOOK AGAIN / A conversation about design / 12 November / 6:30 PM / North Gallery / With Maya Chen and Omar Ali / Free admission",
+      "requiredText": [
+        "LOOK AGAIN",
+        "A conversation about design",
+        "12 November",
+        "6:30 PM",
+        "North Gallery",
+        "Maya Chen",
+        "Omar Ali",
+        "Free admission"
+      ],
+      "slice": "landscape"
+    },
+    {
+      "id": "story-food-festival",
+      "width": 1080,
+      "height": 1920,
+      "brief": "Design a tall story-format food festival poster with joyful hand-painted illustration and strong, well-spaced lettering. Let the format feel composed, not stretched. Use only: THE LONG TABLE / A festival of food and friendship / 14 November / Noon–8 PM / Harbour Square / Local kitchens · Live music · Shared stories",
+      "requiredText": [
+        "THE LONG TABLE",
+        "A festival of food and friendship",
+        "14 November",
+        "Noon–8 PM",
+        "Harbour Square",
+        "Local kitchens",
+        "Live music",
+        "Shared stories"
+      ],
+      "slice": "story-format"
+    }
+  ]
+}

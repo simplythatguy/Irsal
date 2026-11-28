@@ -1,0 +1,98 @@
+/* shadcn preset b3lnoKxEG: base-luma / neutral / Inter / Lucide. Irsal overrides the orange. */
+@custom-variant dark (&:is(.dark *));
+html[data-irsal-studio-route] {
+  background: var(--design-canvas);
+}
+:root,
+.dark {
+  --background: var(--ds-surface);
+  --foreground: var(--ds-ink);
+  --primary: var(--studio-brand-fill);
+  --primary-foreground: var(--studio-brand-foreground);
+  --secondary: var(--ds-fill-1);
+  --secondary-foreground: var(--ds-ink);
+  --muted: var(--ds-fill-1);
+  --muted-foreground: var(--ds-ink-2);
+  --accent: var(--ds-fill-2);
+  --accent-foreground: var(--ds-ink);
+  --border: var(--ds-line);
+  --radius: 0.625rem;
+  --card: var(--ds-surface);
+  --card-foreground: var(--ds-ink);
+  --popover: var(--ds-overlay);
+  --popover-foreground: var(--ds-ink);
+  --destructive: var(--studio-danger);
+  --input: var(--ds-line-strong);
+  --ring: var(--studio-brand);
+  --chart-1: color-mix(in srgb, var(--studio-brand) 35%, var(--background));
+  --chart-2: color-mix(in srgb, var(--studio-brand) 55%, var(--background));
+  --chart-3: color-mix(in srgb, var(--studio-brand) 75%, var(--background));
+  --chart-4: color-mix(in srgb, var(--studio-brand) 90%, var(--background));
+  --chart-5: color-mix(in srgb, var(--studio-brand) 100%, var(--background));
+  --sidebar: var(--ds-chrome);
+  --sidebar-foreground: var(--ds-ink);
+  --sidebar-primary: var(--studio-brand-fill);
+  --sidebar-primary-foreground: var(--studio-brand-foreground);
+  --sidebar-accent: var(--ds-fill-2);
+  --sidebar-accent-foreground: var(--ds-ink);
+  --sidebar-border: var(--ds-line);
+  --sidebar-ring: var(--studio-brand);
+}
+.event-shell,
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='select-content'],
+[data-slot='sheet-content'],
+[data-slot='popover-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='tooltip-content'] {
+  font-family: var(--studio-font);
+}
+
+/* Linear surface hierarchy, scoped to Studio and its native portals.
+   Public/auth global tokens above deliberately remain unchanged. */
+.event-shell,
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='select-content'],
+[data-slot='sheet-content'],
+[data-slot='popover-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='tooltip-content'] {
+  --background: var(--design-canvas);
+  --foreground: var(--design-ink);
+  --secondary: var(--design-surface);
+  --secondary-foreground: var(--design-ink);
+  --muted: var(--design-surface);
+  --muted-foreground: var(--design-muted);
+  --accent: var(--design-selected);
+  --accent-foreground: var(--design-ink);
+  --border: var(--design-line);
+  --card: var(--design-soft);
+  --card-foreground: var(--design-ink);
+  --popover: var(--design-raised);
+  --popover-foreground: var(--design-ink);
+  --input: var(--design-input);
+  --sidebar: var(--design-navigation);
+  --sidebar-foreground: var(--design-ink);
+  --sidebar-accent: var(--design-selected);
+  --sidebar-accent-foreground: var(--design-ink);
+  --sidebar-border: var(--design-line);
+}
+
+:root[data-irsal-studio-route] :is(input, textarea)::placeholder {
+  color: var(--ds-ink-hint);
+  opacity: 1;
+}
+
+:root[data-irsal-studio-route] [data-slot='tooltip-content'] {
+  color: var(--popover-foreground);
+  background: var(--popover);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+
+:root[data-irsal-studio-route] [data-slot='tooltip-content'] > [data-side] {
+  background: var(--popover);
+  fill: var(--popover);
+}

@@ -1,0 +1,118 @@
+/* The canvas is the expressive surface; the workspace keeps a precise, quiet rhythm. */
+:root {
+  --background: #ffffff;
+  --foreground: #202724;
+  --primary: #176b50;
+  --primary-foreground: #ffffff;
+  --secondary: #edf0ee;
+  --muted: #f3f5f4;
+  --muted-foreground: #646e68;
+  --accent: #e9f1ed;
+  --border: #dfe4e1;
+}
+.studio-navigation {
+  padding: 0 10px 16px;
+}
+.campaign-loading {
+  position: fixed;
+  z-index: 80;
+  top: 72px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid #dfe4e1;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 30px #20352b12;
+  font-size: 14px;
+  pointer-events: none;
+  animation: campaign-loading-appear 1ms 160ms both;
+}
+@keyframes campaign-loading-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.quiet-save {
+  color: #6c7970;
+}
+.zen-design {
+  position: relative;
+  background: #f0f2f1;
+}
+.zen-canvas-toolbar {
+  padding: 14px 24px 0;
+}
+.zen-canvas-toolbar button {
+  color: #607066;
+  font-size: 14px;
+}
+.poster-svg {
+  overflow: visible;
+}
+.zen-design[data-empty] {
+  padding-top: clamp(80px, 20dvh, 210px);
+}
+.zen-design[data-empty] > .zen-canvas-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.zen-design[data-empty] > .zen-canvas {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.calm-dialog {
+  max-width: 420px;
+  padding: 28px;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 24px;
+}
+.page-heading h1 {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  color: #263c2e;
+}
+@media (min-width: 1024px) {
+  .zen-design[data-inspector-open] {
+    padding-right: 380px;
+  }
+  .zen-design[data-inspector-open] .zen-canvas {
+    margin-right: 0;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .zen-design[data-inspector-open] .zen-canvas-toolbar {
+    padding-inline: 14px;
+    gap: 4px;
+  }
+  .zen-design[data-inspector-open] .zen-canvas-actions {
+    gap: 0;
+  }
+}
+@media (max-width: 767px) {
+  .quiet-save > span {
+    display: none;
+  }
+  .zen-canvas-toolbar {
+    padding: 10px 14px 0;
+    gap: 6px;
+  }
+  .zen-design[data-empty] {
+    padding-top: 20dvh;
+  }
+  .page-heading h1 {
+    font-size: 28px;
+  }
+}

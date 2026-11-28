@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "irsal-studio",
+  "main": "worker.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Production generation settings. Local credentials, database, R2 and
+  // queues are isolated in .env.local and wrangler.local.jsonc.
+  "vars": {
+    "TYPESAFE_MODEL": "jev-1.13.0",
+    "TYPESAFE_MODE": "active",
+    "IMAGE_PROVIDER": "runware",
+    "RUNWARE_IMAGE_MODEL": "openai:gpt-image@2.5-sunburst",
+    "RUNWARE_IMAGE_EDIT_MODEL": "openai:gpt-image@2.5-sunburst",
+    "POSTER_TASTE_RELEASE": "event-posters-20260923",
+    "POSTER_TASTE_DIRECTION_MODEL": "gpt-6-astra",
+    "POSTER_PROMPT_MODEL": "gpt-6-astra",
+    "POSTER_PROMPT_SERVICE_TIER": "fast",
+    "OPENAI_SERVICE_TIER": "fast",
+    "STUDIO_AGENT_SERVICE_TIER": "fast",
+  },
+  "routes": [
+    {
+      "pattern": "irsal.ai",
+      "custom_domain": true,
+    },
+    {
+      "pattern": "www.irsal.ai",
+      "custom_domain": true,
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "irsal-studio-files",
+    },
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "GENERATION_QUEUE",
+        "queue": "irsal-generation",
+      },
+      { "binding": "PUBLISH_QUEUE", "queue": "irsal-publishing" },
+    ],
+    "consumers": [
+      {
+        "queue": "irsal-generation",
+        "max_batch_size": 1,
+        "max_batch_timeout": 1,
+        "max_retries": 12,
+        "max_concurrency": 2,
+      },
+      {
+        "queue": "irsal-publishing",
+        "max_batch_size": 5,
+        "max_batch_timeout": 1,
+        "max_retries": 8,
+        "max_concurrency": 4,
+      },
+    ],
+  },
+  // Use platform CPU defaults so deployments also work on Workers Free.
+  // Queue consumers keep their independent 15-minute wall-clock window.
+  "observability": {
+    "enabled": true,
+  },
+  "triggers": {
+    "crons": ["*/15 * * * *"],
+  },
+}

@@ -1,0 +1,341 @@
+/* The location map view shared by Studio's picker and the public event page. */
+.studio-location-map-wrap {
+  /* The map's corners nest: 20, then the corner controls' 14 at a 6px inset, then their 10 at 4. */
+  --map-radius: var(--ds-radius-lg);
+  --map-inset: 6px;
+  position: relative;
+  min-height: 280px;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--map-radius);
+  overflow: hidden;
+  background: var(--ds-fill-1);
+}
+.studio-location-map {
+  height: 320px;
+  width: 100%;
+}
+.studio-location-map:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+/* Map/Satellite and eligible 3D sit on the top-left corner and the actions with Recenter on its
+   bottom-right, each as one light surface over the map in both themes, like Google's own zoom. */
+.studio-location-map-toolbar,
+.studio-location-map-actions,
+.studio-location-camera-controls {
+  --map-control: #ffffff;
+  --map-control-ink: #1f1f1f;
+  --map-control-ink-2: #5e5e5e;
+  --map-control-pressed: rgb(0 0 0 / 0.08);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 2 * var(--map-inset));
+  padding: 4px;
+  border-radius: calc(var(--map-radius) - var(--map-inset));
+  background: var(--map-control);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 1px 4px rgb(0 0 0 / 0.2);
+}
+.studio-location-map-toolbar {
+  position: absolute;
+  top: var(--map-inset);
+  left: var(--map-inset);
+}
+.studio-location-map-navigation {
+  position: absolute;
+  z-index: 1;
+  left: var(--map-inset);
+  right: var(--map-inset);
+  bottom: 30px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+.studio-location-map-actions {
+  flex: none;
+  margin-left: auto;
+}
+.studio-location-map-navigation > * {
+  pointer-events: auto;
+}
+.studio-location-camera-controls {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid transparent;
+}
+.studio-location-pan-controls,
+.studio-location-camera-adjustments,
+.studio-location-camera-adjustments > fieldset {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.studio-location-camera-adjustments {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.studio-location-view-options {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:root
+  :is(
+    .studio-location-map-toolbar,
+    .studio-location-map-actions,
+    .studio-location-camera-controls
+  )
+  [data-slot='button'] {
+  min-width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: calc(var(--map-radius) - var(--map-inset) - 4px);
+  background: transparent;
+  color: var(--map-control-ink-2);
+}
+:root
+  :is(
+    .studio-location-map-toolbar,
+    .studio-location-map-actions,
+    .studio-location-camera-controls
+  )
+  [data-slot='button'][data-variant]:hover:not(:disabled) {
+  background: var(--map-control-pressed);
+  color: var(--map-control-ink);
+}
+:root .studio-location-camera-controls [data-slot='button'] {
+  flex: none;
+  min-width: 36px;
+  width: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+/* Light map controls keep dark ink in both themes, above the shared ghost-button states. */
+:root
+  :is(.studio-location-map-toolbar, .studio-location-map-actions)
+  [data-slot='button'][data-variant][aria-pressed='true'],
+:root
+  :is(.studio-location-map-toolbar, .studio-location-map-actions)
+  [data-slot='button'][data-variant][aria-pressed='true']:not(:disabled) {
+  background: var(--map-control-pressed);
+  color: var(--map-control-ink);
+}
+.studio-location-map > .studio-location-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.studio-location-map-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  text-align: center;
+}
+.studio-location-map-status[role='alert'] {
+  z-index: 2;
+}
+.studio-location-map-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .studio-location-camera-controls {
+    display: none;
+  }
+  .studio-location-map-toolbar button,
+  .studio-location-map-actions button,
+  .studio-location-map-recovery button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  .studio-location-map-toolbar button,
+  .studio-location-map-recovery button {
+    min-height: 44px;
+  }
+  .studio-location-map {
+    height: 250px;
+  }
+  .studio-location-map-wrap {
+    min-height: 250px;
+  }
+}
+.location-map-tip {
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+  font: 500 var(--ds-text-xs) / var(--ds-leading-xs) var(--ds-font);
+}
+
+/* The public event page has none of Studio's utility classes: the read-only map draws its own
+   controls with the shared tokens inside the page's map box (event-page.css), whose corners
+   nest: 20, then 14 at 6, then 10 at 4. */
+.ep-location-live {
+  --muted: var(--ds-fill-2);
+  --muted-foreground: var(--ds-ink-2);
+  --border: var(--ds-line);
+  --popover: var(--ds-overlay);
+  --popover-foreground: var(--ds-ink);
+  --ring: var(--ds-focus);
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--ds-dur-3) var(--ds-ease),
+    visibility 0s linear var(--ds-dur-3);
+}
+.ep-location-live[data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--ds-dur-3) var(--ds-ease);
+}
+.ep-location-live .studio-location-map-wrap {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: inherit;
+  background: var(--ep-bg, var(--ds-surface));
+}
+.ep-location-live .studio-location-map {
+  height: 100%;
+}
+.ep-location-live .studio-location-map-toolbar {
+  position: absolute;
+  z-index: 1;
+  top: var(--ep-location-inset);
+  left: var(--ep-location-inset);
+  flex-wrap: nowrap;
+  gap: 2px;
+  max-width: calc(100% - 2 * var(--ep-location-inset));
+  padding: 4px;
+  border-radius: calc(var(--ep-location-radius) - var(--ep-location-inset));
+}
+.ep-location-live .studio-location-view-options {
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ep-location-live
+  .studio-location-view-options
+  + .studio-location-view-options {
+  padding-left: 2px;
+  border-left: 1px solid var(--ds-line);
+  margin-left: 2px;
+}
+.ep-location-live button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink);
+  font: 500 var(--ds-text-sm) / var(--ds-leading-sm) var(--ds-font);
+  letter-spacing: var(--ds-track-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+.ep-location-live button:hover:not(:disabled) {
+  background: var(--ds-fill-1);
+}
+.ep-location-live button:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+}
+.ep-location-live button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.ep-location-live
+  :is(.studio-location-map-toolbar, .studio-location-map-actions)
+  button {
+  min-width: 44px;
+  color: var(--map-control-ink-2);
+}
+.ep-location-live
+  :is(.studio-location-map-toolbar, .studio-location-map-actions)
+  button:hover:not(:disabled),
+.ep-location-live .studio-location-map-toolbar button[aria-pressed='true'] {
+  background: var(--map-control-pressed);
+  color: var(--map-control-ink);
+}
+.ep-location-live .studio-location-map-recovery button {
+  border-color: var(--ds-line-strong);
+  background: var(--ds-overlay);
+}
+.ep-location-live .studio-location-map-recovery button:hover:not(:disabled) {
+  background: var(--ds-overlay);
+  border-color: var(--ds-ink-3);
+}
+.ep-location-live svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.ep-location-live .studio-location-map-status {
+  background: var(--ds-surface);
+  color: var(--ds-ink-2);
+}
+.ep-location-live .studio-location-map-status .animate-spin {
+  width: 20px;
+  height: 20px;
+  animation: ep-location-spin 0.9s linear infinite;
+}
+@keyframes ep-location-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.ep-location-live .studio-location-map-status p {
+  max-width: 32ch;
+}
+@media (max-width: 640px) {
+  .ep-location-live button {
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ep-location-live,
+  .ep-location-live[data-shown] {
+    transition: none;
+  }
+  .ep-location-live .studio-location-map-status .animate-spin {
+    animation-duration: 3s;
+  }
+}

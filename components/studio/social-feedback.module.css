@@ -1,0 +1,14 @@
+.identity {
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text);
+  line-height: 1.5;
+}
+
+.identityActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+

@@ -1,0 +1,38 @@
+.link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--ink);
+  transition: background-color 160ms;
+}
+.link:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .link:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+}
+@media (pointer: coarse) {
+  .link {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}
+/* Phones keep the header to the logo, Explore events and Talk to the team;
+   the footer carries the GitHub link there. */
+@media (max-width: 699px) {
+  .link {
+    display: none;
+  }
+}

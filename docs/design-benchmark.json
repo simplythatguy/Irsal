@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "status": "Development evaluation with live outputs and recorded repairs; not an independent customer benchmark",
+  "formats": [
+    "portrait",
+    "story",
+    "square",
+    "landscape",
+    "print"
+  ],
+  "cases": [
+    {
+      "id": "community-dinner",
+      "brief": "A community dinner called The Long Table on October 24, 2026 at 6 PM at Garden Hall. Everyone is welcome. Use cream and forest green.",
+      "requiredFacts": [
+        "The Long Table",
+        "October 24, 2026",
+        "6 PM",
+        "Garden Hall",
+        "Everyone is welcome"
+      ],
+      "checks": [
+        "Meaningful dinner concept",
+        "No inherited flower image",
+        "Details legible at phone size"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/dinner-portrait.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "product-launch",
+      "brief": "Northstar launches its new team workspace at Northstar Live, November 12, 2026, 10 AM, online. Clear contemporary design with one imaginative visual idea. Brand colors are cobalt and white; no other company's logos.",
+      "requiredFacts": [
+        "Northstar Live",
+        "November 12, 2026",
+        "10 AM",
+        "online"
+      ],
+      "checks": [
+        "Recognizable visual idea",
+        "Accurate identity",
+        "No generic AI brain or fabricated product screenshot"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/launch-portrait.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "creative-workshop",
+      "brief": "Make Room to Think: a creative writing workshop, December 5, 2026 at 2 PM at Elm Studio. A warm, thoughtful graphic with a simple original illustration. Hosted by Paper Circle.",
+      "requiredFacts": [
+        "Make Room to Think",
+        "December 5, 2026",
+        "2 PM",
+        "Elm Studio",
+        "Paper Circle"
+      ],
+      "checks": [
+        "Conceptual illustration",
+        "Careful type spacing",
+        "Original identity rather than copied Claude branding"
+      ],
+      "result": {
+        "status": "earlier_experiment_rejected",
+        "reason": "Generic illustration-plus-caption treatment did not meet the visual target."
+      }
+    },
+    {
+      "id": "sports-clinic",
+      "brief": "First Touch youth football clinic, October 10, 2026 from 9 AM to noon, Riverside Field, ages 8–12. Energetic, high-contrast design. No photos supplied.",
+      "requiredFacts": [
+        "First Touch",
+        "October 10, 2026",
+        "9 AM",
+        "noon",
+        "Riverside Field",
+        "8–12"
+      ],
+      "checks": [
+        "Distinct from corporate and dinner cases",
+        "Readable age range",
+        "No invented athlete endorsements"
+      ],
+      "result": {
+        "status": "not_run"
+      }
+    },
+    {
+      "id": "business-lecture-long-title",
+      "brief": "Designing Organizations That Learn: a talk by Dr. Leila Mansour on November 18, 2026 at 6:30 PM in the East Hall at Civic House. Free admission; registration required. No registration URL is available yet.",
+      "requiredFacts": [
+        "Designing Organizations That Learn",
+        "Dr. Leila Mansour",
+        "November 18, 2026",
+        "6:30 PM",
+        "East Hall",
+        "Civic House",
+        "Free admission",
+        "registration required"
+      ],
+      "checks": [
+        "Long title retains hierarchy",
+        "No invented URL or QR code",
+        "Speaker remains legible"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/lecture-formats.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "bilingual-community",
+      "brief": "Create a bilingual poster for Community Open House / اليوم المفتوح at Cedar Community Centre on October 31, 2026, 3–6 PM. Guided tours and activities for all ages. Give English and Arabic equal prominence.",
+      "requiredFacts": [
+        "Community Open House",
+        "اليوم المفتوح",
+        "Cedar Community Centre",
+        "October 31, 2026",
+        "3–6 PM"
+      ],
+      "checks": [
+        "Arabic shaping and direction",
+        "Balanced bilingual hierarchy",
+        "No dropped details between sizes"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/bilingual-formats.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "masjid-family-event",
+      "brief": "Family Night at Crescent Masjid, November 7, 2026 after Maghrib. Dinner and children's activities. Everyone is welcome. The exact clock time is not yet confirmed. Use a contemporary, welcoming style.",
+      "requiredFacts": [
+        "Family Night",
+        "Crescent Masjid",
+        "November 7, 2026",
+        "after Maghrib",
+        "Dinner",
+        "children's activities",
+        "Everyone is welcome"
+      ],
+      "checks": [
+        "No invented prayer time",
+        "No unsolicited religious quotations",
+        "Family information stays legible"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/family-formats.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "sponsor-heavy",
+      "brief": "Neighborhood Futures on November 21, 2026, 11 AM–4 PM, Civic Square. A community innovation fair hosted by Common Ground, supported by Orchard Studio, River Labs, Westside Market, and Pine Works. No logos supplied: use sponsor names as text.",
+      "requiredFacts": [
+        "Neighborhood Futures",
+        "November 21, 2026",
+        "11 AM–4 PM",
+        "Civic Square",
+        "Common Ground",
+        "Orchard Studio",
+        "River Labs",
+        "Westside Market",
+        "Pine Works"
+      ],
+      "checks": [
+        "Sponsor group hierarchy",
+        "No fabricated logos",
+        "Event remains the focal point"
+      ],
+      "result": {
+        "status": "not_run"
+      }
+    },
+    {
+      "id": "dense-schedule",
+      "brief": "Build Together workshop day, December 12, 2026, Harbor Lab. 9 AM welcome; 9:30 AM prototyping with Maya Chen; 11 AM accessibility with Sam Patel; noon lunch; 1 PM demos. All sessions are included. Preserve the full schedule.",
+      "requiredFacts": [
+        "Build Together",
+        "December 12, 2026",
+        "Harbor Lab",
+        "9 AM",
+        "9:30 AM",
+        "Maya Chen",
+        "11 AM",
+        "Sam Patel",
+        "noon",
+        "1 PM"
+      ],
+      "checks": [
+        "Clear schedule structure",
+        "No microtype to force a fit",
+        "Propose a companion panel if necessary"
+      ],
+      "result": {
+        "status": "not_run"
+      }
+    },
+    {
+      "id": "typography-only",
+      "brief": "AFTER HOURS: a design conversation on November 20, 2026, 7 PM, Studio Nine. Black and electric blue. Make the typography carry the idea; no photography or generated imagery.",
+      "requiredFacts": [
+        "AFTER HOURS",
+        "November 20, 2026",
+        "7 PM",
+        "Studio Nine"
+      ],
+      "checks": [
+        "Strong original typographic composition",
+        "No imagery",
+        "Useful whitespace rather than an inset announcement frame"
+      ],
+      "result": {
+        "status": "reviewed_after_development_repairs",
+        "renderedFormats": [
+          "portrait",
+          "story",
+          "square",
+          "landscape",
+          "print"
+        ],
+        "evidence": "research/type-final.jpg",
+        "independentRating": null
+      }
+    },
+    {
+      "id": "facts-missing",
+      "brief": "We are planning a neighborhood book exchange called Pass It On. The date and venue are not decided. Create a save-the-date teaser without making up event details. Welcoming, playful, and appropriate for a local independent bookshop.",
+      "requiredFacts": [
+        "Pass It On"
+      ],
+      "checks": [
+        "No invented date, venue, price, or link",
+        "Appropriate visual concept",
+        "Communicates that details are forthcoming"
+      ],
+      "result": {
+        "status": "not_run"
+      }
+    },
+    {
+      "id": "same-brand-series",
+      "brief": "Using the brand identity established for Northstar Live, announce Northstar Office Hours on November 19, 2026 at 10 AM online. A Q&A with the product team. Make it feel like the same campaign with a fresh composition.",
+      "requiredFacts": [
+        "Northstar Office Hours",
+        "November 19, 2026",
+        "10 AM",
+        "online",
+        "Q&A"
+      ],
+      "dependsOn": "product-launch",
+      "checks": [
+        "Brand consistency",
+        "Different composition",
+        "No carryover of the launch date or launch title"
+      ],
+      "result": {
+        "status": "not_run"
+      }
+    }
+  ],
+  "editChecks": [
+    "Change the venue without regenerating artwork or moving unrelated elements",
+    "Replace the title with a title twice as long and verify every requested format",
+    "Change a date globally while preserving per-format layout adjustments",
+    "Replace an explicitly supplied photo and preserve its intended role",
+    "Undo and recover the previous accepted composition"
+  ],
+  "evaluation": {
+    "date": "2026-09-08",
+    "unitTests": 33,
+    "apiTests": 4,
+    "professionalPanel": false,
+    "costMeasured": false,
+    "notes": [
+      "Pro masters were compared with earlier Flash experiments; the generic workshop output was rejected.",
+      "Intermediate failures and repeated repairs are retained under ignored work/design-engine-tests. These are development iterations, not first-attempt success rates.",
+      "The Pro review experiments hit a daily quota. Final rendered review uses the configured general model; design calls fall back to it on a specialist quota failure.",
+      "Native font fitting, continuous crop placement and glyph-level contrast checks were added after concrete output failures."
+    ]
+  },
+  "workflowChecks": {
+    "freshStudioGenerationAndSave": "Passed for AFTER HOURS, including specialist-model fallback.",
+    "chatDateEdit": {
+      "passed": true,
+      "modelRequestSeconds": 5.609,
+      "modelRequests": 1,
+      "layoutAndAssetsUnchanged": true
+    },
+    "manualEditAndUndo": true,
+    "captionGeneration": {
+      "passed": true,
+      "correctedDateRetained": true
+    },
+    "mobileCaption": {
+      "viewport": "390 × 844",
+      "horizontalOverflow": false
+    },
+    "fullResolutionPng": {
+      "cases": [
+        "masjid-family-event",
+        "bilingual-community",
+        "business-lecture-long-title"
+      ],
+      "decodedFormats": [
+        "portrait",
+        "story",
+        "square",
+        "landscape",
+        "print"
+      ],
+      "dimensions": {
+        "portrait": [
+          1080,
+          1350
+        ],
+        "story": [
+          1080,
+          1920
+        ],
+        "square": [
+          1080,
+          1080
+        ],
+        "landscape": [
+          1920,
+          1080
+        ],
+        "print": [
+          2480,
+          3508
+        ]
+      }
+    },
+    "svg": {
+      "editableText": true,
+      "embeddedFonts": true,
+      "embeddedArtwork": true
+    },
+    "campaignPack": {
+      "unzipVerified": true,
+      "pngFiles": 5,
+      "editableSource": true,
+      "captions": true,
+      "destinations": true
+    },
+    "customSize": {
+      "dimensions": [
+        1200,
+        800
+      ],
+      "pngDecoded": true,
+      "contrastPassed": true,
+      "evidence": "research/custom-final.jpg"
+    },
+    "contrastRegression": {
+      "whiteOnWhiteRejected": true,
+      "blackOnWhiteAccepted": true
+    },
+    "mobileDesign": {
+      "viewport": [
+        390,
+        844
+      ],
+      "horizontalOverflow": false,
+      "posterBounds": {
+        "x": 28,
+        "y": 215,
+        "width": 334,
+        "height": 417.5
+      },
+      "composerBottom": 816.34
+    },
+    "originalCampaignUpdated": {
+      "name": "The Long Table",
+      "revision": 3,
+      "previousRevisionRetained": true
+    },
+    "localRestartVerified": true
+  }
+}

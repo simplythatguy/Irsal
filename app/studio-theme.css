@@ -1,0 +1,43 @@
+/* Preserve the Studio cascade while keeping it off the public critical path. */
+@import './studio-utilities.css';
+@import './studio.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource-variable/fraunces';
+@import './workspace.css';
+@import './atelier.css';
+@import './studio-refinement.css';
+@import './brand-controls.css';
+@import './direction.css';
+@import './canvas-board.css';
+@import './settings.css';
+@import './navigation.css';
+@import './mobile.css';
+@import './social.css';
+@import './controls.css';
+@import './share-flow.css';
+@import './social-insights.css';
+@import './campaign-brand.css';
+@import './chat-images.css';
+
+@import './social-inbox.css';
+
+@import './social-audience.css';
+
+@import './studio-overview.css';
+@import './design-system.css';
+@import './studio-preset.css';
+@import './event-studio.css';
+@import './studio-location.css';
+@import './studio-voice.css';
+@import './event-management.css';
+@import './share-review.css';
+@import './event-product.css';
+@import './agent-chat.css';
+@import './studio-phone.css';
+@import './studio-home.css';
+@import './v2-shell.css';
+@import './v2-tools.css';
+@import './v2-manage.css';
+@import './v2-stage.css';
+@import './v2-inbox.css';
+@import './v2-motion.css';

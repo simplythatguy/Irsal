@@ -1,0 +1,167 @@
+.tools {
+  margin-block: 24px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  margin: 0;
+}
+.cues {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 16px;
+  border-block: 1px solid var(--border);
+}
+.cue {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.cue h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cue p,
+.hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+.label {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.form {
+  display: grid;
+  gap: 16px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-size: 14px;
+}
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+.results div {
+  display: grid;
+  gap: 4px;
+}
+.results dt {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.results dd {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.scroll {
+  overflow: auto;
+  max-height: 48vh;
+  overscroll-behavior: contain;
+}
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+.table th,
+.table td {
+  padding: 12px 8px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.table th {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+.lesson {
+  display: grid;
+  gap: 12px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.selectLesson {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 14px;
+}
+.selectLesson input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--studio-brand);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.file {
+  max-width: 100%;
+  font-size: 14px;
+}
+.details {
+  padding-block: 16px;
+  border-top: 1px solid var(--border);
+}
+.details summary {
+  min-height: 40px;
+  display: list-item;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  align-content: center;
+}
+@media (max-width: 640px) {
+  .cues,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .selectLesson,
+  .details summary {
+    min-height: 44px;
+  }
+  .table th,
+  .table td {
+    padding: 12px 4px;
+  }
+  .results {
+    gap: 12px;
+  }
+}

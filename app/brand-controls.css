@@ -1,0 +1,60 @@
+:is(.studio-sidebar, [data-slot='sidebar'][data-mobile]) {
+  --nav-surface: #f7f6f3;
+  --nav-hover: #efede9;
+  --nav-selected: var(--brand-soft);
+  --nav-text: #45403b;
+  --nav-muted: #736b64;
+}
+body,
+.zen-workspace {
+  background: #faf9f7;
+}
+.zen-shell {
+  background: #f7f6f3;
+}
+.zen-design:not([data-empty]),
+.zen-design:not([data-empty]) > .zen-canvas,
+.zen-canvas-toolbar {
+  background: #f5f3ef;
+}
+.zen-design[data-empty],
+.zen-design[data-empty] > .zen-canvas {
+  background: #faf9f7;
+}
+button:focus-visible,
+a:focus-visible,
+:is(.studio-sidebar, [data-slot='sidebar'][data-mobile])
+  :is(button, a):focus-visible {
+  outline-color: var(--studio-brand);
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--studio-brand);
+  box-shadow: 0 0 0 2px var(--brand-glow);
+}
+input,
+textarea {
+  accent-color: var(--studio-brand);
+  caret-color: var(--studio-brand);
+}
+[data-slot='button']:focus-visible {
+  box-shadow: none;
+  outline: 2px solid var(--studio-brand);
+  outline-offset: 3px;
+  border-color: transparent;
+}
+/* Primary actions use the same brand treatment in the studio and dialogs. */
+[data-slot='button'].bg-primary {
+  background: var(--studio-brand-fill);
+  color: var(--primary-foreground);
+}
+[data-slot='button'].bg-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+.canvas-side-actions button[data-variant='destructive'] {
+  color: var(--studio-danger-text);
+}
+.canvas-side-actions button[data-variant='destructive']:is(:hover, [data-popup-open]) {
+  color: var(--studio-danger-text);
+  background: var(--danger-soft);
+}

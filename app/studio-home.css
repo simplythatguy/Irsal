@@ -1,0 +1,753 @@
+/* Redesigned shell: one top bar, Home, Inbox, grouped value lists, sheets and the host composer. */
+.studio-shell.event-shell {
+  display: flex;
+  flex-direction: column;
+  height: var(--studio-viewport-height, 100dvh);
+  min-height: 0;
+  background: var(--design-navigation, var(--sidebar));
+}
+.studio-header {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 56px;
+  height: 56px;
+  padding: 0 12px 0 14px;
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+  background: var(--design-navigation, var(--sidebar));
+  color: var(--foreground);
+}
+.studio-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.studio-mark:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.studio-header-title {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--studio-text);
+  font-weight: 500;
+}
+.studio-header-title .event-current-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-header-actions,
+.studio-header > .studio-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+.studio-header-spacer {
+  flex: 1;
+}
+.studio-inbox-trigger,
+.studio-conversation-button {
+  position: relative;
+}
+.studio-unread-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--studio-brand);
+  box-shadow: 0 0 0 2px var(--design-navigation, var(--sidebar));
+  pointer-events: none;
+}
+.studio-shell .studio-header [data-slot='avatar'] {
+  width: 32px;
+  height: 32px;
+}
+
+/* Content sits on its own surface below the bar, with the shared 10px top-left corner. */
+.studio-workspace.event-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border-top-left-radius: 10px;
+  background: var(--background);
+}
+.studio-workspace > .zen-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+.studio-back-row {
+  display: flex;
+  padding: 12px 20px 0;
+}
+.studio-back-row [data-slot='button'] {
+  color: var(--muted-foreground);
+}
+/* The back control sits in its screen's title row, whichever component renders
+   that title. Where the gutter has room it hangs left of the title, so the title
+   keeps the column's left edge; narrower windows indent the title instead. */
+@media (min-width: 641px) {
+  @supports (anchor-name: --studio-title) {
+    :not(.studio-poster-screen):has(> .studio-back-row) {
+      position: relative;
+      anchor-scope: --studio-title;
+    }
+    :not(.studio-poster-screen):has(> .studio-back-row) h1 {
+      anchor-name: --studio-title;
+    }
+    :not(.studio-poster-screen) > .studio-back-row {
+      height: 0;
+      padding: 0;
+    }
+    :not(.studio-poster-screen) > .studio-back-row > .studio-back-link {
+      position: absolute;
+      position-anchor: --studio-title;
+      top: anchor(center);
+      right: calc(anchor(left) + var(--ds-space-2));
+      translate: 0 -50%;
+    }
+  }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  @supports (anchor-name: --studio-title) {
+    :not(.studio-poster-screen):has(> .studio-back-row) h1 {
+      padding-inline-start: var(--ds-space-10);
+    }
+    :not(.studio-poster-screen) > .studio-back-row > .studio-back-link {
+      right: auto;
+      left: calc(anchor(left) - var(--ds-space-2));
+    }
+  }
+}
+
+/* Beside the Chat panel the frame is narrower than the window: it drops under 900px below a
+   1297px window (clamp(360px, 30vw, 420px) + 8px), so the title indents there too. */
+@media (min-width: 641px) and (max-width: 1296px) {
+  @supports (anchor-name: --studio-title) {
+    .studio-workspace[data-chat-panel] :not(.studio-poster-screen):has(> .studio-back-row) h1 {
+      padding-inline-start: var(--ds-space-10);
+    }
+    .studio-workspace[data-chat-panel] :not(.studio-poster-screen) > .studio-back-row > .studio-back-link {
+      right: auto;
+      left: calc(anchor(left) - var(--ds-space-2));
+    }
+  }
+}
+
+/* Home */
+.studio-inbox {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  box-sizing: border-box;
+}
+.studio-inbox-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.studio-inbox-heading h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.studio-home-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.studio-shell .studio-home-scope {
+  font-size: var(--studio-text);
+  gap: 6px;
+  max-width: 220px;
+}
+.studio-home-scope > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-home-new {
+  gap: 6px;
+}
+/* Home's one filled action steps out while any modal is open (Create, the publish review, a
+   confirmation, a sheet): a dialog's edge can land beside it, and a dimmed blue shape would show
+   next to the dialog under the plain dim.
+   It leaves at once and returns with the closing sheet, fading in over the sheet's own exit so
+   it is back as the sheet finishes. */
+:root .studio-home-tools > .studio-home-new[data-slot='button'] {
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    scale var(--ds-dur-1) var(--ds-ease),
+    opacity var(--ds-dur-exit-4) var(--ds-ease-in);
+}
+:root:has(:is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-slot='sheet-content'], [data-slot='drawer-content']):not([data-closed])) .studio-home-tools > .studio-home-new[data-slot='button'] {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+.studio-home-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.studio-home-search > svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted-foreground);
+}
+.studio-home-search input {
+  padding-left: 34px;
+}
+.studio-home-day > h2 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 14px 0 8px;
+  background: var(--background);
+  font-size: 16px;
+  font-weight: 600;
+}
+.studio-home-day > h2 > span {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.studio-home-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 86px;
+  padding: 8px 10px;
+  margin-inline: -10px;
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+.studio-home-row:hover {
+  background: var(--muted);
+}
+.studio-home-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.studio-home-thumb {
+  position: relative;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 70px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--muted);
+}
+.studio-home-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.studio-home-text > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--studio-text);
+  font-weight: 500;
+}
+.studio-home-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.studio-home-trailing {
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+  white-space: nowrap;
+}
+.studio-home-trailing[data-tone='attention'] {
+  color: var(--studio-brand-text);
+}
+.studio-home-past {
+  margin-top: 24px;
+}
+.studio-shell .studio-home-past-toggle[data-slot='button'] {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  padding-inline: 0;
+  justify-content: flex-start;
+  font-weight: 600;
+}
+.studio-shell .studio-home-past-toggle:hover {
+  background: transparent;
+}
+.studio-home-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.studio-home-status {
+  padding: 32px 0;
+  color: var(--muted-foreground);
+}
+.studio-home-empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  color: var(--muted-foreground);
+}
+.studio-home-ghost {
+  display: grid;
+  gap: 8px;
+  width: 160px;
+}
+.studio-home-ghost > i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--muted);
+}
+.studio-home-ghost > i + i {
+  width: 60%;
+}
+.studio-home-empty > p {
+  margin: 0 0 0 auto;
+}
+
+/* Inbox */
+.studio-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--muted);
+}
+.studio-segmented > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+  font-size: var(--studio-text);
+  text-decoration: none;
+}
+.studio-segmented > a[aria-current] {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.studio-segmented > a:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.studio-inbox-section {
+  margin-top: 24px;
+}
+.studio-inbox-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.studio-inbox-section-heading h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.studio-inbox-notices {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.studio-inbox-notices > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.studio-inbox-notices a {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.studio-inbox-notices a > span {
+  flex: 1;
+  min-width: 0;
+}
+.studio-inbox-notices a > span[data-kind='error'] {
+  color: var(--studio-danger-text);
+}
+.studio-inbox-notices time {
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+
+/* Grouped value lists: Manage and Settings */
+.studio-value-group {
+  margin-top: 24px;
+}
+.studio-value-group > h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.studio-value-list {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.studio-value-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--studio-text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.studio-value-row > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.studio-value-row:hover {
+  background: var(--muted);
+}
+.studio-value-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.studio-value-row[aria-disabled='true'] {
+  cursor: default;
+  color: var(--muted-foreground);
+}
+.studio-value-row[aria-disabled='true']:hover {
+  background: transparent;
+}
+.studio-value-row[data-danger] {
+  color: var(--studio-danger-text);
+}
+.studio-value-row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  padding-block: 6px;
+  color: var(--muted-foreground);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.studio-value-row > svg {
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+}
+.event-manage,
+.studio-settings-list,
+.studio-settings-screen {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+/* Poster, Share, Invite and Message */
+.studio-poster-screen {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.studio-share-sheet {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.studio-share-sheet > .zen-page-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Composer and Chat sheet */
+.studio-composer-row {
+  position: relative;
+  z-index: 21;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.studio-composer-row > .studio-conversation-button {
+  flex: 0 0 auto;
+  margin-bottom: max(26px, calc(env(safe-area-inset-bottom) + 6px));
+}
+.studio-composer-field {
+  flex: 1;
+  min-width: 0;
+}
+.studio-composer-field .event-composer-container {
+  padding-inline: 0;
+}
+@media (max-width: 640px) {
+  .studio-header {
+    padding: 0 6px;
+    padding-top: env(safe-area-inset-top);
+    gap: 2px;
+  }
+  .studio-header [data-slot='button'][data-size^='icon'] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .studio-header-title {
+    justify-content: center;
+    text-align: center;
+  }
+  .studio-workspace.event-workspace {
+    border-top-left-radius: 0;
+  }
+  .studio-inbox {
+    padding: 16px 16px 40px;
+  }
+  .studio-inbox-heading h1 {
+    font-size: 24px;
+  }
+  .studio-inbox-heading {
+    flex-wrap: wrap;
+  }
+  .studio-home-new {
+    display: none;
+  }
+  .studio-home-tools [data-slot='button'] {
+    min-height: 44px;
+  }
+  .studio-home-tools [data-slot='button'][data-size^='icon'] {
+    min-width: 44px;
+  }
+  .studio-segmented > a {
+    min-height: 44px;
+  }
+  .studio-value-row {
+    min-height: 48px;
+  }
+  .studio-back-row {
+    display: none;
+  }
+  .event-manage,
+  .studio-settings-list,
+  .studio-settings-screen {
+    padding-inline: 16px;
+  }
+  .studio-composer-row {
+    padding: 0 8px;
+  }
+  .studio-composer-row > .studio-conversation-button {
+    margin-bottom: max(16px, calc(env(safe-area-inset-bottom) + 4px));
+  }
+}
+:root .studio-header .nav-profile-trigger {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 50%;
+}
+.studio-header[data-phone] .studio-new-event {
+  color: var(--studio-brand-text);
+}
+.studio-header[data-phone] .quiet-save {
+  display: none;
+}
+.studio-settings-action {
+  margin-top: 12px;
+  gap: 6px;
+}
+.studio-settings-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.studio-settings-saved {
+  color: var(--muted-foreground);
+  font-size: var(--studio-text-small);
+}
+.studio-inbox > .calm-page {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.studio-inbox > .calm-page > .page-heading {
+  justify-content: flex-end;
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.studio-inbox > .calm-page > .page-heading h2 {
+  display: none;
+}
+.studio-inbox .calm-page header h2 {
+  font-size: var(--studio-text);
+}
+/* A block, not a flex box, so a long title ends in an ellipsis instead of a cut glyph; its line
+   height keeps the 44px target and the text on the header's centre line. */
+.studio-header-title > .event-current-title {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 44px;
+  line-height: 42px;
+  vertical-align: middle;
+}
+
+:root .event-manage > .page-heading h1,
+:root .studio-settings-list > .page-heading h1,
+:root .studio-settings-screen > .page-heading h1 {
+  font-size: 28px;
+}
+@media (min-width: 641px) {
+  .studio-settings-screen [data-slot='input'],
+  .event-manage-tool input {
+    font-size: var(--studio-text);
+  }
+}
+.studio-inbox .overview-row-copy strong {
+  font-size: var(--studio-text);
+}
+@media (max-width: 640px) {
+  :root .event-manage > .page-heading h1,
+  :root .studio-settings-list > .page-heading h1,
+  :root .studio-settings-screen > .page-heading h1 {
+    font-size: 24px;
+  }
+}
+
+/* Lists are plain rows in both themes: no box per item and no box around a group. */
+.studio-shell .studio-value-list {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  margin-block: 0;
+  margin-inline: -10px;
+}
+.studio-shell .social-deliveries {
+  gap: 2px;
+  margin-inline: -12px;
+}
+.studio-shell .social-delivery {
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+}
+.studio-shell .social-delivery-summary {
+  padding: 12px;
+  border-radius: 14px;
+}
+.studio-shell .social-status {
+  padding-inline: 0;
+  background: transparent;
+}
+.studio-shell .social-calendar-grid button {
+  border-color: transparent;
+}
+.studio-shell .inbox-layout {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.studio-shell .inbox-sidebar {
+  border-right-color: var(--studio-hairline);
+  background: transparent;
+}
+.studio-shell .social-connections {
+  gap: 0;
+}
+.studio-shell .social-accounts .social-connection {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.studio-shell .social-accounts .social-connection-actions {
+  grid-column: auto;
+}
+.studio-shell .audience-list {
+  border: 0;
+  border-radius: 0;
+  margin-inline: -12px;
+  background: transparent;
+}
+.studio-shell .audience-row {
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+}
+.studio-shell .event-archived-list li {
+  border-bottom: 0;
+}
+
+/* The event More ends the page's action row, so its menu opens inward from the right. */
+.ep-host-page .ep-actions .ep-menu {
+  right: 0;
+  left: auto;
+  transform-origin: top right;
+}
+
+.event-details-screen .event-management-section > h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  /* Below the More sits the composer, so the menu opens upward. */
+  .ep-host-page .ep-actions .ep-menu {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform-origin: bottom right;
+  }
+}

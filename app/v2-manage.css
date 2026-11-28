@@ -1,0 +1,1201 @@
+/* Design v2: Manage and its tools, Inbox and Settings. See docs/DESIGN-SYSTEM.md. */
+
+/* ---------- Frame and title ----------
+   Manage, its tools and Settings sit on the shared tool column (.ds-screen,
+   .ds-screen-head in app/v2-shell.css). A tool's title comes from
+   EventPageHeader, whose h1 is wrapped, so it takes the same title metrics
+   here. The screens carry no fill of their own, so the content frame's top
+   edge stays unbroken. */
+:root .event-workspace :is(.event-manage, .event-manage-tool, .studio-settings-list, .studio-settings-screen) {
+  background: transparent;
+}
+:root .event-manage-tool > .event-product-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 44px;
+  margin: 0 0 var(--ds-space-8);
+  padding: 0;
+}
+:root .event-manage-tool > .event-product-heading h1 {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-2xl);
+  font-weight: 600;
+  line-height: var(--ds-leading-2xl);
+  letter-spacing: var(--ds-track-xl);
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool > .event-product-heading {
+    margin-bottom: var(--ds-space-4);
+  }
+  :root .event-manage-tool > .event-product-heading h1 {
+    font-size: var(--ds-text-xl);
+    line-height: var(--ds-leading-xl);
+  }
+}
+
+/* ---------- Settings: the plain grouped value list ---------- */
+:root .studio-settings-list .studio-value-group {
+  margin-top: var(--ds-space-8);
+}
+:root .studio-settings-list .studio-value-group:first-of-type {
+  margin-top: 0;
+}
+:root :is(.studio-settings-list, .studio-settings-screen) .studio-value-list {
+  min-inline-size: 0;
+  margin-inline: calc(-1 * var(--ds-space-3));
+}
+:root .studio-settings-list .studio-value-group > h2 {
+  padding-inline: 0;
+}
+
+/* ---------- Manage: the event's control room ----------
+   One column of shared value rows (components/ui/value-row.tsx), each with
+   its tool's icon and live state in status ink. Unlike Settings, the current
+   job leads with its count and track, and silent tools wait in More tools.
+   Rows sit 12px under their job's name or the lead's track; jobs are one
+   group gap apart (32px, 24 on phones). */
+.event-manage .manage-group + .manage-group,
+.event-manage .manage-more,
+.event-manage .manage-event {
+  margin-top: var(--ds-space-8);
+}
+/* Every job, This event included, is named the same way; the leading job adds its count. */
+.event-manage :is(.manage-group, .manage-event) > h2,
+.event-manage .manage-lead-head h2,
+.manage-lead-count {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+.event-manage :is(.manage-group, .manage-event) > h2 {
+  margin-bottom: var(--ds-space-3);
+}
+.manage-lead-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+}
+.manage-lead-count > span:last-of-type {
+  color: var(--ds-ink-2);
+  font-weight: 500;
+}
+.manage-lead-track {
+  margin-top: var(--ds-space-3);
+}
+.manage-group[data-lead] > .manage-rows {
+  margin-top: var(--ds-space-3);
+}
+.manage-rows .ds-value-row-value {
+  font-variant-numeric: tabular-nums;
+}
+.manage-rows .ds-value-row-icon > .ds-tick {
+  color: var(--ds-success);
+}
+/* The tick's empty place: the event page's open ring at the tick's size. */
+.manage-rows .ds-value-row-icon > .manage-ring {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ds-ink-3);
+  border-radius: var(--ds-radius-full);
+}
+.manage-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 40px;
+  margin-inline: calc(-1 * var(--ds-space-3));
+  padding: 0 var(--ds-space-3);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+.manage-more > summary::-webkit-details-marker {
+  display: none;
+}
+.manage-more > summary:hover {
+  background: var(--ds-fill-1);
+  color: var(--ds-ink);
+}
+.manage-more > summary:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+.manage-more > summary > svg {
+  transition: transform var(--ds-dur-2) var(--ds-ease);
+}
+.manage-more[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.manage-more > .manage-rows {
+  margin-top: var(--ds-space-2);
+}
+.manage-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-1);
+  margin-inline: calc(-1 * var(--ds-space-3));
+}
+.manage-event-actions > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-ink-2);
+  font: inherit;
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ds-dur-2) var(--ds-ease),
+    color var(--ds-dur-2) var(--ds-ease);
+}
+.manage-event-actions > :is(a, button):hover {
+  background: var(--ds-fill-1);
+  color: var(--ds-ink);
+}
+.manage-event-actions > :is(a, button):focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+.manage-event-actions > button[data-danger],
+.manage-event-actions > button[data-danger]:hover {
+  color: var(--studio-danger-text);
+}
+@media (max-width: 640px) {
+  .event-manage .manage-group + .manage-group,
+  .event-manage .manage-more,
+  .event-manage .manage-event {
+    margin-top: var(--ds-space-6);
+  }
+  .manage-more > summary,
+  .manage-event-actions > :is(a, button) {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manage-more > summary > svg {
+    transition: none;
+  }
+}
+
+/* ---------- Tool forms ----------
+   One rhythm for every Manage tool: label 8px above its control, 20px
+   between fields, sections separated by 32px of space and one hairline. */
+.v2m-form {
+  display: grid;
+  gap: var(--ds-space-6);
+  min-width: 0;
+}
+.v2m-blocked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-warning-soft);
+  color: var(--ds-warning);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+}
+.v2m-blocked > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+.v2m-note {
+  margin: 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+.v2m-error {
+  margin: 0;
+  color: var(--studio-danger-text);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+.v2m-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+}
+.v2m-disclosure {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+.v2m-disclosure > .ds-value-row,
+.event-management-section > .ds-value-row {
+  margin-inline: calc(-1 * var(--ds-space-3));
+}
+.v2m-section {
+  min-width: 0;
+  margin-top: var(--ds-space-2);
+  padding-top: var(--ds-space-8);
+  border-top: 1px solid var(--ds-line);
+}
+.v2m-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-4);
+  min-height: 40px;
+  margin-bottom: var(--ds-space-3);
+}
+.v2m-section-head h2 {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+.v2m-section .studio-value-list {
+  margin-inline: calc(-1 * var(--ds-space-3));
+}
+:root .ds-value-row > span > small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 400;
+  line-height: var(--ds-leading-xs);
+}
+.v2m-preview {
+  margin: 0;
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Under the email-off row, the history and the confirmation follow one field gap below its hairline:
+   the form's own gap, as on Invite and Message. */
+:root .event-manage-tool .ds-warning-row + .v2m-section {
+  margin-top: 0;
+}
+:root .v2m-form > .ds-warning-row {
+  margin-bottom: 0;
+}
+/* A confirmation email as the guest reads it: the subject, the body, the private link as a button
+   and the small print. One surface, the email itself. */
+.v2m-email-preview {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-6);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-fill-1);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  overflow-wrap: anywhere;
+}
+.v2m-email-preview > p {
+  max-width: 60ch;
+  margin: 0;
+  text-wrap: pretty;
+}
+.v2m-email-preview > .v2m-email-subject {
+  margin-bottom: var(--ds-space-1);
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+}
+.v2m-email-when {
+  color: var(--ds-ink-2);
+}
+/* The control shape every Studio text button shares. */
+.v2m-email-button {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  margin: var(--ds-space-1) 0;
+  padding: 0 var(--ds-space-4);
+  border: 1px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  font-weight: 500;
+}
+.v2m-email-preview > .v2m-email-small {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.v2m-state {
+  color: var(--ds-ink-2);
+  font-weight: 500;
+}
+.v2m-state:is([data-state='delivered'], [data-state='accepted']) {
+  color: var(--ds-success);
+}
+.v2m-state:is([data-state='failed'], [data-state='bounced'], [data-state='complained']) {
+  color: var(--studio-danger-text);
+}
+:root .event-manage-tool textarea {
+  resize: none;
+  field-sizing: content;
+  min-height: 96px;
+}
+:root .event-manage-tool .ds-field > :is([data-slot='select-trigger'], select) {
+  width: 100%;
+  min-width: 0;
+}
+:root .event-manage-tool .ds-field > [data-slot='select-trigger'] > [data-slot='select-value'] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Draft save actions sit in the title row ----------
+   Tools with a reviewed draft (Tickets, Questions, Sessions) keep their
+   save or review action at the right of the title instead of floating
+   above the first section. */
+:root .event-manage-tool {
+  position: relative;
+}
+:root .event-manage-tool :is(.event-ticketing-toolbar, .v2m-title-actions) {
+  position: absolute;
+  top: calc(var(--ds-space-10) + 2px);
+  right: var(--ds-gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  height: var(--ds-space-10);
+  padding: 0;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+}
+:root .event-manage-tool .event-ticketing-toolbar > span:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool :is(.event-ticketing-toolbar, .v2m-title-actions) {
+    top: calc(var(--ds-space-4) + 2px);
+  }
+  :root .event-manage-tool .event-ticketing-toolbar > span {
+    display: none;
+  }
+}
+
+/* ---------- Sections inside tools ----------
+   Their spacing and names follow "One rhythm for every Manage tool" below. */
+:root .event-manage-tool .event-product-form:has(> .event-product-section) {
+  gap: 0;
+}
+:root .event-manage-tool .event-product-section > header:not(:has(h2)) {
+  min-height: 0;
+  margin: 0 0 var(--ds-space-3);
+}
+:root .event-manage-tool .event-field-hint {
+  margin: var(--ds-space-2) 0 0;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .event-manage-tool :is(.event-form-grid > label, .event-ticket-block > label, .event-ticketing .event-product-section > label, .event-task-field) {
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  color: var(--ds-ink);
+}
+:root .event-manage-tool .event-form-grid {
+  gap: var(--ds-space-5) var(--ds-space-4);
+  margin: 0 0 var(--ds-space-5);
+}
+:root .event-manage-tool .event-ticketing .event-product-section > label {
+  margin: 0 0 var(--ds-space-5);
+}
+:root .event-manage-tool .event-ticket-row {
+  gap: var(--ds-space-3);
+  min-height: 56px;
+  padding: var(--ds-space-3) 0;
+  border-bottom: 1px solid var(--ds-line);
+}
+:root .event-manage-tool .event-ticket-row:last-child {
+  border-bottom: 0;
+}
+:root .event-manage-tool .event-ticket-row > svg {
+  color: var(--ds-ink-3);
+}
+:root .event-manage-tool .event-ticket-name {
+  gap: 2px;
+  min-height: 40px;
+  justify-content: center;
+}
+:root .event-manage-tool .event-ticket-name small {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .event-manage-tool .event-ticket-row[data-ghost] .event-ticket-name strong {
+  color: var(--ds-ink-2);
+}
+:root .event-manage-tool label.event-checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-space-3);
+  min-height: 40px;
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 400;
+}
+:root .event-manage-tool label.event-checkbox-label > input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+:root .event-manage-tool .event-product-section > :last-child {
+  margin-bottom: 0;
+}
+:root .event-manage-tool .event-ticket-list + .event-form-grid {
+  margin-top: var(--ds-space-6);
+}
+
+/* ---------- Tabs that swap a tool's content use the shared segmented track ---------- */
+:root .event-manage-tool .event-product-tabs.v2m-tabs {
+  display: inline-flex;
+  margin: 0 0 var(--ds-space-8);
+  padding: 2px;
+  border: 0;
+  overflow: visible;
+}
+:root .event-manage-tool .event-product-tabs.v2m-tabs > button {
+  border-bottom: 0;
+}
+:root .event-manage-tool .event-product-tabs.v2m-tabs > button[aria-selected='true'] {
+  background: var(--ds-segment-selected);
+  box-shadow: var(--ds-segment-selected-shadow);
+}
+@media (max-width: 640px) {
+  /* The segmented track stays on the gutter with its own radius. */
+  :root .event-shell .event-manage-tool .event-product-tabs.v2m-tabs {
+    margin-inline: 0;
+    padding: 2px;
+    border-radius: var(--ds-radius-md);
+  }
+}
+
+/* ---------- Reports ---------- */
+.v2m-updated {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  margin: 0 0 var(--ds-space-6);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.v2m-updated > [data-slot='button'] {
+  color: var(--ds-ink-3);
+}
+/* The top value label rises above the plot, so the chart keeps 16px clear of its heading; the
+   plot stops 12px short of the gridlines' end, so the last bar never meets the edge. */
+.v2m-chart {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: calc(var(--ds-leading-xs) + var(--ds-space-4)) 0 var(--ds-space-3);
+  padding-right: var(--ds-space-3);
+  padding-left: var(--ds-space-8);
+}
+.v2m-chart-plot {
+  position: relative;
+  height: 168px;
+}
+.v2m-chart-line {
+  position: absolute;
+  right: calc(-1 * var(--ds-space-3));
+  left: calc(-1 * var(--ds-space-8));
+  height: 0;
+  border-top: 1px solid var(--ds-line);
+}
+.v2m-chart-line:last-of-type {
+  border-top-color: var(--ds-line-strong);
+}
+.v2m-chart-line > span {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.v2m-chart-axis {
+  position: relative;
+  height: var(--ds-leading-xs);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+.v2m-chart-axis > span {
+  position: absolute;
+  top: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.v2m-chart-axis > span:first-child:not(:only-child) {
+  translate: -20% 0;
+}
+.v2m-chart-axis > span:last-child:not(:only-child) {
+  translate: -80% 0;
+}
+:root .event-manage-tool .event-report-table table {
+  font-size: var(--ds-text-sm);
+}
+:root .event-manage-tool .event-report-table :is(th, td) {
+  padding: var(--ds-space-3) var(--ds-space-3) var(--ds-space-3) 0;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-ink);
+  vertical-align: top;
+}
+:root .event-manage-tool .event-report-table :is(th, td):last-child {
+  padding-right: 0;
+}
+:root .event-manage-tool .event-report-table tbody th {
+  font-weight: 500;
+}
+:root .event-manage-tool .event-report-table thead th {
+  padding-block: 0 var(--ds-space-2);
+  color: var(--ds-ink-3);
+  font-size: var(--ds-text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+:root .event-manage-tool .event-report-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+:root .event-manage-tool .event-report-table .event-report-number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+:root .event-manage-tool .event-report-table thead .event-report-number {
+  font-weight: 500;
+}
+.v2m-chart + .event-field-hint {
+  margin: 0;
+}
+:root .event-manage-tool .event-field-hint + :is(.event-report-table, .event-tracking-link) {
+  margin-top: var(--ds-space-5);
+}
+
+/* ---------- Event page settings ---------- */
+.v2m-publication-state {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-3);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 500;
+  line-height: var(--ds-leading-md);
+}
+/* A published page's state is a quiet button into its review. */
+button.v2m-publication-state {
+  min-height: 40px;
+  margin-inline: calc(-1 * var(--ds-space-3));
+  margin-block: calc(-1 * var(--ds-space-2)) var(--ds-space-1);
+  padding: 0 var(--ds-space-3);
+  border: 0;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--ds-dur-2) var(--ds-ease);
+}
+button.v2m-publication-state > svg {
+  color: var(--ds-ink-3);
+}
+button.v2m-publication-state:hover:not(:disabled) {
+  background: var(--ds-fill-1);
+}
+button.v2m-publication-state:focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  button.v2m-publication-state {
+    min-height: 44px;
+  }
+}
+.v2m-publication-state::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-ink-3);
+}
+.v2m-publication-state[data-state='open']::before {
+  background: var(--ds-success);
+}
+.v2m-publication-state[data-state='closed']::before {
+  background: var(--ds-warning);
+}
+.v2m-link-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+/* The public link is one field across the column; QR code and View page are quiet icon
+   utilities at its end, so the group keeps the list's edges at every width. */
+.v2m-link-actions > .ds-link-field {
+  flex: 1;
+}
+.v2m-link-actions > :not(.ds-link-field) {
+  flex: none;
+  color: var(--ds-ink-2);
+}
+/* View page is a link, which the shared phone rule for icon buttons does not reach. */
+@media (max-width: 640px), (pointer: coarse) {
+  :root .v2m-link-actions > a[data-size^='icon'] {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool .v2m-when-place {
+    display: block;
+  }
+  :root .event-manage-tool .v2m-when-place > [aria-hidden] {
+    display: none;
+  }
+  /* The place has its own line, so the date and time keep the two a wrapped value gets. */
+  :root .event-manage-tool .ds-value-row-value:has(> * > .v2m-when-place) {
+    -webkit-line-clamp: 3;
+  }
+}
+/* A row after the tool's own rows starts one group gap below them, with no divider. */
+:root .v2m-after {
+  margin: var(--ds-space-8) calc(-1 * var(--ds-space-3)) 0;
+}
+:root .event-manage-tool .event-rsvp-details {
+  display: grid;
+  gap: var(--ds-space-3);
+  margin: 0;
+}
+:root .event-manage-tool .event-rsvp-details > div {
+  display: grid;
+  gap: 2px;
+}
+:root .event-manage-tool .event-rsvp-details dt {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .event-manage-tool .event-rsvp-details dd {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+}
+
+/* Flat sections (label, control, hint as siblings) share the field rhythm. */
+:root .event-manage-tool .event-product-section > label:not(:has(input, select, textarea, button)) {
+  display: block;
+  margin: 0 0 var(--ds-space-2);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+}
+:root .event-manage-tool .event-product-section > label:has(input:not([type='checkbox']), select, textarea) {
+  display: grid;
+  gap: var(--ds-space-2);
+  margin: 0 0 var(--ds-space-5);
+}
+:root .event-manage-tool .event-product-section > :is(select, input, textarea, [data-slot='select-trigger'], .studio-date-field) {
+  margin-bottom: var(--ds-space-5);
+}
+:root .event-manage-tool .event-product-section > .event-field-hint {
+  margin: calc(-1 * var(--ds-space-3)) 0 var(--ds-space-5);
+}
+:root .event-manage-tool .event-product-section > p:not(.event-field-hint) {
+  margin: 0 0 var(--ds-space-1);
+}
+:root .event-manage-tool .event-product-section > p + [data-slot='button'] {
+  margin: var(--ds-space-2) 0 var(--ds-space-5);
+}
+:root .event-manage-tool .event-product-section > [data-slot='button'] + .event-field-hint {
+  margin-top: calc(-1 * var(--ds-space-3));
+}
+
+/* ---------- Details, Branding and Share accounts ---------- */
+:root .event-manage-tool .event-details-screen > .event-management-actions {
+  position: absolute;
+  top: calc(var(--ds-space-10) + 2px);
+  right: var(--ds-gutter);
+  height: var(--ds-space-10);
+  align-items: center;
+  padding: 0;
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool .event-details-screen > .event-management-actions {
+    top: calc(var(--ds-space-4) + 2px);
+  }
+}
+:root .event-manage-tool .event-management-more {
+  margin-top: var(--ds-space-3);
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-line);
+}
+:root .event-manage-tool .event-management-more > #event-more-details {
+  display: grid;
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool .event-management-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:root .event-manage-tool details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  min-height: 40px;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+:root .event-manage-tool details > summary::-webkit-details-marker {
+  display: none;
+}
+:root .event-manage-tool details > summary:hover {
+  color: var(--ds-ink);
+}
+/* A rarely changed setting folds into one value row: its name, its current
+   value, a chevron. Opening it shows the fields. */
+:root .event-manage-tool .v2m-value-disclosure > summary {
+  gap: var(--ds-space-3);
+  min-height: 52px;
+  color: var(--ds-ink);
+}
+:root .event-manage-tool .v2m-value-disclosure > summary > span:first-child:not(.ds-value-row-icon) {
+  flex: 1 1 auto;
+}
+:root .event-manage-tool .v2m-value-disclosure > summary > span:last-of-type {
+  color: var(--ds-ink-2);
+  font-weight: 400;
+  text-align: right;
+}
+:root .event-manage-tool .v2m-value-disclosure[open] {
+  display: grid;
+  gap: var(--ds-space-5);
+}
+/* Inside a value list a disclosure is one more row: the same hairline, hover
+   and chevron, which turns down while its fields show beneath. */
+:root .event-manage-tool .ds-value-list > .v2m-value-disclosure {
+  display: block;
+}
+:root .event-manage-tool .ds-value-list > .v2m-value-disclosure > summary.ds-value-row {
+  min-height: 52px;
+  padding: 0 var(--ds-space-3);
+  font-weight: 500;
+}
+:root .event-manage-tool .v2m-value-disclosure > summary > .ds-value-row-chevron {
+  transition: transform var(--ds-dur-2) var(--ds-ease);
+}
+:root .event-manage-tool .v2m-value-disclosure[open] > summary > .ds-value-row-chevron {
+  transform: rotate(90deg);
+}
+:root .event-manage-tool .v2m-value-disclosure-body {
+  display: grid;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-1) var(--ds-space-3) var(--ds-space-5);
+}
+:root .event-manage-tool .v2m-value-disclosure-body > :is(label, .event-form-grid, .event-field-hint) {
+  margin: 0;
+}
+:root .event-manage-tool .v2m-value-disclosure-body > label {
+  display: grid;
+  gap: var(--ds-space-2);
+  color: var(--ds-ink);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+}
+:root .event-manage-tool .v2m-value-disclosure-body > .v2m-disclosure-add {
+  justify-self: start;
+}
+/* A short text edited in place (the event's name, the host's first name) reads as the row's value:
+   ink-2 at the right with no box, ink and a caret while it is edited. */
+.ds-value-row > .ds-value-row-control:has(> .v2m-row-text) {
+  flex: 0 1 60%;
+  min-width: 0;
+}
+.ds-value-row-control > .v2m-row-text[data-slot='input'] {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  text-align: right;
+  text-overflow: ellipsis;
+}
+.ds-value-row-control > .v2m-row-text[data-slot='input']:focus {
+  outline: none;
+  color: var(--ds-ink);
+}
+.ds-value-row[data-control]:has(> .ds-value-row-control > .v2m-row-text:focus-visible) {
+  background: var(--ds-fill-1);
+}
+/* At rest it reads at the row's 14px; on a phone it grows to 16px only while focused, so iOS keeps
+   the page's zoom. */
+@media (max-width: 640px) {
+  .ds-value-row-control > .v2m-row-text[data-slot='input']:focus {
+    font-size: var(--ds-text-md);
+  }
+}
+/* Details is groups of rows one group gap apart (32px, 24 on phones), the first right under the head. */
+:root .event-manage-tool .event-details-screen > .event-management-form {
+  gap: var(--ds-space-8);
+}
+:root .event-manage-tool .event-details-screen > .event-management-form > :is(.event-management-section, .event-management-more) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool .event-details-screen > .event-management-form {
+    gap: var(--ds-space-6);
+  }
+}
+/* A disclosure row keeps its name on one line; its value gives way first and wraps. Only the
+   narrowest phones let a long name wrap too. */
+@media (min-width: 361px) {
+  :root .event-manage-tool .ds-value-list > .v2m-value-disclosure > summary > .ds-value-row-label {
+    flex: 1 0 auto;
+    white-space: nowrap;
+  }
+}
+:root .event-manage-tool .ds-value-list > .v2m-value-disclosure > summary > .ds-value-row-value {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool .ds-value-list > .v2m-value-disclosure > summary.ds-value-row {
+    min-height: 56px;
+  }
+}
+/* A short number edited in place sits where the chevron would. */
+:root .event-manage-tool .ds-value-row-control > .v2m-row-number {
+  width: 120px;
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .event-manage-tool .v2m-value-disclosure > summary > .ds-value-row-chevron {
+    transition: none;
+  }
+}
+:root .event-manage-tool .event-management-section > h2 {
+  margin: 0;
+  color: var(--ds-ink);
+  font-size: var(--ds-text-lg);
+  font-weight: 600;
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+
+/* ---------- One rhythm for every Manage tool ----------
+   32px under the title (24 on phones). Sections part by the 32px group gap (24 on
+   phones), never a rule. A section's name is the quiet group heading Manage
+   and Settings use, 8px above its first row or field. */
+@media (max-width: 640px) {
+  :root .event-shell .event-manage-tool > .event-product-heading {
+    margin-bottom: var(--ds-space-6);
+  }
+  :root .event-shell .event-manage-tool .event-product-section > header {
+    min-height: 40px;
+  }
+}
+:root .event-manage-tool :is(.event-product-section, .v2m-section) {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+:root .event-manage-tool * + :is(.event-product-section, .v2m-section),
+:root .event-manage-tool .event-product-section + * > .event-product-section:first-child,
+:root .event-manage-tool .event-page-block ~ .event-ticketing-fields > .event-product-form > .event-product-section:first-child {
+  margin-top: var(--ds-space-8);
+}
+:root .event-manage-tool .event-page-block {
+  margin-bottom: 0;
+}
+:root .event-manage-tool :is(.event-ticketing-toolbar, .v2m-title-actions) + :is(.event-product-section, .v2m-section) {
+  margin-top: 0;
+}
+:root .event-manage-tool .event-product-section > header {
+  min-height: 40px;
+  padding: 0;
+  border-bottom: 0;
+  box-sizing: border-box;
+}
+:root .event-manage-tool .event-product-section > header h2 {
+  margin: 0;
+}
+:root .event-manage-tool .event-management-form > :is(.event-management-section, .event-management-more) {
+  margin-top: var(--ds-space-5);
+  padding-top: 0;
+  border-top: 0;
+}
+:root .event-manage-tool :is(.event-product-section > header h2, .event-management-section > h2, .v2m-section-head h2) {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: normal;
+}
+:root .event-manage-tool .event-product-section > header {
+  margin-bottom: var(--ds-space-2);
+}
+:root .event-manage-tool .event-management-section {
+  gap: var(--ds-space-2);
+}
+:root .event-manage-tool :is(.event-product-section, .event-management-section) > .ds-value-list:not(:last-child) {
+  margin-bottom: var(--ds-space-3);
+}
+@media (max-width: 640px) {
+  :root .event-manage-tool * + :is(.event-product-section, .v2m-section),
+  :root .event-manage-tool .event-product-section + * > .event-product-section:first-child,
+  :root .event-manage-tool .event-page-block ~ .event-ticketing-fields > .event-product-form > .event-product-section:first-child {
+    margin-top: var(--ds-space-6);
+  }
+  :root .event-manage-tool :is(.event-ticketing-toolbar, .v2m-title-actions) + :is(.event-product-section, .v2m-section) {
+    margin-top: 0;
+  }
+  :root .event-manage-tool .event-management-form > :is(.event-management-section, .event-management-more) {
+    margin-top: var(--ds-space-3);
+  }
+}
+/* One hairline rule for every value list (docs/DESIGN-SYSTEM.md, "hairline inset to the text").
+   Each row after the first draws its line from its own label's edge, after the icon when it has
+   one. A row may sit in a wrapper (a disclosure's summary, an account with its detail) or after a
+   hidden input (a date's screen-reader value, a choice's proxy), so rows find their predecessor
+   through the general sibling rather than the adjacent one. */
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row, :has(> .ds-value-row)) ~ .ds-value-row::before,
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row, :has(> .ds-value-row)) ~ * > .ds-value-row:first-child::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--ds-space-3);
+  left: var(--ds-space-3);
+  border-top: 1px solid var(--ds-line);
+  opacity: 1;
+  transition: opacity var(--ds-dur-2) var(--ds-ease);
+}
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row, :has(> .ds-value-row)) ~ .ds-value-row:has(> .ds-value-row-icon)::before,
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row, :has(> .ds-value-row)) ~ * > .ds-value-row:first-child:has(> .ds-value-row-icon)::before {
+  left: calc(var(--ds-space-3) * 2 + 16px);
+}
+/* A hovered row's fill replaces its own line and the one under it. */
+:root :is(.ds-value-list, .studio-value-list) .ds-value-row:not([data-control]):is(:hover, :focus-visible)::before,
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row, :has(> .ds-value-row)):has(> .ds-value-row:not([data-control]):is(:hover, :focus-visible)) + .ds-value-row::before,
+:root :is(.ds-value-list, .studio-value-list) > .ds-value-row:not([data-control]):is(:hover, :focus-visible) + .ds-value-row::before,
+:root :is(.ds-value-list, .studio-value-list) > :is(.ds-value-row:not([data-control]):is(:hover, :focus-visible), :has(> .ds-value-row:not([data-control]):is(:hover, :focus-visible))) + * > .ds-value-row:first-child::before {
+  opacity: 0;
+}
+.v2m-danger-text {
+  color: var(--studio-danger-text);
+}
+
+/* ---------- Posts ---------- */
+/* Sandbox is one quiet line with a dot, not a dashed box. */
+:root .v2m-sandbox,
+:root :is(.event-manage-tool, .studio-inbox, .studio-settings-screen) .social-sandbox {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+}
+:root .v2m-sandbox::before,
+:root :is(.event-manage-tool, .studio-inbox, .studio-settings-screen) .social-sandbox::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-warning);
+}
+@media (max-width: 640px) {
+  :root .event-monitoring-filters {
+    flex-wrap: wrap;
+  }
+  :root .event-monitoring-filters > .studio-choice {
+    max-width: 100%;
+  }
+}
+
+:root .event-manage-tool .event-post-row-heading time {
+  white-space: nowrap;
+}
+/* The count over the posts, at the size of the other tools' leading counts. */
+.v2m-posts-summary {
+  margin: 0 0 var(--ds-space-1);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-lg);
+  letter-spacing: var(--ds-track-lg);
+}
+.v2m-posts-summary > b {
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+/* The sandbox label belongs to the count above it; the posts start one group gap below. */
+.v2m-posts-summary + .v2m-sandbox {
+  margin-bottom: var(--ds-space-6);
+}
+/* The platform mark is a small disc on the thumbnail's bottom-right corner, ringed in the surface,
+   so the poster's face stays clear. */
+:root .event-manage-tool .event-post-thumb[data-art] > .social-mark {
+  right: -4px;
+  bottom: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-surface);
+  box-shadow: 0 0 0 2px var(--ds-surface);
+}
+:root .event-manage-tool .event-post-thumb[data-art] > .social-mark svg {
+  width: 11px;
+  height: 11px;
+}
+@media (max-width: 640px) {
+  /* The row keeps the list's 12px bleed, so its thumbnail sits on the 20px gutter. */
+  :root .event-manage-tool .event-post-row {
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    padding-inline: var(--ds-space-3);
+  }
+}
+
+/* ---------- Settings ---------- */
+:root .studio-settings-list .settings-identity {
+  min-height: 72px;
+  margin-bottom: var(--ds-space-2);
+}
+:root .studio-settings-list .settings-identity > span {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+:root .studio-settings-list .settings-identity strong {
+  font-size: var(--ds-text-md);
+  font-weight: 600;
+  line-height: var(--ds-leading-md);
+}
+.settings-identity-avatar {
+  width: 44px;
+  height: 44px;
+}
+:root :is(.settings-identity-avatar, .studio-settings-screen [data-slot='avatar']) > [data-slot='avatar-fallback'] {
+  background: var(--ds-fill-2);
+  color: var(--ds-ink-2);
+}
+:root .studio-settings-screen .settings-session-actions {
+  justify-content: flex-start;
+}
+:root .settings-session-actions [data-slot='button'][data-variant='ghost'].account-delete-trigger {
+  color: var(--studio-danger-text);
+}
+:root .studio-value-row > span.settings-identity-avatar {
+  flex: 0 0 auto;
+}
+:root .studio-settings-screen .authenticator-method {
+  flex-wrap: nowrap;
+}
+
+/* Connected accounts: the toolbar joins the title row; rows are one
+   three-line block of name, handle and health. */
+:root .studio-settings-screen {
+  position: relative;
+}
+:root .studio-settings-screen .social-accounts {
+  display: grid;
+  gap: var(--ds-space-4);
+}
+/* Each connection is one value row; its detail opens beneath it. */
+:root .social-accounts .social-connection {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:root .social-accounts .social-connection .ds-value-row-icon :is(svg, img, span) {
+  width: 16px;
+  height: 16px;
+}
+:root .social-accounts .social-connection-detail {
+  display: grid;
+  gap: var(--ds-space-2);
+  padding: 0 var(--ds-space-3) var(--ds-space-4) calc(var(--ds-space-3) * 2 + 16px);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+}
+:root .social-accounts .social-connection-detail p {
+  margin: 0;
+}
+:root .social-accounts .social-connection-actions,
+:root .social-accounts .social-disconnect-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+:root .social-accounts .social-disconnect-confirm > p {
+  flex-basis: 100%;
+}
+:root .social-accounts .social-disconnect[data-slot='button'] {
+  color: var(--studio-danger-text);
+}
+:root .studio-settings-screen .event-settings-content > p.text-muted-foreground {
+  color: var(--ds-ink-2);
+}
+
+/* Empty lists are one quiet line where the rows would be; the add action
+   stays where it always is. */
+:root .event-manage-tool .event-product-empty {
+  padding: var(--ds-space-4) 0;
+}
+:root .event-manage-tool .event-product-empty h3 {
+  max-width: none;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-sm);
+  font-weight: 500;
+  line-height: var(--ds-leading-sm);
+  letter-spacing: 0;
+}
+:root .event-manage-tool .v2m-start {
+  align-self: flex-start;
+}
+@media (max-width: 640px), (pointer: coarse) {
+  :root .event-manage-tool label.event-checkbox-label {
+    min-height: 44px;
+  }
+}
+:root .social-accounts .social-connection > .ds-value-row {
+  width: 100%;
+}

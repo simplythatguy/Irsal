@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Irsal · Local Design Evaluation</title>
+<link rel="stylesheet" href="/app/poster-fonts.css">
+<style>body{margin:0;background:#ece9e4;color:#201c19;font:14px system-ui}header{position:sticky;top:0;background:#fff;padding:18px 28px;z-index:10;display:flex;align-items:center;gap:20px}button{border:0;border-radius:8px;padding:10px 16px;background:#c93600;color:#fff;cursor:pointer}#status{margin-left:auto}main{padding:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}article{background:#fff;padding:14px;align-self:start}article img{width:100%;display:block}article p{white-space:pre-wrap;line-height:1.6}pre{white-space:pre-wrap;font-size:12px}h1{font-size:17px}h2{font-size:15px}</style>
+<header><h1>Irsal · Local design evaluation</h1><span id="status">Ready</span></header><main id="gallery"></main>
+<script type="module">
+import { designPreview, reviewDesign } from '/lib/design-pipeline.ts';
+import { fitTextFrames } from '/lib/design-audit.ts';
+import { browserTextMeasurer, loadPosterFonts } from '/lib/typography.ts';
+import { previewImage, exportSvg } from '/lib/export.ts';
+import { api } from '/lib/client.ts';
+import { layersForFormat, sampleCampaign } from '/lib/document.ts';
+const host='http://127.0.0.1:3001';
+const state={status:'ready',round:null,results:[],active:{}};
+window.qualityLab=state;
+window.stopBenchmark=()=>{state.stopRequested=true;return 'No new cases will start; in-flight work will finish and be saved.';};
+async function put(path,value){const response=await fetch(host+path,{method:'POST',headers:{'Content-Type': typeof value==='string'?'text/plain':'application/json'},body:typeof value==='string'?value:JSON.stringify(value)});if(!response.ok)throw Error(await response.text());}
+async function saveImage(path,data){const blob=await fetch(data).then(r=>r.blob());const response=await fetch(host+path,{method:'POST',body:blob});if(!response.ok)throw Error(await response.text());}
+async function report(){document.querySelector('#status').textContent=state.status+' · '+state.results.length+' complete';await put('/state',state);if(state.round)await put('/artifacts/round-'+state.round+'/common/live-state.json',state);}
+function show(id,src,details){const card=document.createElement('article');const h=document.createElement('h2');h.textContent=id;const image=new Image();image.src=src;const p=document.createElement('p');p.textContent=details;card.append(h,image,p);document.querySelector('#gallery').append(card);}
+async function evaluateFormats(brief,result,folder){
+  const started=performance.now();const formats=['story','square','landscape','print'];
+  const master=await designPreview(result.document,'portrait',640);
+  const log={status:'running',timings:{},reviews:[],formats:{}};
+  const original=structuredClone(result.document);
+  try{
+    const adapted=await api('/api/generate/formats',{method:'POST',body:JSON.stringify({document:result.document,master,formats})});
+    log.timings.adaptation_ms=Math.round(performance.now()-started);
+    result.document=adapted.document;result.reflow=false;result.reviewed=['portrait'];result.selectionIssues=[];
+    await put(folder+'/formats-before-review.json',result);
+    const reviewStarted=performance.now();
+    try{result.document=await reviewDesign(result,brief,formats,text=>{state.active[folder]=text;},async(review,ms)=>{log.reviews.push({verdict:review.verdict,issues:review.issues,elapsedMs:ms});await put(folder+'/formats-review-'+log.reviews.length+'.json',review);});}
+    catch(error){log.status='review-failed';log.error=error.message;}
+    log.timings.review_ms=Math.round(performance.now()-reviewStarted);
+    for(const format of formats){
+      const preview=await designPreview(result.document,format,640);
+      const actual=layersForFormat(result.document,format);
+      const missing=original.layers.filter(l=>!actual.some(a=>a.id===l.id&&a.type===l.type&&!a.hidden&&(a.opacity??1)>0));
+      const altered=original.layers.filter(l=>l.type==='text'&&actual.find(a=>a.id===l.id)?.text!==l.text);
+      log.formats[format]={issues:preview.issues,metrics:preview.metrics,preservedContent:!missing.length&&!altered.length,missing:missing.map(l=>l.id),alteredText:altered.map(l=>l.id)};
+      await saveImage(folder+'/format-'+format+'.jpg',preview.image);
+      await put(folder+'/format-'+format+'.svg',await exportSvg(result.document,format));
+      show(folder+' · '+format,preview.image,preview.issues.join('\n')||'Awaiting independent visual comparison with master');
+    }
+    log.status=log.status==='running'?(Object.values(log.formats).some(f=>f.issues.length||!f.preservedContent)?'diagnostics-failed':'ready'):log.status;
+  }catch(error){log.status='failed';log.error=error.message;log.httpStatus=error.status;}
+  log.timings.total_ms=Math.round(performance.now()-started);
+  await put(folder+'/formats-result.json',result);await put(folder+'/formats-evaluation.json',log);
+  return log;
+}
+async function evaluate(brief,result,folder,started=performance.now()){
+  const log={brief,timings:result.timings??{},reviews:[],attempts:[],startedAt:new Date().toISOString()};
+  await put(folder+'/generation.json',result);
+  const renderStarted=performance.now();
+  const candidates=[];
+  for(const [i,document] of (result.candidates??[result.document]).entries()){
+    await loadPosterFonts(document);
+    const fitted=fitTextFrames(document,['portrait'],browserTextMeasurer());
+    const preview=await designPreview(fitted,'portrait',640);
+    await saveImage(folder+'/candidate-'+i+'.jpg',preview.image);
+    await put(folder+'/candidate-'+i+'.json',{document:fitted,metrics:preview.metrics,issues:preview.issues});
+    candidates.push({document:fitted,preview});
+  }
+  log.timings.candidate_render_ms=Math.round(performance.now()-renderStarted);
+  const selectStart=performance.now();
+  const choice=await api('/api/generate/select',{method:'POST',body:JSON.stringify({brief,candidates})});
+  log.timings.selection_ms=Math.round(performance.now()-selectStart); log.choice=choice;
+  result.document=candidates[choice.index].document; result.candidates=undefined; result.selection=choice.reason; result.selectionIssues=choice.issues;
+  if(choice.verdict==='redesign'){
+    log.status='redesign';log.timings.total_ms=Math.round(performance.now()-started);
+    await put(folder+'/evaluation.json',log);show(folder,candidates[choice.index].preview.image,choice.reason);return {log,result};
+  }
+  result.reviewed=choice.verdict==='ready'&&!candidates[choice.index].preview.issues.length?['portrait']:[];
+  const reviewStart=performance.now();
+  try{result.document=await reviewDesign(result,brief,['portrait'],async text=>{state.active[folder]=text;await report();},async(review,elapsedMs)=>{log.reviews.push({verdict:review.verdict,issues:review.issues,changed:review.changed,elapsedMs});await put(folder+'/review-'+log.reviews.length+'.json',review);});}
+  catch(error){log.status='review-failed';log.error=error.message;}
+  log.timings.review_ms=Math.round(performance.now()-reviewStart);
+  const final=await designPreview(result.document,'portrait',640);
+  log.issues=final.issues;log.metrics=final.metrics;log.status??=final.issues.length?'diagnostics-failed':'ready';
+  log.timings.total_ms=Math.round(performance.now()-started);
+  await saveImage(folder+'/final.jpg',final.image);
+  await put(folder+'/final.svg',await exportSvg(result.document,'portrait'));
+  await put(folder+'/result.json',result);await put(folder+'/evaluation.json',log);
+  show(folder,final.image,choice.reason+'\n'+log.status+' · '+Math.round(log.timings.total_ms/1000)+' seconds');
+  return {log,result};
+}
+window.resumeSaved=async(round,id)=>{state.status='running';state.round=round;state.active={[id]:'Rendering saved generation'};await report();const folder='/artifacts/round-'+round+'/'+id;const dataset=await fetch(host+'/cases').then(r=>r.json());const entry=dataset.cases.find(c=>c.id===id);const result=await fetch(host+folder+'/generation.json').then(r=>r.json());try{const output=await evaluate(entry.brief,result,folder,performance.now()-(result.timings?.server_total_ms??0));output.log.resumedAfterBrowserStall=true;await put(folder+'/evaluation.json',output.log);state.results.push({id,...output.log});}catch(error){state.error=error.message;}state.active={};state.status='complete';await report();};
+window.runPilot=async()=>{state.status='Reviewing BuildFest';await report();try{const pilot=await fetch(host+'/pilot').then(r=>r.json());const output=await evaluate(pilot.brief,pilot.result,'/artifacts/pilot/buildfest');state.results.push({id:'buildfest',...output.log});window.pilotResult=output.result;state.status='Pilot complete';}catch(error){state.status='Pilot failed';state.error=error.message;}await report();return state.status;};
+
+window.runBenchmark=async(round,ids,concurrency=2,feedback={},withFormats=false)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const dataset=await fetch(host+'/cases').then(r=>r.json());
+  let cases=dataset.cases.filter(c=>!ids||ids.includes(c.id));
+  if(!ids){const groups=[...new Set(cases.map(c=>c.category))].map(category=>cases.filter(c=>c.category===category));cases=[];while(groups.some(group=>group.length))for(const group of groups)if(group.length)cases.push(group.shift());}
+  const existing=await fetch(host+'/files').then(r=>r.json());
+  if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('This round already has artifacts; choose a new round to preserve every attempt.');
+  state.status='running';state.round=round;state.results=[];state.active={};state.stopRequested=false;document.querySelector('#gallery').replaceChildren();await report();
+  let cursor=0; let stopped=false; let consecutiveRequestErrors=0;
+  await Promise.all(Array.from({length:Math.min(concurrency,cases.length)},async()=>{
+    while(!stopped&&!state.stopRequested&&cursor<cases.length){const entry=cases[cursor++];const folder='/artifacts/round-'+round+'/'+entry.id;state.active[entry.id]='Creating';await report();const started=performance.now();let output;
+      try{await put(folder+'/request.json',{id:entry.id,brief:entry.brief,promptHash:entry.sha256,creativeFeedback:feedback[entry.id]??null,startedAt:new Date().toISOString()});const result=await api('/api/generate',{method:'POST',body:JSON.stringify({brief:entry.brief,...(feedback[entry.id]?{creativeFeedback:feedback[entry.id]}:{})})});consecutiveRequestErrors=0;output=await evaluate(entry.brief,result,folder,started);if(withFormats&&output.log.status==='ready')output.log.formatEvaluation=await evaluateFormats(entry.brief,output.result,folder);state.results.push({id:entry.id,category:entry.category,...output.log});}
+      catch(error){const log={id:entry.id,category:entry.category,brief:entry.brief,status:'failed',error:error.message,httpStatus:error.status,failedStage:error.failedStage,timings:{...error.timings,total_ms:Math.round(performance.now()-started)}};await put(folder+'/evaluation.json',log);state.results.push(log);if(error.status===429){stopped=true;state.error=error.message;}else if(error.status===400||/schema constraint|complexity|request format/i.test(error.message)){consecutiveRequestErrors++;if(consecutiveRequestErrors>=2){stopped=true;state.error=error.message;}}}
+      delete state.active[entry.id];delete state.active[folder];await report();
+    }
+  }));state.status=stopped?'provider-limited':state.stopRequested?'stopped':'complete';await report();return state;
+};
+window.runFormatBenchmark=async(sourceRound,round,ids,concurrency=2)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const existing=await fetch(host+'/files').then(r=>r.json());
+  if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('Use a new round to preserve artifacts');
+  const dataset=await fetch(host+'/cases').then(r=>r.json());const cases=dataset.cases.filter(c=>ids.includes(c.id));
+  state.status='running';state.round=round;state.results=[];state.active={};await report();let cursor=0;
+  await Promise.all(Array.from({length:Math.min(concurrency,cases.length)},async()=>{while(cursor<cases.length){const c=cases[cursor++];const folder='/artifacts/round-'+round+'/'+c.id;state.active[c.id]='Adapting sizes';await report();try{const result=await fetch(host+'/artifacts/round-'+sourceRound+'/'+c.id+'/result.json').then(r=>{if(!r.ok)throw Error('Master missing');return r.json();});await put(folder+'/request.json',{sourceRound,id:c.id,brief:c.brief,promptHash:c.sha256});await put(folder+'/generation.json',result);const preview=await designPreview(result.document,'portrait',640);await saveImage(folder+'/final.jpg',preview.image);const log=await evaluateFormats(c.brief,result,folder);state.results.push({id:c.id,...log});}catch(error){state.results.push({id:c.id,status:'failed',error:error.message});}delete state.active[c.id];delete state.active[folder];await report();}}));state.status='complete';await report();
+};
+window.refineSaved=async(sourceRound,round,id,critique,withFormats=true)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const existing=await fetch(host+'/files').then(r=>r.json());
+  if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('Choose a fresh round');
+  const dataset=await fetch(host+'/cases').then(r=>r.json());const entry=dataset.cases.find(c=>c.id===id);if(!entry)throw Error('Unknown case');
+  const source='/artifacts/round-'+sourceRound+'/'+id;let saved=await fetch(host+source+'/result.json');
+  if(!saved.ok){const generation=await fetch(host+source+'/generation.json').then(r=>r.json());const evaluation=await fetch(host+source+'/evaluation.json').then(r=>r.json());const candidate=await fetch(host+source+'/candidate-'+evaluation.choice.index+'.json').then(r=>r.json());saved={json:async()=>({...generation,document:candidate.document})};}
+  const previous=await saved.json();const current={...sampleCampaign(),brief:entry.brief,event:previous.event,document:previous.document};
+  const folder='/artifacts/round-'+round+'/'+id;state.status='running';state.round=round;state.results=[];state.active={[id]:'Refining existing artwork'};await report();const started=performance.now();
+  try{
+    await put(folder+'/request.json',{sourceRound,id,brief:entry.brief,promptHash:entry.sha256,critique,mode:'existing-artwork refinement'});
+    const result=await api('/api/generate',{method:'POST',body:JSON.stringify({brief:critique,current,currentPreview:await designPreview(previous.document,'portrait',640)})});
+    const beforeAssets=new Set(previous.document.layers.flatMap(l=>l.src?[l.src]:[]));
+    if(result.document.layers.some(l=>l.src&&!beforeAssets.has(l.src)))throw Error('An artwork reuse refinement unexpectedly generated a new asset');
+    const output=await evaluate(entry.brief,result,folder,started);
+    if(withFormats&&output.log.status==='ready')output.log.formatEvaluation=await evaluateFormats(entry.brief,output.result,folder);
+    state.results.push({id,...output.log});
+  }catch(error){const log={id,status:'failed',error:error.message,httpStatus:error.status,timings:{total_ms:Math.round(performance.now()-started)}};state.results.push(log);await put(folder+'/evaluation.json',log);}
+  state.active={};state.status='complete';await report();
+};
+window.reviewSavedRound=async(sourceRound,round,ids,concurrency=2)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const existing=await fetch(host+'/files').then(r=>r.json());if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('Use a new round');
+  const dataset=await fetch(host+'/cases').then(r=>r.json());const cases=dataset.cases.filter(c=>ids.includes(c.id));
+  state.status='running';state.round=round;state.results=[];state.active={};await report();let cursor=0;
+  await Promise.all(Array.from({length:Math.min(concurrency,cases.length)},async()=>{while(cursor<cases.length){const entry=cases[cursor++];const folder='/artifacts/round-'+round+'/'+entry.id;state.active[entry.id]='Recovering saved generation';await report();try{
+    const result=await fetch(host+'/artifacts/round-'+sourceRound+'/'+entry.id+'/generation.json').then(r=>{if(!r.ok)throw Error('Saved generation missing');return r.json();});
+    await put(folder+'/request.json',{sourceRound,id:entry.id,brief:entry.brief,promptHash:entry.sha256,mode:'Recover saved generation after browser stall; no new artwork or composition calls'});
+    const output=await evaluate(entry.brief,result,folder);output.log.resumedAfterBrowserStall=true;output.log.timings.recovery_client_ms=output.log.timings.total_ms;delete output.log.timings.total_ms;await put(folder+'/evaluation.json',output.log);state.results.push({id:entry.id,...output.log});
+  }catch(error){const log={id:entry.id,status:'recovery-failed',error:error.message};await put(folder+'/evaluation.json',log);state.results.push(log);}delete state.active[entry.id];delete state.active[folder];await report();}}));state.status='complete';await report();return state;
+};
+window.renderModelComparison=async(round)=>{
+  const dataset=await fetch(host+'/cases').then(r=>r.json());const rendered=[];
+  for(const entry of dataset.cases){
+    const folder='/artifacts/round-'+round+'/'+entry.id;
+    const response=await fetch(host+folder+'/generation.json');if(!response.ok)continue;
+    const result=await response.json();const log={id:entry.id,brief:entry.brief,mode:'matched model comparison; native rendered pixels',candidates:[]};
+    for(const [index,document] of result.candidates.entries()){
+      await loadPosterFonts(document);const fitted=fitTextFrames(document,['portrait'],browserTextMeasurer());const preview=await designPreview(fitted,'portrait',640);
+      await saveImage(folder+'/compare-candidate-'+index+'.jpg',preview.image);await put(folder+'/compare-candidate-'+index+'.svg',await exportSvg(fitted,'portrait'));await put(folder+'/compare-candidate-'+index+'.json',{document:fitted,metrics:preview.metrics,issues:preview.issues,artwork:preview.artwork});
+      log.candidates.push({index,metrics:preview.metrics,issues:preview.issues});
+    }
+    await put(folder+'/rendered-comparison.json',log);rendered.push({id:entry.id,count:log.candidates.length});
+  }
+  return rendered;
+};
+// Local regression only: it never calls an AI endpoint or writes the user's library.
+window.refineSavedFormats=async(sourceRound,round,id,formats,feedback)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const existing=await fetch(host+'/files').then(r=>r.json());if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('Use a new round');
+  const dataset=await fetch(host+'/cases').then(r=>r.json());const entry=dataset.cases.find(c=>c.id===id);
+  const source='/artifacts/round-'+sourceRound+'/'+id;let response=await fetch(host+source+'/formats-result.json');if(!response.ok)response=await fetch(host+source+'/result.json');if(!response.ok)throw Error('Saved source missing');
+  const result=await response.json();const original=structuredClone(result.document);if(formats.includes('custom'))result.document.customSize={width:1600,height:900};
+  const folder='/artifacts/round-'+round+'/'+id;state.status='running';state.round=round;state.results=[];state.active={[id]:'Refining selected sizes'};await report();
+  const started=performance.now();const log={id,sourceRound,mode:'Existing-artwork ratio refinement',formats:{},timings:{},reviews:[]};
+  try{
+    await put(folder+'/request.json',{sourceRound,id,brief:entry.brief,promptHash:entry.sha256,formats,feedback});
+    const master=await designPreview(result.document,'portrait',640);
+    const adapted=await api('/api/generate/formats',{method:'POST',body:JSON.stringify({document:result.document,master,formats,feedback})});log.timings.adaptation_ms=Math.round(performance.now()-started);
+    result.document=adapted.document;result.reviewed=['portrait'];result.selectionIssues=[];
+    await put(folder+'/formats-before-review.json',result);
+    try{result.document=await reviewDesign(result,entry.brief,formats,text=>{state.active[id]=text;},async(review,ms)=>{log.reviews.push({verdict:review.verdict,issues:review.issues,elapsedMs:ms});await put(folder+'/formats-review-'+log.reviews.length+'.json',review);});}
+    catch(error){log.status='review-failed';log.error=error.message;}
+    for(const format of formats){const preview=await designPreview(result.document,format,640);const actual=layersForFormat(result.document,format);log.formats[format]={issues:preview.issues,metrics:preview.metrics,artwork:preview.artwork,preservedContent:original.layers.every(l=>actual.some(a=>a.id===l.id&&a.type===l.type&&a.text===l.text&&a.src===l.src&&!a.hidden))};await saveImage(folder+'/format-'+format+'.jpg',preview.image);await put(folder+'/format-'+format+'.svg',await exportSvg(result.document,format));}
+    log.status??='rendered';await put(folder+'/formats-result.json',result);
+  }catch(error){log.status='failed';log.error=error.message;log.httpStatus=error.status;}
+  log.timings.total_ms=Math.round(performance.now()-started);await put(folder+'/formats-evaluation.json',log);state.results.push(log);state.active={};state.status='complete';await report();
+};
+window.runSavedRegression=async(round,sources)=>{
+  if(state.status==='running')throw Error('A round is already running');
+  const existing=await fetch(host+'/files').then(r=>r.json());
+  if(existing.some(path=>path==='round-'+round||path.replaceAll('\\','/').startsWith('round-'+round+'/')))throw Error('Use a fresh round');
+  const {validateDesign,assetSet}=await import('/lib/design-engine.ts');
+  state.status='running';state.round=round;state.results=[];state.active={};await report();
+  for(const {sourceRound,id} of sources){
+    const folder='/artifacts/round-'+round+'/'+id;state.active[id]='Local regression: rendering six sizes';await report();
+    const log={id,sourceRound,mode:'Saved-artifact regression, no new AI calls; automatic fallback layouts are not approved adaptations',formats:{}};
+    try{
+      const saved=await fetch(host+'/artifacts/round-'+sourceRound+'/'+id+'/result.json').then(r=>{if(!r.ok)throw Error('Source result missing');return r.json();});
+      const original=structuredClone(saved.document);original.customSize={width:1600,height:900};
+      await loadPosterFonts(original);
+      const doc=fitTextFrames(original,['portrait','story','square','landscape','print','custom'],browserTextMeasurer());
+      validateDesign(doc,assetSet(original));
+      const canonical=original.layers.map(l=>[l.id,l.type,l.text,l.src]);
+      for(const format of ['portrait','story','square','landscape','print','custom']){
+        const started=performance.now();const preview=await designPreview(doc,format,640);
+        const actual=layersForFormat(doc,format);const content=actual.map(l=>[l.id,l.type,l.text,l.src]);
+        log.formats[format]={renderMs:Math.round(performance.now()-started),issues:preview.issues,metrics:preview.metrics,artwork:preview.artwork,preservedContent:JSON.stringify(content)===JSON.stringify(canonical),authoredLayout:format==='portrait'||!!original.overrides[format]};
+        await saveImage(folder+'/format-'+format+'.jpg',preview.image);
+        await put(folder+'/format-'+format+'.svg',await exportSvg(doc,format));
+      }
+      log.status='rendered';await put(folder+'/result.json',{...saved,document:doc});
+    }catch(error){log.status='failed';log.error=error.message;}
+    await put(folder+'/evaluation.json',log);state.results.push(log);delete state.active[id];await report();
+  }
+  state.status='complete';await report();return state.results;
+};
+state.status='ready';await report();
+</script></html>

@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irsal redesign prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{--nav:#EFEEEE;--bg:#FFFFFF;--ink:#18181B;--muted:#6B6B6F;--line:#E7E5E4;--soft:#F4F3F2;--fill:#D93800;--fill-hover:#C43200;--on-fill:#fff;--accent:#FF4500;--brand-text:#B83200;--danger:#FF2C2C;--danger-text:#BD2028;--ok-text:#18794E;--scrim:rgba(24,24,27,.32)}
+.app.dark{--nav:#262626;--bg:#202020;--ink:#F4F4F5;--muted:#A3A3A8;--line:#343434;--soft:#2C2C2C;--brand-text:#FF956F;--danger-text:#FF8585;--ok-text:#5BD49A;--scrim:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+
+/* Prototype harness (not part of the design) */
+.harness{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:0 0 12px;font-size:12px;color:var(--foreground,#555)}
+.harness .group{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.harness button{height:28px;padding:0 10px;border-radius:8px;opacity:.72}
+.harness button[aria-pressed=true]{opacity:1;background:var(--secondary,#e9e9e9);font-weight:500}
+.harness .sep{width:1px;height:18px;background:var(--border,#ddd)}
+.harness .variants{width:100%;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.harness .variants:empty{display:none}
+.stage{position:relative;width:100%}
+.scaler{transform-origin:0 0;position:absolute;left:0;top:0}
+.device{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.device.phone{border-radius:36px;box-shadow:0 0 0 10px #111,0 0 0 11px #333}
+
+/* App */
+.app{position:relative;width:100%;height:100%;container:app/inline-size;background:var(--nav);color:var(--ink);font-size:14px;line-height:20px;display:flex;flex-direction:column;overflow:hidden}
+.topbar{height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;background:var(--nav)}
+.topbar .title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .spacer{flex:1}
+.mark{width:22px;height:19px;display:block}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;flex:none;position:relative}
+.icon-btn:hover{background:var(--soft)}
+.icon-btn:focus-visible,.btn:focus-visible,.row:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.icon-btn .dot{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.avatar{width:28px;height:28px;border-radius:50%;background:#D7D3CE;display:grid;place-items:center;font-size:11px;font-weight:600;color:#3A3A3A}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.content{flex:1;min-height:0;background:var(--bg);border-top-left-radius:10px;overflow:auto;position:relative}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 48px 140px}
+.narrow{max-width:720px}
+h1{font-size:28px;line-height:1.3;letter-spacing:-.025em;font-weight:600;margin:0}
+h2{font-size:16px;line-height:20px;font-weight:600;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12px;line-height:16px}
+
+.btn{height:40px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;white-space:nowrap;transition:background-color .15s,border-color .15s,opacity .15s}
+.btn.primary{background:var(--fill);color:var(--on-fill)}
+.btn.primary:hover{background:var(--fill-hover)}
+.btn.primary[aria-disabled=true]{opacity:.4;pointer-events:none}
+.btn.outline{border:1px solid var(--line);background:var(--bg)}
+.btn.outline:hover{background:var(--soft)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{background:var(--danger);color:#18181b}
+.btn.wide{width:100%}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--soft);gap:2px}
+.seg button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:9px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* Home */
+.home-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.day{position:sticky;top:0;background:var(--bg);padding:16px 0 8px;font-weight:600;display:flex;gap:6px;z-index:1}
+.day span{font-weight:400;color:var(--muted)}
+.ev-row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:8px;margin:0 -8px;border-radius:14px}
+.ev-row:hover{background:var(--soft)}
+.ev-row img,.thumb-empty{width:56px;height:70px;border-radius:6px;object-fit:cover;flex:none;background:var(--soft)}
+.ev-row .t{font-weight:600;font-size:15px}
+.ev-row .m{color:var(--muted);font-size:13px}
+.ev-row .s{margin-left:auto;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+.s.attn{color:var(--brand-text);font-weight:500}
+.past-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:24px 0 8px;color:var(--muted);font-weight:500}
+.past-toggle hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}
+
+/* Event page */
+.event{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:start}
+.poster{width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft);display:block;position:relative}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .edit{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);color:#18181b;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.poster-col{position:sticky;top:40px}
+.sizes{display:flex;gap:14px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.ev-title{font-size:36px;line-height:1.15;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
+.facts{display:grid;gap:4px;margin-bottom:16px}
+.facts .f{display:flex;gap:10px;align-items:center}
+.status{font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.status.ok{color:var(--ok-text)}
+.status.attn{color:var(--brand-text)}
+.status.wait{color:#9A6700}
+.app.dark .status.wait{color:#E3B341}
+.progress{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:-8px 0 16px;max-width:420px}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .5s ease}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.actions .primary{min-width:140px}
+.quiet-actions{display:none}
+.task{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:16px 0 24px;width:100%;text-align:left}
+.task .box{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;flex:none;transition:background .2s,border-color .2s}
+.task.done .box{background:var(--accent);border-color:var(--accent);color:#fff}
+.task .tt{flex:1;transition:opacity .3s}
+.task.done .tt{text-decoration:line-through;color:var(--muted)}
+.task .due{color:var(--muted);font-size:13px}
+.invite-note{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin:-4px 0 16px;color:var(--ink)}
+.section{margin-top:28px}
+.section h2{margin-bottom:8px}
+.about{max-width:560px}
+.map{height:150px;border-radius:12px;overflow:hidden;position:relative;background:#E9E6DF;margin-top:10px}
+.app.dark .map{background:#2E2D2A}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{position:absolute;left:58%;top:36%;transform:translate(-50%,-100%);color:var(--accent)}
+.map .pin svg{position:static;width:30px;height:30px;fill:var(--accent);stroke:#fff;stroke-width:1.4}
+.host-line{display:flex;align-items:center;gap:10px}
+.org{width:32px;height:32px;border-radius:50%;background:#1F3A5F;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+
+/* Composer */
+.composer{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 32px));min-height:48px;border-radius:16px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 6px 24px rgba(0,0,0,.08);display:flex;align-items:center;gap:4px;padding:4px 6px;z-index:5}
+.composer input{flex:1;border:0;outline:0;background:none;height:40px;padding:0 6px;min-width:0}
+.composer .send{width:36px;height:36px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;opacity:.35}
+.composer .send.on{opacity:1}
+
+/* Sheets */
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:20;display:flex;justify-content:center;align-items:flex-end;animation:fade .18s}
+.sheet{background:var(--bg);width:min(760px,100%);height:calc(100% - 32px);border-radius:16px 16px 0 0;display:flex;flex-direction:column;animation:up .24s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.sheet.side{position:absolute;right:0;top:0;bottom:0;height:auto;width:min(440px,100%);border-radius:16px 0 0 16px;animation:left .24s cubic-bezier(.2,.8,.2,1)}
+.sheet.card{height:auto;max-height:calc(100% - 32px);width:min(440px,100%);border-radius:16px;align-self:center}
+.sheet-head{height:56px;display:flex;align-items:center;gap:8px;padding:0 8px;flex:none}
+.sheet-head .t{flex:1;text-align:center;font-weight:600}
+.sheet-body{flex:1;overflow:auto;padding:8px 32px 24px}
+.sheet-foot{padding:12px 32px 20px;display:flex;gap:8px;align-items:center;justify-content:flex-end;border-top:1px solid var(--line)}
+.sheet-foot .note{margin-right:auto;color:var(--muted);font-size:12px}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+@keyframes left{from{transform:translateX(24px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+
+/* Create */
+.sheet.card.create-sheet{width:min(760px,100%)}
+.create{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+.cover-slot{aspect-ratio:4/5;border-radius:12px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;position:relative;width:100%}
+.cover-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fade .6s}
+.name-in{width:100%;border:0;outline:0;background:none;resize:none;font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.025em;padding:0;min-height:40px;overflow:hidden}
+.name-in.sentence{font-size:18px;line-height:1.45;font-weight:400;letter-spacing:0}
+.name-in::placeholder{color:var(--muted);opacity:.7}
+.name-box{position:relative;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px;display:flex;gap:6px;align-items:flex-start}
+.name-box .tools{display:flex;gap:2px;margin-top:2px}
+.rows{display:grid}
+.row{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row .k{width:110px;color:var(--muted);flex:none}
+.row .v{flex:1;min-width:0;transition:color .4s}
+.row .v.fresh{color:var(--brand-text)}
+.row .chev{color:var(--muted)}
+.success{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:24px 0 8px}
+.success .tick{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;animation:pop .4s ease-out;margin-bottom:10px}
+.success .tick svg{width:28px;height:28px;stroke-width:2.4}
+.success h1{font-size:24px}
+.linkrow{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px 0 14px;border-radius:10px;border:1px solid var(--line);width:100%;max-width:380px;margin:14px auto 4px}
+.linkrow span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Share */
+.q{font-size:20px;font-weight:600;text-align:center;margin:28px 0 22px;letter-spacing:-.01em}
+.circles{display:flex;gap:14px;justify-content:center;overflow-x:auto;padding:6px}
+.circ{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none;position:relative}
+.circ svg{width:24px;height:24px}
+.circ[aria-pressed=true]{background:var(--soft);border-color:var(--muted)}
+.circ[aria-pressed=true]::after{content:"";position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");background-size:12px;background-repeat:no-repeat;background-position:center}
+.circ.off{opacity:.45}
+.type-rows{max-width:460px;margin:0 auto}
+.type-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.type-row .circ{width:40px;height:40px}
+.type-row .circ svg{width:18px;height:18px}
+.chips{display:flex;gap:6px;margin-left:auto}
+.chip{height:32px;padding:0 12px;border-radius:10px;color:var(--muted);font-weight:500}
+.chip[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.review{display:grid;grid-template-columns:auto 220px 1fr;gap:20px;align-items:start;max-width:680px;margin:0 auto}
+.review img{width:220px;border-radius:8px;display:block}
+.caption{border:1px solid var(--line);border-radius:10px;padding:12px;min-height:160px;font-size:14px;line-height:21px}
+.rev-ctrl{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.rev-ctrl .icon-btn{width:52px;height:52px;border:1px solid var(--line)}
+.rev-ctrl .icon-btn.go{background:var(--fill);color:#fff;border:0}
+.pager{text-align:center;color:var(--muted);font-size:12px;margin-bottom:12px}
+.receipts{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
+.receipts .circ{width:40px;height:40px}
+.receipts .circ svg{width:18px;height:18px}
+.receipts .circ .ok{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#18794E;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.receipts .circ .ok svg{width:10px;height:10px;stroke-width:3}
+
+/* Register / ticket */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:500}
+.field input{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;outline:0}
+.field input:focus{border-color:var(--muted)}
+.choice{display:flex;gap:6px;flex-wrap:wrap}
+.choice button{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line)}
+.choice button[aria-pressed=true]{background:var(--soft);border-color:var(--muted)}
+.ticket{max-width:380px;margin:0 auto;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 8px 30px rgba(0,0,0,.08);overflow:hidden;background:var(--bg)}
+.ticket .top{display:flex;gap:14px;padding:18px}
+.ticket .top img{width:64px;height:80px;border-radius:6px;object-fit:cover}
+.ticket .qr{background:#fff;padding:22px;display:grid;place-items:center;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.ticket .qr svg{width:200px;height:200px}
+.ticket .who{display:flex;justify-content:space-between;padding:12px 18px;font-size:13px}
+.ticket .acts{display:flex;gap:8px;padding:0 18px 18px}
+.ticket .acts .btn{flex:1}
+
+/* Guests */
+.g-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
+.g-head h1{flex:1}
+.toast{color:var(--ok-text);font-weight:500;font-size:14px;animation:fade .2s}
+.filters{display:flex;gap:4px;margin-bottom:8px;overflow-x:auto}
+.filters button{height:34px;padding:0 12px;border-radius:10px;color:var(--muted);font-weight:500;white-space:nowrap}
+.filters button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.filters b{font-weight:500;margin-left:4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.guest{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.guest .ini{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.guest .n{font-weight:500}
+.guest .e{font-size:12px;color:var(--muted)}
+.guest .st{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.guest .st.in{color:var(--ok-text)}
+.scan{background:#0B0B0C;color:#fff;border-radius:14px;height:460px;position:relative;display:grid;place-items:center;overflow:hidden}
+.scan .frame{width:230px;height:230px;border-radius:20px;position:relative;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
+.scan .frame::before{content:"";position:absolute;inset:0;border-radius:20px;border:3px solid rgba(255,255,255,.9);clip-path:polygon(0 0,30% 0,30% 3px,70% 3px,70% 0,100% 0,100% 30%,calc(100% - 3px) 30%,calc(100% - 3px) 70%,100% 70%,100% 100%,70% 100%,70% calc(100% - 3px),30% calc(100% - 3px),30% 100%,0 100%,0 70%,3px 70%,3px 30%,0 30%)}
+.scan .hint-ticket{position:absolute;width:150px;height:150px;background:#fff;border-radius:10px;padding:12px;opacity:.95}
+.scan .count{position:absolute;top:16px;left:0;right:0;text-align:center;font-weight:600;font-size:16px}
+
+.scan .bottom{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;opacity:.8}
+.big-num{font-variant-numeric:tabular-nums;display:inline-block}
+.bump{animation:pop .45s ease-out}
+
+/* Manage */
+.m-group{margin-bottom:28px}
+.m-group h2{font-size:13px;color:var(--muted);font-weight:500;margin:0 0 4px}
+.m-group .row .k{width:auto;flex:1;color:var(--ink)}
+.m-group .row .v{flex:none;color:var(--muted);text-align:right}
+.m-group .row.danger .k{color:var(--danger-text)}
+
+/* Chat */
+.chat{display:flex;flex-direction:column;gap:14px;padding:8px 20px 20px;flex:1;overflow:auto}
+.bubble{align-self:flex-end;background:var(--fill);color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:86%}
+.reply{max-width:100%}
+.tool{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;padding:3px 0}
+.tool svg{width:16px;height:16px}
+.chat-composer{margin:0 12px 12px;position:static;transform:none;width:auto}
+
+/* Message */
+.to{display:flex;align-items:center;gap:10px;height:48px;border-bottom:1px solid var(--line)}
+.msg-area{width:100%;min-height:160px;border:0;outline:0;background:none;resize:none;padding:14px 0;line-height:22px}
+
+/* Phone */
+@container app (max-width:640px){
+  .topbar{padding:0 6px 0 8px}
+  .content{border-radius:0}
+  .wrap{padding:16px 18px 120px}
+  .event{grid-template-columns:1fr;gap:18px}
+  .poster-col{position:static;max-width:320px;margin:0 auto;width:100%}
+  .ev-title{font-size:28px}
+  h1{font-size:24px}
+  .actions .primary{flex:1}
+  .actions .outline{display:none}
+  .quiet-actions{display:flex;justify-content:space-between;margin:-2px -8px 8px}
+  .quiet-actions .btn{flex:1;padding:0 6px;height:44px;color:var(--muted)}
+  .btn{height:44px}
+  .composer{bottom:10px;width:calc(100% - 20px)}
+  .scrim{align-items:flex-end}
+  .sheet,.sheet.side,.sheet.card{position:relative;width:100%;height:calc(100% - 12px);max-height:none;border-radius:16px 16px 0 0;align-self:flex-end;top:auto;animation:up .24s cubic-bezier(.2,.8,.2,1)}
+  .sheet.card{height:auto;max-height:calc(100% - 12px)}
+  .sheet-body{padding:8px 18px 20px}
+  .sheet-foot{padding:10px 18px 18px}
+  .sheet-foot .note{display:none}
+  .create{grid-template-columns:1fr;gap:16px}
+  .create .cover-slot{width:150px;margin:0 auto}
+  .row .k{width:96px}
+  .review{grid-template-columns:1fr;justify-items:center}
+  .review .acc{width:40px;height:40px}
+  .review .acc svg{width:18px;height:18px}
+  .review img{width:180px}
+  .caption{width:100%}
+  .icon-btn{width:44px;height:44px}
+  .g-head .seg{display:none}
+  .bottom-seg{display:flex!important}
+  .scan{height:420px}
+  .home-head h1{display:none}
+  .home-head{margin:0}
+}
+.bottom-seg{display:none;position:absolute;left:0;right:0;bottom:14px;justify-content:center;z-index:4}
+.bottom-seg .seg{box-shadow:0 0 0 1px var(--line),0 4px 16px rgba(0,0,0,.08);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="harness" id="harness"></div>
+<div class="stage" id="stage"><div class="scaler" id="scaler"><div class="device" id="device"><div class="app" id="app"></div></div></div></div>
+<script id="brands" type="application/json">{"instagram":["M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"],"whatsapp":["M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"],"x":["M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"],"youtube":["M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"],"linkedin":["M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"],"discord":["M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"],"slack":["M3.362 10.11c0 .926-.756 1.681-1.681 1.681S0 11.036 0 10.111.756 8.43 1.68 8.43h1.682zm.846 0c0-.924.756-1.68 1.681-1.68s1.681.756 1.681 1.68v4.21c0 .924-.756 1.68-1.68 1.68a1.685 1.685 0 0 1-1.682-1.68zM5.89 3.362c-.926 0-1.682-.756-1.682-1.681S4.964 0 5.89 0s1.68.756 1.68 1.68v1.682zm0 .846c.924 0 1.68.756 1.68 1.681S6.814 7.57 5.89 7.57H1.68C.757 7.57 0 6.814 0 5.89c0-.926.756-1.682 1.68-1.682zm6.749 1.682c0-.926.755-1.682 1.68-1.682S16 4.964 16 5.889s-.756 1.681-1.68 1.681h-1.681zm-.848 0c0 .924-.755 1.68-1.68 1.68A1.685 1.685 0 0 1 8.43 5.89V1.68C8.43.757 9.186 0 10.11 0c.926 0 1.681.756 1.681 1.68zm-1.681 6.748c.926 0 1.682.756 1.682 1.681S11.036 16 10.11 16s-1.681-.756-1.681-1.68v-1.682h1.68zm0-.847c-.924 0-1.68-.755-1.68-1.68s.756-1.681 1.68-1.681h4.21c.924 0 1.68.756 1.68 1.68 0 .926-.756 1.681-1.68 1.681z"],"tiktok":["M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"]}</script>
+<script>
+const P = '../../public/landing/';
+const POSTER = P + 'welcome-back-640.webp';
+const BRANDS = JSON.parse(document.getElementById('brands').textContent);
+const BRAND_FILL = {whatsapp:'#25D366',youtube:'#FF0000',linkedin:'#0A66C2',discord:'#5865F2'};
+const PLATFORMS = [
+  {id:'instagram',name:'Instagram',acct:'@northgate.su',on:true},
+  {id:'whatsapp',name:'WhatsApp',acct:'Northgate committee',on:true},
+  {id:'x',name:'X',acct:'@northgateSU',on:true},
+  {id:'youtube',name:'YouTube',acct:'Not connected',on:false},
+  {id:'linkedin',name:'LinkedIn',acct:'Northgate Student Union',on:true},
+  {id:'discord',name:'Discord',acct:'#announcements',on:true},
+  {id:'slack',name:'Slack',acct:'Not connected',on:false},
+  {id:'tiktok',name:'TikTok',acct:'Not connected',on:false},
+];
+const CAPTIONS = {
+  instagram:'Welcome Back Night is this Friday. Music, food trucks and every club in one courtyard. Free, 150 spots. RSVP at the link in bio.',
+  linkedin:'Northgate Student Union opens the term with Welcome Back Night on Friday 30 October at 7 PM in the Student Union Courtyard. Free entry, 150 places. Register: irsal.ai/e/welcome-back-night',
+  x:'Welcome Back Night. Friday 30 Oct, 7 PM, Student Union Courtyard. Free, 150 spots. irsal.ai/e/welcome-back-night',
+  whatsapp:'Welcome Back Night is on Friday at 7 PM in the Student Union Courtyard. It is free, but spots are limited: irsal.ai/e/welcome-back-night',
+  discord:'Welcome Back Night: Friday 30 October, 7 PM, Student Union Courtyard. Free, 150 spots. Grab yours: irsal.ai/e/welcome-back-night',
+};
+const GUESTS = [
+  ['Sara Ahmed','sara.ahmed@example.test',true],['Daniel Okafor','daniel.o@example.test',true],['Mei Lin','mei.lin@example.test',false],
+  ['Jonas Weber','jonas.w@example.test',true],['Priya Nair','priya.nair@example.test',false],['Lucas Moreau','lucas.m@example.test',true],
+  ['Amara Diallo','amara.d@example.test',false],['Tomás Ruiz','tomas.ruiz@example.test',true],['Hana Kobayashi','hana.k@example.test',false],
+];
+const TASKS = [['Confirm the DJ','Due Wed'],['Order 150 wristbands','Due Thu'],['Print the guest list','Due Fri']];
+
+const S = {
+  scene:'home', device:'desktop', dark:false,
+  host:'live', guest:'open', overlay:null,
+  create:{text:'',filled:0,phase:'empty'}, published:false,
+  share:{step:0, sel:new Set(['instagram','linkedin','x']), idx:0, sent:[]},
+  task:0, taskDone:false, doneCount:3,
+  reg:{name:'',email:'',year:null},
+  checked:28, mode:'list', filter:'going', toast:'', scanStage:'idle', bump:false,
+  msg:{sent:false}, pastOpen:false, posts:0,
+};
+
+const ic = {
+  plus:'<path d="M5 12h14M12 5v14"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>', chevR:'<path d="m9 18 6-6-6-6"/>', chevL:'<path d="m15 18-6-6 6-6"/>', chevD:'<path d="m6 9 6 6 6-6"/>',
+  mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  up:'<path d="m5 12 7-7 7 7M12 19V5"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+  invite:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  manage:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',
+  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M12 14v4M10 16h4"/>',
+  pin:'<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  nav:'<path d="M3 11 22 2l-9 19-2-8-8-2z"/>',
+  ticket:'<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+  copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  image:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3-3a2 2 0 0 0-2.8 0L6 21"/>',
+  chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  pencil:'<path d="M21.2 6.8a1 1 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8L2 21.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/>',
+  eye:'<path d="M2 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 20 0 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-20 0"/><circle cx="12" cy="12" r="3"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
+  list:'<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+};
+const I = (n, extra='') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ic[n]}</svg>`;
+let gid = 0;
+const brand = id => {
+  const g = 'ig' + (++gid);
+  const fill = id === 'instagram' ? `url(#${g})` : (BRAND_FILL[id] || 'currentColor');
+  return `<svg viewBox="0 0 16 16" fill="${fill}" aria-hidden="true">${id==='instagram'?'<defs><linearGradient id="'+g+'" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>':''}${BRANDS[id].map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+};
+const MARK = '<svg class="mark" viewBox="0 0 448 392" aria-label="Irsal"><path fill="#ff4500" d="M0 165 174 2Q180-1 187 2L386 51 448 359 417 391 209 323 194 224 42 335Q34 340 26 330L0 182Z"/></svg>';
+const phone = () => S.device === 'phone';
+const going = () => S.guest === 'going';
+
+function qr(seed = 7) {
+  let x = seed, n = 25, cells = '';
+  const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const finder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (finder(r, c)) continue;
+    if (rnd() > .52) cells += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
+  }
+  const f = (r, c) => `<rect x="${c+.5}" y="${r+.5}" width="6" height="6" fill="none" stroke="#111" stroke-width="1"/><rect x="${c+2}" y="${r+2}" width="3" height="3"/>`;
+  return `<svg viewBox="-1 -1 27 27" fill="#111" role="img" aria-label="Ticket code">${cells}${f(0,0)}${f(0,n-7)}${f(n-7,0)}</svg>`;
+}
+
+const MAP = `<div class="map" aria-label="Map of Student Union Courtyard with a pin at the east side door"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width="10" opacity=".9"><path d="M-10 110 L410 70"/><path d="M120 -10 L150 160"/><path d="M290 -10 L270 160"/></g><g fill="#D9D3C7" opacity=".9"><rect x="170" y="20" width="90" height="40" rx="3"/><rect x="170" y="88" width="80" height="50" rx="3"/><rect x="20" y="10" width="80" height="60" rx="3"/><rect x="300" y="10" width="80" height="40" rx="3"/></g><rect x="195" y="62" width="60" height="22" fill="#CFE3C2" rx="2"/></svg><span class="pin"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg></span></div>`;
+
+/* ---------- screens ---------- */
+
+function shell(inner, {title='', back=null, right='', composer=false} = {}) {
+  const left = back
+    ? `<button class="icon-btn" data-go="${back}" aria-label="Back">${I('chevL')}</button>`
+    : (phone() ? `<button class="icon-btn" data-go="settings" aria-label="Settings"><span class="avatar">NA</span></button>` : `<button class="icon-btn" data-go="home" aria-label="Home">${MARK}</button>`);
+  const globals = phone() && back ? '' : `<button class="icon-btn" data-act="inbox" aria-label="Inbox" title="Inbox">${I('inbox')}<span class="dot"></span></button>${phone() ? '' : '<button class="icon-btn" aria-label="Settings" title="Settings"><span class="avatar">NA</span></button>'}`;
+  return `<header class="topbar">${left}<span class="title">${title}</span><span class="spacer"></span>${right}${globals}</header>
+  <main class="content" id="content">${inner}${composer ? composerHTML() : ''}</main>`;
+}
+function composerHTML() {
+  return `<form class="composer" data-act="chat" aria-label="Ask Irsal">
+    <button type="button" class="icon-btn" data-act="chat" aria-label="Open conversation" title="Conversation">${I('chat')}</button>
+    <input placeholder="Ask Irsal…" aria-label="Message Irsal" data-act="chat" readonly>
+    <button type="button" class="icon-btn" aria-label="Voice" title="Voice">${I('mic')}</button>
+    <button type="button" class="send" aria-label="Send">${I('up')}</button></form>`;
+}
+
+function home() {
+  const row = (img, t, m, s, cls='', go='event') => `<button class="ev-row" data-go="${go}">${img ? `<img src="${P+img}" alt="">` : '<span class="thumb-empty"></span>'}<span><div class="t">${t}</div><div class="m">${m}</div></span><span class="s ${cls}">${s}</span></button>`;
+  const created = S.published;
+  return shell(`<div class="wrap narrow">
+    <div class="home-head"><h1>Events</h1>${phone() ? '' : `<button class="btn primary" data-go="create">${I('plus')}New event</button>`}</div>
+    ${created ? `<div class="day">Today <span>Friday</span></div>
+    ${row('welcome-back-640.webp','Welcome Back Night','7:00 PM · Student Union Courtyard', S.host==='day' ? `${S.checked} of 42 in` : S.host==='draft' ? 'Draft' : '42 going')}` : ''}
+    <div class="day">3 November <span>Tuesday</span></div>
+    ${row('watch-party-640.webp','Championship Watch Party','8:00 PM · The Corner Bar','Going','', 'guest')}
+    <div class="day">12 November <span>Thursday</span></div>
+    ${row('speaker-series-640.webp','Future of Work Speaker Series','6:30 PM · Hall B','Invited','attn','guest-invited')}
+    <button class="past-toggle" data-act="past" aria-expanded="${S.pastOpen}">Past (1)<hr>${I(S.pastOpen?'chevD':'chevR')}</button>
+    ${S.pastOpen ? row('club-fair-640.webp','Student Club Fair','27 October · Main Quad','118 came','','settled') : ''}
+  </div>`, {title: phone() ? 'Events' : '', right: phone() ? `<button class="icon-btn" data-go="create" aria-label="New event" title="New event" style="background:var(--fill);color:#fff;width:36px;height:36px;margin:0 4px">${I('plus')}</button>` : ''});
+}
+
+function createSheet() {
+  const c = S.create, f = c.filled;
+  const sentence = c.phase === 'typing' || (c.phase === 'empty' && c.text);
+  const v = (n, empty, full, isDefault) => f >= n ? `<span class="v ${f === n ? 'fresh' : ''}">${full}</span>` : `<span class="v ${isDefault ? '' : 'muted'}">${empty}</span>`;
+  if (c.phase === 'created') return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="Event created">
+    <div class="sheet-head"><span style="width:40px"></span><span class="t"></span><button class="icon-btn" data-act="close-create" aria-label="Close">${I('x')}</button></div>
+    <div class="sheet-body"><div class="success"><img src="${POSTER}" alt="Welcome Back Night poster" style="width:120px;border-radius:8px;margin-bottom:16px;animation:pop .4s ease-out">
+    <h1>Event created</h1><div class="muted">Welcome Back Night is live.</div>
+    <div class="linkrow">${I('link')}<span>irsal.ai/e/welcome-back-night</span><button class="icon-btn" aria-label="Copy link" title="Copy link">${I('copy')}</button></div></div></div>
+    <div class="sheet-foot" style="border:0;justify-content:center"><button class="btn outline" data-act="view-page">View page</button><button class="btn primary" data-act="share-from-create" style="min-width:160px">${I('share')}Share</button></div>
+  </section></div>`;
+  return `<div class="scrim"><section class="sheet card create-sheet" role="dialog" aria-label="New event">
+    <div class="sheet-head"><button class="icon-btn" data-act="close-create" aria-label="Close">${I('x')}</button><span class="t">New event</span><span style="width:40px"></span></div>
+    <div class="sheet-body"><div class="create">
+      <div class="cover-slot">${f >= 6 ? `<img src="${POSTER}" alt="Welcome Back Night poster">` : (c.phase === 'filling' && f >= 1 ? `<span class="spinner"></span><span class="muted small">Making poster</span>` : `<button class="btn outline" data-act="fill" ${c.text?'':'aria-disabled="true" style="opacity:.45"'}>${I('image')}Make poster</button>`)}</div>
+      <div>
+        <div class="name-box">${f >= 1 ? `<div class="name-in" style="min-height:auto">Welcome Back Night</div>` :
+          `<textarea class="name-in ${sentence ? 'sentence' : ''}" id="namein" rows="${sentence ? 4 : 1}" placeholder="Name it, or describe it…" aria-label="Event name or description">${c.text}</textarea>`}
+          ${f >= 1 ? '' : `<span class="tools"><button class="icon-btn" aria-label="Voice" title="Describe it aloud">${I('mic')}</button><button class="icon-btn" data-act="fill" aria-label="Fill in the event" title="Fill in" style="${c.text ? 'background:var(--fill);color:#fff' : 'opacity:.35'}">${I('up')}</button></span>`}</div>
+        <div class="rows">
+          <button class="row"><span class="k">Date</span>${v(2,'Fri 30 Oct, 8:00 PM','Fri 30 Oct, 7:00–10:00 PM',true)}<span class="chev">${I('chevR')}</span></button>
+          <button class="row"><span class="k">Place</span>${v(3,'Add place','Student Union Courtyard')}<span class="chev">${I('chevR')}</span></button>
+          <button class="row"><span class="k">Tickets</span>${v(4,'Free · Unlimited','Free · 150 spots',true)}<span class="chev">${I('chevR')}</span></button>
+          <button class="row"><span class="k">Plan</span>${v(5,'None yet','9 tasks · run of show')}<span class="chev">${I('chevR')}</span></button>
+          <button class="row"><span class="k">Visibility</span><span class="v">Unlisted</span><span class="chev">${I('chevR')}</span></button>
+          <button class="row"><span class="k">Organization</span><span class="v">Northgate Student Union</span><span class="chev">${I('chevR')}</span></button>
+        </div>
+      </div></div></div>
+    <div class="sheet-foot"><span class="note">${f >= 6 ? 'Name, date, place, poster and tickets go on a public page.' : ''}</span><button class="btn outline" ${f>=1?'':'aria-disabled="true" style="opacity:.4"'}>Save draft</button><button class="btn primary" data-act="publish" aria-disabled="${f < 6}">Publish</button></div>
+  </section></div>`;
+}
+
+function eventPage(view) {
+  const host = view === 'host';
+  const hs = S.host, gs = S.guest;
+  let status = '', primary = '', extra = '';
+  if (host) {
+    if (hs === 'draft') { status = `<div class="status muted">Draft · not public</div>`; primary = `<button class="btn primary" data-act="publish-review">Publish</button>`; }
+    if (hs === 'live') { status = `<div class="status">42 going · 108 left${S.posts ? ` · ${S.posts} posts shared` : ''}</div>`; primary = `<button class="btn primary" data-act="share">${I('share')}Share</button>`; }
+    if (hs === 'day') { status = `<div class="status"><span>Today · <span class="big-num ${S.bump?'bump':''}">${S.checked}</span> of 42 checked in</span></div><div class="progress"><i style="width:${S.checked/42*100}%"></i></div>`; primary = `<button class="btn primary" data-go="checkin">${I('scan')}Check in</button>`; }
+    if (hs === 'settled') { status = `<div class="status">Ended · 38 of 42 came</div>`; primary = `<button class="btn primary" data-act="noop">${I('repeat')}Run it again</button>`; }
+  } else {
+    if (gs === 'invited') { status = `<div class="status attn">Sara Ahmed invited you</div><div class="invite-note">Come say hi, we saved you a spot at the club table.</div>`; primary = `<button class="btn primary" data-act="register">Accept</button><button class="btn outline">Decline</button>`; }
+    if (gs === 'open') { status = `<div class="status">Free</div>`; primary = `<button class="btn primary" data-act="register">Register</button>`; }
+    if (gs === 'few') { status = `<div class="status attn">8 spots left</div>`; primary = `<button class="btn primary" data-act="register">Register</button>`; }
+    if (gs === 'waitlist') { status = `<div class="status">Full · waitlist open</div>`; primary = `<button class="btn primary" data-act="join-wait">Join waitlist</button>`; }
+    if (gs === 'waiting') { status = `<div class="status wait">${I('clock')}You're on the waitlist</div>`; primary = ''; }
+    if (gs === 'going') { status = `<div class="status ok">${I('check')}You're going</div>`; primary = `<button class="btn primary" data-go="ticket">${I('ticket')}My ticket</button>`; }
+    if (gs === 'past') { status = `<div class="status muted">Ended · you went</div>`; primary = `<button class="btn primary" data-act="noop">More from Northgate</button>`; }
+  }
+  const moreBtn = `<button class="icon-btn" style="border:1px solid var(--line)" aria-label="More" title="More">${I('more')}</button>`;
+  const hostSecondary = `<button class="btn outline" data-act="noop">${I('invite')}Invite</button><button class="btn outline" data-act="message">${I('message')}Message</button><button class="btn outline" data-go="manage">${I('manage')}Manage</button>`;
+  const quiet = `<div class="quiet-actions"><button class="btn ghost" data-act="noop">${I('invite')}Invite</button><button class="btn ghost" data-act="message">${I('message')}Message</button><button class="btn ghost" data-go="manage">${I('manage')}Manage</button></div>`;
+  const t = TASKS[S.task % TASKS.length];
+  const task = host && hs === 'day' ? `<button class="task" data-act="noop"><span class="box" style="border:0">${I('clock')}</span><span class="tt">Food trucks open</span><span class="due">7:30 PM</span>${I('chevR','style="color:var(--muted)"')}</button>` : host && hs !== 'settled' ? `<button class="task ${S.taskDone ? 'done' : ''}" data-act="task"><span class="box">${S.taskDone ? I('check','style="width:12px;height:12px;stroke-width:3"') : ''}</span><span class="tt">${t[0]}</span><span class="due">${S.taskDone ? `${S.doneCount} of 9 done` : t[1]}</span>${I('chevR','style="color:var(--muted)"')}</button>` : host ? `<button class="task" data-act="noop"><span class="box" style="border-style:dashed"></span><span class="tt">Write what worked</span><span class="due">Notes</span>${I('chevR','style="color:var(--muted)"')}</button>` : '';
+  const inner = `<div class="wrap"><div class="event">
+    <div class="poster-col"><${host ? 'button data-go="poster" aria-label="Open poster"' : 'div'} class="poster"><img src="${POSTER}" alt="Welcome Back Night poster: red ribbon lettering through a cyan doorway">${host ? `<span class="edit" aria-hidden="true">${I('pencil')}</span>` : ''}</${host ? 'button' : 'div'}></div>
+    <div>
+      <h1 class="ev-title">Welcome Back Night</h1>
+      <div class="facts"><div class="f">${I('cal')}<span>Friday 30 October · 7:00–10:00 PM</span></div><div class="f">${I('pin')}<span>Student Union Courtyard</span></div></div>
+      ${status}
+      <div class="actions">${primary}${host ? hostSecondary : (primary ? moreBtn : moreBtn)}</div>
+      ${host ? quiet : ''}
+      ${task}
+      <div class="section about"><h2>About</h2><p style="margin:0">Start the term with music, food trucks and every club in one courtyard. Bring a friend.</p></div>
+      <div class="section"><h2>Location</h2><div>Student Union Courtyard</div><div class="muted">Enter by the east side door</div>${MAP}</div>
+      <div class="section"><h2>Hosted by</h2><div class="host-line"><span class="org">NG</span>Northgate Student Union</div></div>
+    </div></div></div>`;
+  const right = host ? `<button class="icon-btn" aria-label="View as guest" title="View as guest" data-act="as-guest">${I('eye')}</button>` : `<button class="icon-btn" aria-label="Share link" title="Share link">${I('share')}</button>`;
+  if (!host) {
+    const guestBar = `<header class="topbar">${MARK}<span class="spacer"></span>${right}${S.reg.name || going() ? '<span class="avatar" style="margin:0 6px">SA</span>' : '<button class="btn ghost" style="height:36px">Sign in</button>'}</header>`;
+    return `${guestBar}<main class="content" id="content">${inner}</main>`;
+  }
+  return shell(inner, {title: 'Welcome Back Night', back: phone() ? 'home' : null, right, composer: true});
+}
+
+function shareSheet() {
+  const sh = S.share;
+  const sel = PLATFORMS.filter(p => sh.sel.has(p.id));
+  let body = '', foot = '';
+  if (sh.step === 0) {
+    body = `<div class="q">Where should this go?</div><div class="circles" role="group" aria-label="Accounts">${PLATFORMS.map(p => `<button class="circ ${p.on ? '' : 'off'}" data-act="pick" data-id="${p.id}" aria-pressed="${sh.sel.has(p.id)}" aria-label="${p.name}, ${p.acct}" title="${p.name} · ${p.acct}">${brand(p.id)}</button>`).join('')}</div>`;
+    foot = `<button class="btn primary" data-act="share-next" aria-disabled="${!sel.length}">Continue</button>`;
+  } else if (sh.step === 1) {
+    const types = {instagram:['Post','Story','Carousel'],linkedin:['Post'],x:['Post'],whatsapp:['Message'],discord:['Post']};
+    body = `<div class="q">What should each post be?</div><div class="type-rows">${sel.map(p => `<div class="type-row"><span class="circ" title="${p.name} · ${p.acct}" aria-label="${p.name}, ${p.acct}">${brand(p.id)}</span><span class="chips">${(types[p.id]||['Post']).map((t,i) => `<button class="chip" aria-pressed="${i===0}">${t}</button>`).join('')}</span></div>`).join('')}</div>`;
+    foot = `<button class="btn outline" data-act="share-back">Back</button><button class="btn primary" data-act="share-next">Review ${sel.length} posts</button>`;
+  } else if (sh.step === 2) {
+    const p = sel[sh.idx];
+    const img = p.id === 'linkedin' ? 'welcome-back-landscape-640.webp' : p.id === 'x' ? 'welcome-back-square-640.webp' : 'welcome-back-640.webp';
+    body = `<div class="pager">${sh.idx + 1} of ${sel.length}</div><div class="review"><span class="circ acc" title="${p.name} · ${p.acct}" aria-label="${p.name}, ${p.acct}">${brand(p.id)}</span><img src="${P+img}" alt="Poster for ${p.name}"><div class="caption" contenteditable="true" aria-label="Caption">${CAPTIONS[p.id]}</div></div>
+      <div class="rev-ctrl"><button class="icon-btn" data-act="rev-skip" aria-label="Remove this post" title="Remove">${I('x')}</button><button class="icon-btn go" data-act="rev-send" aria-label="Share now" title="Share">${I('up')}</button><button class="icon-btn" data-act="rev-send" aria-label="Schedule" title="Schedule">${I('clock')}</button></div>
+      <div class="receipts">${sel.map(q => `<span class="circ" title="${q.name}">${brand(q.id)}${sh.sent.includes(q.id) ? `<span class="ok">${I('check')}</span>` : ''}</span>`).join('')}</div>`;
+  } else {
+    body = `<div class="success"><div class="tick">${I('check')}</div><h1>${sh.sent.length} posts sent</h1><div class="muted">${sh.confirmed ? 'Live on every account' : 'Posting now'}</div><div class="receipts" style="margin-top:12px">${sh.sent.map(id => `<span class="circ" title="${id}">${brand(id)}${sh.confirmed ? `<span class="ok">${I('check')}</span>` : '<span class="ok" style="background:var(--bg)"><span class="spinner" style="width:14px;height:14px"></span></span>'}</span>`).join('')}</div></div>`;
+    foot = `<button class="btn outline" data-act="close-share">Done</button><button class="btn primary" data-act="share-to-guest">${I('invite')}Invite guests</button>`;
+  }
+  return `<div class="scrim"><section class="sheet card create-sheet" role="dialog" aria-label="Share" style="min-height:min(560px,100%)">
+    <div class="sheet-head"><button class="icon-btn" data-act="close-share" aria-label="Close">${I('x')}</button><span class="t">Share</span><span style="width:40px"></span></div>
+    <div class="sheet-body">${body}</div>${foot ? `<div class="sheet-foot" style="border:0">${foot}</div>` : ''}</section></div>`;
+}
+
+function registerSheet() {
+  const r = S.reg, ok = r.name && r.email.includes('@') && r.year;
+  if (S.overlay === 'youre-in') return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="You're in">
+    <div class="sheet-head"><span style="width:40px"></span><span class="t"></span><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button></div>
+    <div class="sheet-body"><div class="success"><div class="tick" style="background:#18794E">${I('check')}</div><h1>You're in</h1><div class="muted">Welcome Back Night · Friday 30 October, 7:00 PM</div></div></div>
+    <div class="sheet-foot" style="border:0;justify-content:center"><button class="btn outline">${I('cal')}Add to calendar</button><button class="btn primary" data-go="ticket">${I('ticket')}View ticket</button></div></section></div>`;
+  return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="Register">
+    <div class="sheet-head"><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button><span class="t">Register</span><span style="width:40px"></span></div>
+    <div class="sheet-body">
+      <div class="field"><label for="rn">Name</label><input id="rn" data-reg="name" value="${r.name}" autocomplete="name"></div>
+      <div class="field"><label for="re">Email</label><input id="re" data-reg="email" value="${r.email}" type="email" autocomplete="email"></div>
+      <div class="field"><label>Which year are you in?</label><div class="choice">${['First','Second','Third','Final'].map(y => `<button data-act="year" data-y="${y}" aria-pressed="${r.year===y}">${y}</button>`).join('')}</div></div>
+      <div class="small muted">Northgate Student Union sees your name, email and answer.</div>
+    </div>
+    <div class="sheet-foot" style="border:0"><button class="btn primary wide" data-act="do-register" aria-disabled="${!ok}">Register</button></div></section></div>`;
+}
+
+function ticket() {
+  const inner = `<div class="wrap narrow"><div class="ticket">
+    <div class="top"><img src="${POSTER}" alt=""><div><h2 style="font-size:18px;line-height:24px">Welcome Back Night</h2><div>Friday 30 October · 7:00 PM</div><div class="muted">Student Union Courtyard</div></div></div>
+    <div class="qr">${qr()}</div>
+    <div class="who"><span>Sara Ahmed</span><span class="muted">General admission</span></div>
+    <div style="padding:0 18px">${MAP.replace('class="map"','class="map" style="height:110px;margin:0 0 8px"')}<div class="small muted" style="margin-bottom:14px">Enter by the east side door</div></div>
+    <div class="acts"><button class="btn outline">${I('cal')}Add to calendar</button><button class="btn primary">${I('nav')}Directions</button></div>
+  </div></div>`;
+  return `<header class="topbar"><button class="icon-btn" data-go="guest-going" aria-label="Back">${I('chevL')}</button><span class="title">Your ticket</span><span class="spacer"></span></header><main class="content">${inner}</main>`;
+}
+
+function guests() {
+  const list = GUESTS.map((g, i) => ({n:g[0], e:g[1], in: i < 4 ? true : (S.checked > 28 && i === 4)}));
+  const toast = S.toast ? `<span class="toast" role="status">${S.toast}</span>` : '';
+  const seg = `<div class="seg" role="group" aria-label="Mode"><button aria-pressed="${S.mode==='list'}" data-act="mode" data-m="list">${I('list')}List</button><button aria-pressed="${S.mode==='scan'}" data-act="mode" data-m="scan">${I('scan')}Scan</button></div>`;
+  let body;
+  if (S.mode === 'list') {
+    body = `<div class="filters" role="group" aria-label="Filter"><button aria-pressed="true">Going<b>42</b></button><button>Checked in<b class="big-num ${S.bump?'bump':''}">${S.checked}</b></button><button>Not yet<b>${42 - S.checked}</b></button><button>Waitlist<b>3</b></button></div>
+    ${list.map((g, i) => `<button class="guest" data-act="guest" data-i="${i}"><span class="ini">${g.n.split(' ').map(s=>s[0]).join('')}</span><span><div class="n">${g.n}</div><div class="e">${g.e}</div></span><span class="st ${g.in ? 'in' : ''}">${g.in ? (i===4 ? 'Checked in · Now' : 'Checked in') : 'Going'}</span></button>`).join('')}`;
+  } else {
+    body = `<div class="scan" data-act="scan-hit" role="button" aria-label="Camera. Point at a ticket">
+      <div class="count"><span class="big-num ${S.bump?'bump':''}">${S.checked}</span> of 42 checked in</div>
+      ${S.scanStage === 'aim' ? `<div class="hint-ticket">${qr(11)}</div>` : ''}<div class="frame"></div>
+      <div class="bottom">${S.scanStage === 'aim' ? 'Ticket found' : 'Point at a ticket'}</div></div>`;
+  }
+  const inner = `<div class="wrap narrow"><div class="g-head"><h1>Guests</h1>${toast}<button class="icon-btn" aria-label="Search guests" title="Search">${I('search')}</button>${seg}</div>${body}</div><div class="bottom-seg">${seg}</div>`;
+  return shell(inner, {title:'Welcome Back Night', back:'event-day', composer: !phone() && S.mode==='list'});
+}
+
+function guestSheet() {
+  const g = GUESTS[4];
+  return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="${g[0]}">
+    <div class="sheet-head"><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button><span class="t"></span><span style="width:40px"></span></div>
+    <div class="sheet-body" style="text-align:center"><span class="ini" style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:inline-grid;place-items:center;font-weight:600;font-size:20px">PN</span>
+      <h1 style="font-size:22px;margin-top:10px">${g[0]}</h1><div class="muted">General admission · Registered 14 October</div><div class="muted small" style="margin-top:4px">Second year</div></div>
+    <div class="sheet-foot" style="border:0"><button class="btn primary wide" data-act="admit">${I('check')}Check in</button></div></section></div>`;
+}
+
+function manage() {
+  const g = (h, rows) => `<div class="m-group"><h2>${h}</h2>${rows.map(([k, v, cls='']) => `<button class="row ${cls}"><span class="k">${k}</span><span class="v">${v||''}</span>${cls==='danger'?'':`<span class="chev">${I('chevR')}</span>`}</button>`).join('')}</div>`;
+  const inner = `<div class="wrap narrow"><h1 style="margin-bottom:24px">Manage</h1>
+    ${g('Event',[['Details','Fri 30 Oct · Student Union Courtyard'],['Poster','4 sizes'],['Branding','Northgate Student Union']])}
+    ${g('Registration',[['Tickets','Free · 150'],['Questions','1'],['Event page','Live · Unlisted'],['Discounts'],['Guest emails']])}
+    ${g('Promote',[['Posts','3 shared'],['Share accounts','Organization default']])}
+    ${g('Plan',[['Checklist','3 of 9 done'],['Run of show','6 items'],['Budget','$420 of $600'],['Notes']])}
+    ${g('On the day',[['Check-in setup'],['Sessions & agenda'],['Attendee hub']])}
+    ${g('Results',[['Reports']])}
+    ${g('More',[['Copy event'],['Repeat dates'],['Mark as ended'],['Archive'],['Delete event','','danger']])}
+  </div>`;
+  return shell(inner, {title:'Welcome Back Night', back:'event', composer:true});
+}
+
+function chatSheet() {
+  return `<div class="scrim" style="justify-content:flex-end" data-act="close-bg"><section class="sheet side" role="dialog" aria-label="Conversation">
+    <div class="sheet-head"><span style="width:40px"></span><span class="t">Welcome Back Night</span><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button></div>
+    <div class="chat">
+      <div class="bubble">Welcome back night for Northgate students, Friday the 30th at 7 in the Student Union courtyard. Free, 150 spots.</div>
+      <div class="reply"><div class="tool">${I('check')}Filled in event details</div><div class="tool">${I('image')}Made poster</div><img src="${POSTER}" alt="Welcome Back Night poster" style="width:150px;border-radius:6px;margin:6px 0 2px"><div class="tool">${I('check')}Added 9 tasks and a run of show</div>
+      <p style="margin:8px 0 0">The page is filled in: Friday 30 October, 7 to 10 PM, Student Union Courtyard, 150 free spots. The poster is ready and the first task is confirming the DJ. Review the page, then publish.</p></div>
+      <div class="bubble">Add a food truck line to the run of show at 7:30.</div>
+      <div class="reply"><div class="tool">${I('check')}Added to run of show</div><p style="margin:8px 0 0">Added “Food trucks open” at 7:30 PM, after doors at 7:00.</p></div>
+    </div>
+    ${composerHTML().replace('class="composer"','class="composer chat-composer"').replace(/<button type="button" class="icon-btn" data-act="chat"[^]*?<\/button>/, `<button type="button" class="icon-btn" aria-label="Add image" title="Add image">${I('plus')}</button>`)}</section></div>`;
+}
+
+function messageSheet() {
+  if (S.msg.sent) return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="Message sent">
+    <div class="sheet-head"><span style="width:40px"></span><span class="t"></span><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button></div>
+    <div class="sheet-body"><div class="success"><div class="tick">${I('check')}</div><h1>Sent to 42 guests</h1><div class="muted">41 delivered · 1 waiting</div></div></div>
+    <div class="sheet-foot" style="border:0;justify-content:center"><button class="btn outline" data-act="close">Done</button></div></section></div>`;
+  return `<div class="scrim"><section class="sheet card" role="dialog" aria-label="Message guests" style="max-width:520px;width:100%">
+    <div class="sheet-head"><button class="icon-btn" data-act="close" aria-label="Close">${I('x')}</button><span class="t">Message</span><span style="width:40px"></span></div>
+    <div class="sheet-body"><button class="to" style="width:100%"><span class="muted">To</span><span style="flex:1;text-align:left">Going · 42 guests</span>${I('chevD')}</button>
+      <textarea class="msg-area" aria-label="Message">Doors open at 7. Come in through the east side door and show your ticket.</textarea></div>
+    <div class="sheet-foot"><button class="btn primary wide" data-act="send-msg">Send to 42 guests</button></div></section></div>`;
+}
+
+function poster() {
+  const inner = `<div class="wrap" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:28px">
+    <div style="display:flex;gap:10px;align-items:center"><b>Welcome Back Night</b><span class="muted small">4:5</span></div>
+    <img src="${POSTER}" alt="Welcome Back Night poster" style="height:min(520px,60cqh);border-radius:6px">
+    <div class="muted small">1 of 4 · Poster, Square, Landscape, Story</div></div>`;
+  return shell(inner, {title:'Welcome Back Night', back:'event', composer:true});
+}
+
+/* ---------- render ---------- */
+const app = document.getElementById('app');
+function render() {
+  app.classList.toggle('dark', S.dark);
+  let html = '';
+  const sc = S.scene;
+  if (sc === 'home') html = home();
+  else if (sc === 'create') html = home() + createSheet();
+  else if (sc === 'event') html = eventPage('host');
+  else if (sc === 'guest') html = eventPage('guest');
+  else if (sc === 'ticket') html = ticket();
+  else if (sc === 'checkin') html = guests();
+  else if (sc === 'manage') html = manage();
+  else if (sc === 'poster') html = poster();
+  if (S.overlay === 'share') html += shareSheet();
+  if (S.overlay === 'register' || S.overlay === 'youre-in') html += registerSheet();
+  if (S.overlay === 'chat') html += chatSheet();
+  if (S.overlay === 'message') html += messageSheet();
+  if (S.overlay === 'guest-sheet') html += guestSheet();
+  const scroll = document.getElementById('content')?.scrollTop || 0;
+  app.innerHTML = html;
+  const ct = document.getElementById('content'); if (ct && S.keepScroll) ct.scrollTop = scroll;
+  S.keepScroll = false; S.bump = false;
+  const ta = document.getElementById('namein');
+  if (ta) { ta.addEventListener('input', e => { const was = S.create.text.length > 40; S.create.text = e.target.value; const now = S.create.text.length > 40; if (was !== now || S.create.text.length <= 1) { render(); const t = document.getElementById('namein'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }); }
+  app.querySelectorAll('[data-reg]').forEach(el => el.addEventListener('input', e => { S.reg[el.dataset.reg] = e.target.value; const b = app.querySelector('[data-act=do-register]'); const r = S.reg; b.setAttribute('aria-disabled', !(r.name && r.email.includes('@') && r.year)); }));
+  harness(); fit();
+}
+
+const SCENES = [
+  ['home','1 Home'],['create','2 Describe it'],['event','3 Event page'],['share','4 Share'],['guest','5 Guest opens link'],['youre-in',"6 You're in"],['ticket','7 Ticket'],['day','8 Event day'],['checkin','9 Check in'],['manage','10 Manage'],
+];
+function currentKey() {
+  if (S.overlay === 'share') return 'share';
+  if (S.overlay === 'youre-in') return 'youre-in';
+  if (S.scene === 'event' && S.host === 'day') return 'day';
+  return S.scene;
+}
+function harness() {
+  const k = currentKey();
+  const h = document.getElementById('harness');
+  const hostV = [['draft','Draft'],['live','Live'],['day','Event day'],['settled','Settled']];
+  const guestV = [['invited','Invited'],['open','Open'],['few','Few spots left'],['waitlist','Waitlist'],['waiting','On waitlist'],['going','Going'],['past','Past']];
+  let variants = '';
+  if (S.scene === 'event' && !S.overlay) variants = `<span>Host state</span>` + hostV.map(([v,l]) => `<button aria-pressed="${S.host===v}" data-hv="${v}">${l}</button>`).join('') + `<span class="sep"></span><button data-hx="chat">Chat sheet</button><button data-hx="message">Message</button><button data-hx="poster">Poster</button>`;
+  if (S.scene === 'guest' && !S.overlay) variants = `<span>Guest state</span>` + guestV.map(([v,l]) => `<button aria-pressed="${S.guest===v}" data-gv="${v}">${l}</button>`).join('');
+  h.innerHTML = `<div class="group">${SCENES.map(([key,l]) => `<button aria-pressed="${k===key}" data-scene="${key}">${l}</button>`).join('')}</div><span class="sep"></span>
+    <div class="group"><button aria-pressed="${!phone()}" data-dev="desktop">Desktop</button><button aria-pressed="${phone()}" data-dev="phone">Phone</button><button aria-pressed="${S.dark}" data-dark>Dark</button></div>
+    <div class="variants">${variants}</div>`;
+}
+
+function jump(key) {
+  S.overlay = null; S.toast = ''; S.mode = 'list'; S.scanStage = 'idle';
+  if (key === 'home') { S.scene = 'home'; }
+  if (key === 'create') { S.scene = 'create'; S.create = {text:'', filled:0, phase:'empty'}; }
+  if (key === 'event') { S.scene = 'event'; S.host = 'live'; S.published = true; }
+  if (key === 'share') { S.scene = 'event'; S.host = 'live'; S.overlay = 'share'; S.share.step = 0; S.share.idx = 0; S.share.sent = []; }
+  if (key === 'guest') { S.scene = 'guest'; S.guest = 'open'; S.reg = {name:'',email:'',year:null}; }
+  if (key === 'youre-in') { S.scene = 'guest'; S.guest = 'going'; S.reg = {name:'Sara Ahmed',email:'sara.ahmed@example.test',year:'Second'}; S.overlay = 'youre-in'; }
+  if (key === 'ticket') { S.scene = 'ticket'; S.guest = 'going'; }
+  if (key === 'day') { S.scene = 'event'; S.host = 'day'; }
+  if (key === 'checkin') { S.scene = 'checkin'; S.host = 'day'; }
+  if (key === 'manage') { S.scene = 'manage'; }
+}
+
+const DEMO = 'Welcome back night for Northgate students, Friday the 30th at 7 in the Student Union courtyard. Free, 150 spots.';
+function fill() {
+  const c = S.create;
+  if (!c.text) { c.text = DEMO; }
+  c.phase = 'filling'; c.filled = 0; render();
+  const step = () => { c.filled++; render(); if (c.filled < 6) setTimeout(step, c.filled === 5 ? 1100 : 420); else c.phase = 'filled'; };
+  setTimeout(step, 350);
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-scene],[data-dev],[data-dark],[data-hv],[data-gv],[data-hx],[data-go],[data-act]');
+  if (!t) return;
+  if (t.dataset.scene) { jump(t.dataset.scene); return render(); }
+  if (t.dataset.dev) { S.device = t.dataset.dev; return render(); }
+  if (t.hasAttribute('data-dark')) { S.dark = !S.dark; return render(); }
+  if (t.dataset.hv) { S.host = t.dataset.hv; return render(); }
+  if (t.dataset.gv) { S.guest = t.dataset.gv; return render(); }
+  if (t.dataset.hx) { if (t.dataset.hx === 'poster') S.scene = 'poster'; else { S.overlay = t.dataset.hx; S.msg.sent = false; } return render(); }
+  if (t.dataset.go) {
+    const g = t.dataset.go; S.overlay = null;
+    if (g === 'home') S.scene = 'home';
+    if (g === 'create') { S.scene = 'create'; S.create = {text:'', filled:0, phase:'empty'}; }
+    if (g === 'event') { S.scene = 'event'; if (S.host === 'day' && S.scene !== 'event') S.host = 'live'; }
+    if (g === 'event-day') { S.scene = 'event'; S.host = 'day'; }
+    if (g === 'guest') { S.scene = 'guest'; S.guest = 'going'; }
+    if (g === 'guest-invited') { S.scene = 'guest'; S.guest = 'invited'; }
+    if (g === 'guest-going') { S.scene = 'guest'; S.guest = 'going'; }
+    if (g === 'settled') { S.scene = 'event'; S.host = 'settled'; }
+    if (g === 'ticket') { S.scene = 'ticket'; S.guest = 'going'; }
+    if (g === 'checkin') { S.scene = 'checkin'; S.mode = 'scan'; S.scanStage = 'idle'; }
+    if (g === 'manage') S.scene = 'manage';
+    if (g === 'poster') S.scene = 'poster';
+    if (g === 'settings') S.scene = 'home';
+    return render();
+  }
+  const a = t.dataset.act;
+  if (t.getAttribute('aria-disabled') === 'true') return;
+  if (a === 'fill') return fill();
+  if (a === 'close-create') { S.scene = S.create.phase === 'created' ? 'event' : 'home'; S.overlay = null; return render(); }
+  if (a === 'publish') { S.create.phase = 'created'; S.published = true; S.host = 'live'; return render(); }
+  if (a === 'view-page') { S.scene = 'event'; S.host = 'live'; return render(); }
+  if (a === 'share-from-create' || a === 'share') { S.scene = 'event'; S.host = 'live'; S.overlay = 'share'; S.share.step = 0; S.share.idx = 0; S.share.sent = []; return render(); }
+  if (a === 'publish-review') { S.host = 'live'; S.published = true; return render(); }
+  if (a === 'pick') { const id = t.dataset.id, p = PLATFORMS.find(x => x.id === id); if (!p.on) return; S.share.sel.has(id) ? S.share.sel.delete(id) : S.share.sel.add(id); return render(); }
+  if (a === 'share-next') { S.share.step++; return render(); }
+  if (a === 'share-back') { S.share.step--; return render(); }
+  if (a === 'rev-send' || a === 'rev-skip') {
+    const sel = PLATFORMS.filter(p => S.share.sel.has(p.id));
+    if (a === 'rev-send') S.share.sent.push(sel[S.share.idx].id);
+    S.share.idx++; if (S.share.idx >= sel.length) { S.share.step = 3; S.share.confirmed = false; S.posts = S.share.sent.length; setTimeout(() => { S.share.confirmed = true; if (S.overlay === 'share') render(); }, 1600); }
+    return render();
+  }
+  if (a === 'close-share') { S.overlay = null; return render(); }
+  if (a === 'share-to-guest') { S.overlay = null; return render(); }
+  if (a === 'register') { S.overlay = 'register'; return render(); }
+  if (a === 'year') { S.reg.year = t.dataset.y; S.keepScroll = true; return render(); }
+  if (a === 'do-register') { S.guest = 'going'; S.overlay = 'youre-in'; return render(); }
+  if (a === 'join-wait') { S.guest = 'waiting'; return render(); }
+  if (a === 'close') { S.overlay = null; S.msg.sent = false; return render(); }
+  if (a === 'close-bg') { if (e.target === t) { S.overlay = null; render(); } return; }
+  if (a === 'chat') { S.overlay = 'chat'; return render(); }
+  if (a === 'message') { S.overlay = 'message'; S.msg.sent = false; return render(); }
+  if (a === 'send-msg') { S.msg.sent = true; return render(); }
+  if (a === 'as-guest') { S.scene = 'guest'; S.guest = 'open'; return render(); }
+  if (a === 'past') { S.pastOpen = !S.pastOpen; S.keepScroll = true; return render(); }
+  if (a === 'task') {
+    if (S.taskDone) return;
+    S.taskDone = true; S.doneCount++; S.keepScroll = true; render();
+    setTimeout(() => { S.taskDone = false; S.task++; S.keepScroll = true; render(); }, 1300);
+    return;
+  }
+  if (a === 'mode') { S.mode = t.dataset.m; S.scanStage = 'idle'; return render(); }
+  if (a === 'scan-hit') {
+    if (S.scanStage === 'idle') { S.scanStage = 'aim'; render(); setTimeout(() => { if (S.scene === 'checkin' && S.mode === 'scan') { S.overlay = 'guest-sheet'; render(); } }, 700); }
+    return;
+  }
+  if (a === 'guest') { S.overlay = 'guest-sheet'; return render(); }
+  if (a === 'admit') { S.overlay = null; S.checked++; S.bump = true; S.toast = 'Guest checked in.'; S.scanStage = 'idle'; render(); setTimeout(() => { S.toast = ''; if (S.scene === 'checkin') render(); }, 2200); return; }
+});
+
+/* fit the fixed design canvas to the available width */
+const stage = document.getElementById('stage'), scaler = document.getElementById('scaler'), device = document.getElementById('device');
+function fit() {
+  const w = phone() ? 390 : 1200, h = phone() ? 800 : 760;
+  device.className = 'device ' + (phone() ? 'phone' : 'desk');
+  device.style.width = w + 'px'; device.style.height = h + 'px';
+  const pad = phone() ? 24 : 2;
+  const avail = stage.clientWidth;
+  const s = Math.min(1, (avail - pad * 2) / w);
+  scaler.style.transform = `translate(${Math.max(pad, (avail - w * s) / 2)}px, ${pad}px) scale(${s})`;
+  stage.style.height = (h * s + pad * 2) + 'px';
+}
+window.addEventListener('resize', fit);
+const qs = new URLSearchParams(location.search);
+if (qs.get('device')) S.device = qs.get('device');
+if (qs.get('dark')) S.dark = true;
+jump(qs.get('scene') || 'home');
+if (qs.get('host')) S.host = qs.get('host');
+if (qs.get('guest')) S.guest = qs.get('guest');
+if (qs.get('s')) Object.assign(S, JSON.parse(qs.get('s')));
+render();
+</script>
+</body>
+</html>

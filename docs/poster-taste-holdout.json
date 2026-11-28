@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "purpose": "Frozen fresh briefs for the v3 recipe, created before any of their outputs. Earlier 15 briefs are now regression cases. Fictional events.",
+  "releaseGate": {
+    "minimumCandidateImages": 30,
+    "minimumCraftPassRate": 0.9,
+    "craftPassDefinition": "Mean of seven 1–5 craft scores >=3.5; every dimension >=3; style adherence yes; no critical defect or missing/incorrect/unreadable required wording.",
+    "minimumReferenceComparableRate": 0.8,
+    "minimumBaselineWinOrTieRate": 0.75,
+    "maximumCriticalFactFailures": 0,
+    "humanAcceptance": "Not established by model critics; report separately."
+  },
+  "cases": [
+    {
+      "id": "after-hours-club",
+      "slice": "illustrated-social",
+      "partition": "test",
+      "brief": "An illustrated evening coffee-club poster with confident expressive typography, warm character and a distinctive illustration. Use only the following exact wording; add no other copy: AFTER HOURS / Coffee, conversation, company / Thursday 3 December / 6–9 PM / East Corner Cafe / Drop in",
+      "requiredText": [
+        "AFTER HOURS",
+        "Coffee, conversation, company",
+        "Thursday 3 December",
+        "6–9 PM",
+        "East Corner Cafe",
+        "Drop in"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "arabic-poetry",
+      "slice": "arabic-geometric",
+      "partition": "test",
+      "brief": "ملصق عربي لأمسية شعرية بأسلوب هندسي معاصر وألوان مسطحة وحروف عربية واضحة ومعبرة. Use only the following exact wording; add no other copy: أصوات وقصائد / أمسية شعرية مفتوحة / الجمعة ٤ ديسمبر / الساعة ٨ مساءً / دار الفنون / الدخول مجاني",
+      "requiredText": [
+        "أصوات وقصائد",
+        "أمسية شعرية مفتوحة",
+        "الجمعة ٤ ديسمبر",
+        "الساعة ٨ مساءً",
+        "دار الفنون",
+        "الدخول مجاني"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "tomorrows-city",
+      "slice": "editorial-information",
+      "partition": "test",
+      "brief": "An editorial urban-design forum poster with an original architectural visual, confident type, considered negative space and readable event details. No speaker portraits. Use only the following exact wording; add no other copy: TOMORROW’S CITY / A forum for better places / 4 December 2026 / 10 AM–5 PM / Exchange Hall / Talks · Walks · Ideas / city.example",
+      "requiredText": [
+        "TOMORROW’S CITY",
+        "A forum for better places",
+        "4 December 2026",
+        "10 AM–5 PM",
+        "Exchange Hall",
+        "Talks · Walks · Ideas",
+        "city.example"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "winter-walk",
+      "slice": "photographic-youth",
+      "partition": "test",
+      "brief": "A photographic poster for a youth nature walk. Candid human activity, crisp winter sunlight and energetic lettering integrated with the scene. Use only the following exact wording; add no other copy: TAKE THE TRAIL / A winter walk together / Saturday 5 December / 9 AM–Noon / Pine Ridge Gate / Ages 16–24 / Bring a warm layer",
+      "requiredText": [
+        "TAKE THE TRAIL",
+        "A winter walk together",
+        "Saturday 5 December",
+        "9 AM–Noon",
+        "Pine Ridge Gate",
+        "Ages 16–24",
+        "Bring a warm layer"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "night-notes",
+      "slice": "music-graphic",
+      "partition": "test",
+      "brief": "An original graphic jazz-night poster with a striking musical composition, limited ink colors and expressive editorial type. Use only the following exact wording; add no other copy: NIGHT NOTES / Live jazz sessions / Friday 4 December / Doors 8 PM / The Corner Room / Tickets $15",
+      "requiredText": [
+        "NIGHT NOTES",
+        "Live jazz sessions",
+        "Friday 4 December",
+        "Doors 8 PM",
+        "The Corner Room",
+        "Tickets $15"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "small-makers",
+      "slice": "illustrated-market",
+      "partition": "test",
+      "brief": "A rich handmade illustrated poster for a local crafts market. A coherent drawing language and playful type; make practical details readable. Use only the following exact wording; add no other copy: SMALL MAKERS / Handmade for the holidays / 5–6 December / 11 AM–5 PM / Mill Courtyard / Craft · Food · Gifts / Free entry",
+      "requiredText": [
+        "SMALL MAKERS",
+        "Handmade for the holidays",
+        "5–6 December",
+        "11 AM–5 PM",
+        "Mill Courtyard",
+        "Craft · Food · Gifts",
+        "Free entry"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "build-together",
+      "slice": "technology-experimental",
+      "partition": "test",
+      "brief": "A bold hackathon poster with experimental pixel graphics, high-contrast electric blue and lime, and distinctive readable type. Use only the following exact wording; add no other copy: BUILD TOGETHER / Make a useful difference / 12–13 December / 24 hours / Digital Commons / Teams of 2–5 / Newcomers welcome",
+      "requiredText": [
+        "BUILD TOGETHER",
+        "Make a useful difference",
+        "12–13 December",
+        "24 hours",
+        "Digital Commons",
+        "Teams of 2–5",
+        "Newcomers welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "arabic-reading",
+      "slice": "arabic-editorial",
+      "partition": "test",
+      "brief": "ملصق ثقافي عربي أنيق، الخط العربي هو العنصر الرئيسي، فراغ مدروس وصورة ذات فكرة واضحة دون صور متحدثين. Use only the following exact wording; add no other copy: بين السطور / لقاء لمحبي القراءة / الخميس ١٠ ديسمبر / ٧ مساءً / مكتبة الحي / أهلاً بالجميع",
+      "requiredText": [
+        "بين السطور",
+        "لقاء لمحبي القراءة",
+        "الخميس ١٠ ديسمبر",
+        "٧ مساءً",
+        "مكتبة الحي",
+        "أهلاً بالجميع"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "garden-home",
+      "slice": "real-estate-minimal",
+      "partition": "test",
+      "brief": "A restrained editorial open-home poster: considered architectural photography, daylight, generous spacing and elegant readable type. Use only the following exact wording; add no other copy: AN OPEN DOOR / Find your next chapter / Sunday 6 December / 1–4 PM / 46 Garden Lane / Come and explore",
+      "requiredText": [
+        "AN OPEN DOOR",
+        "Find your next chapter",
+        "Sunday 6 December",
+        "1–4 PM",
+        "46 Garden Lane",
+        "Come and explore"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "roll-with-us",
+      "slice": "game-illustration",
+      "partition": "test",
+      "brief": "An inviting graphic illustration for a community board-game evening. Distinctive printed texture and expressive type with a strong visual idea. Use only the following exact wording; add no other copy: ROLL WITH US / A community game evening / Saturday 12 December / 5–9 PM / Elm Hall / Chess · Cards · Board games / All abilities welcome",
+      "requiredText": [
+        "ROLL WITH US",
+        "A community game evening",
+        "Saturday 12 December",
+        "5–9 PM",
+        "Elm Hall",
+        "Chess · Cards · Board games",
+        "All abilities welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "studio-saturday",
+      "slice": "art-collage",
+      "partition": "test",
+      "brief": "An expressive screenprinting workshop poster using tactile ink marks, collage and distinctive letterforms. Controlled hierarchy and readable facts. Use only the following exact wording; add no other copy: STUDIO SATURDAY / Try screenprinting / Saturday 12 December / 10 AM–1 PM / Paper House / Materials provided / paper.example",
+      "requiredText": [
+        "STUDIO SATURDAY",
+        "Try screenprinting",
+        "Saturday 12 December",
+        "10 AM–1 PM",
+        "Paper House",
+        "Materials provided",
+        "paper.example"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "film-window",
+      "slice": "cinematic-minimal",
+      "partition": "test",
+      "brief": "A quiet cinematic short-film event poster, with evocative photographic storytelling and spare confident typography. No fake credits. Use only the following exact wording; add no other copy: A WINDOW OPEN / Short films, shared stories / 11 December / 7:30 PM / The Picture Room / Four films. One evening.",
+      "requiredText": [
+        "A WINDOW OPEN",
+        "Short films, shared stories",
+        "11 December",
+        "7:30 PM",
+        "The Picture Room",
+        "Four films. One evening."
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "community-table",
+      "slice": "bilingual-community",
+      "partition": "test",
+      "brief": "A warm illustrated bilingual community lunch poster. Arabic and English both receive clear hierarchy and correct readable lettering. Use only the following exact wording; add no other copy: على مائدة واحدة / AT ONE TABLE / السبت ١٢ ديسمبر / Saturday 12 December / Noon–3 PM / مركز الحي / Community Hall / الجميع مرحب بهم / Everyone welcome",
+      "requiredText": [
+        "على مائدة واحدة",
+        "AT ONE TABLE",
+        "السبت ١٢ ديسمبر",
+        "Saturday 12 December",
+        "Noon–3 PM",
+        "مركز الحي",
+        "Community Hall",
+        "الجميع مرحب بهم",
+        "Everyone welcome"
+      ],
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "id": "design-in-motion",
+      "slice": "wide-editorial",
+      "partition": "test",
+      "brief": "A landscape editorial design-talk poster with bold type and an original visual concept. Black, white and one accent; confidently composed for a wide canvas. Use only the following exact wording; add no other copy: DESIGN IN MOTION / A conversation about change / 10 December / 6 PM / West Gallery / With Leila Noor and Sam Reed / Free admission",
+      "requiredText": [
+        "DESIGN IN MOTION",
+        "A conversation about change",
+        "10 December",
+        "6 PM",
+        "West Gallery",
+        "With Leila Noor and Sam Reed",
+        "Free admission"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "supper-stories",
+      "slice": "story-illustrated",
+      "partition": "test",
+      "brief": "A tall story-format illustrated supper-club poster. Warm, original characterful artwork and lettering, with all essential information readable at phone size. Use only the following exact wording; add no other copy: SUPPER & STORIES / An evening around the table / 13 December / 6–10 PM / Old Mill Kitchen / Local food · Live music · Good company",
+      "requiredText": [
+        "SUPPER & STORIES",
+        "An evening around the table",
+        "13 December",
+        "6–10 PM",
+        "Old Mill Kitchen",
+        "Local food · Live music · Good company"
+      ],
+      "width": 1080,
+      "height": 1920
+    }
+  ]
+}
