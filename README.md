@@ -20,7 +20,7 @@ For coding agents, start with [AGENTS.md](AGENTS.md). For the current code inven
 - **Plan and Guests:** Plan holds a Kanban checklist (To do, In progress, Done), templates, run of show, budget and notes. Guests has List and Scan: live filters, the guest sheet, explicit check-in and a camera scanner that only looks up tickets. The reviewed public page (`/e/:slug`) keeps capacity locks, hashed management tokens, explicit waitlist promotion and formula-safe CSV.
 - **Invite and Message:** Invite sends reviewed invitations to exact people; each carries its own accept/decline capability under the same capacity lock as registration. Message sends one reviewed email to a chosen group of guests (Going, Checked in, Not checked in, Waitlist or Invited) and reports sent and delivered counts from provider receipts. Both stay disabled until a verified sender is configured, and Chat cannot prepare or send either.
 - **Ticketing and payments:** configurable ticket types, mixed orders, per-attendee forms, QR admission and explicit check-in. Each organizer connects their own Stripe Standard account; price snapshots, atomic holds, signed webhooks and native refunds apply. Checkout stays disabled until verified.
-- **Sol and Jev:** bounded text-only `POSTER_PROMPT_MODEL=gpt-6.1-sol` Fast commissions visual direction for new posters/new ideas. TypeSafe Jev supplies bounded text judgments for routing, branding checks, suggestions and search; it never authorizes writes or certifies image quality. General Chat uses `gpt-6-luna` low/Fast; every GPT text request uses Fast. Voice uses GPT-Live with no function tools.
+- **Astra and Jev:** bounded text-only `POSTER_PROMPT_MODEL=gpt-6-astra` Fast commissions visual direction for new posters/new ideas. TypeSafe Jev supplies bounded text judgments for routing, branding checks, suggestions and search; it never authorizes writes or certifies image quality. General Chat uses `gpt-6-luna` low/Fast; every GPT text request uses Fast. Voice uses Grok Voice 3, with GPT-Live as fallback; see [Models](#models).
 - **Private reference library:** new posters can draw on up to three images from a curated, owner-scoped library that sets the quality bar. The hosted library stays private and outside this repository. Reference images aren't accepted as contributions: one weak image lowers the quality of every poster it's matched with. Without an installed library, posters generate without references. Explicit image attachments and ordinary edits skip the library. This is reference conditioning, not model training. See [why the library is private](docs/POSTER-QUALITY.md#why-the-reference-library-is-private).
 - **Captions and export:** generate text-only, platform-bounded captions from current event facts, detect stale captions, and download original complete images as PNG, event pack, SVG utility or YouTube thumbnail JPEG. Self-contained SVG remains an internal rendering/export utility.
 - **Social publishing:** connect Instagram, WhatsApp, X, YouTube, LinkedIn, Discord, Slack and TikTok through Zernio/native capability gates; historical Postproxy records stay readable without widening the chooser. Select media/accounts/post types, review captions, publish or schedule, and track durable destination receipts. YouTube is thumbnail-only; WhatsApp targets owned contacts/groups; Slack/Discord target channels. Failed-only retries and scheduled cancellation preserve idempotency. Posts to X, LinkedIn, WhatsApp, Discord and Slack carry the published event link with a per-post `?via=` token, so the host sees how many guests each post brought.
@@ -31,15 +31,15 @@ The public root is a landing page, with a separate animated `/contact` screen. S
 
 ## Stack and code map
 
-| Area            | Implementation                                                                                                                    |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Application     | React 19, TypeScript, Vinext / Vite 8; compatible `next/*` imports on Cloudflare Workers                                          |
-| Interface       | Tailwind 4, Base UI / shadcn, Lucide and custom studio CSS                                                                        |
-| Persistence     | Neon PostgreSQL via parameterized queries and ordered SQL migrations; private R2 for images                                       |
-| Background work | Separate generation and publishing queues; scheduled cleanup and delivery reconciliation in `worker.ts`                           |
-| Authentication  | WorkOS, approved-account checks, sealed sessions and owner-scoped APIs/assets                                                     |
-| AI              | Runware Sunburst images, GPT-6.1-Sol Fast prompts, gpt-6-luna Fast chat, GPT-Live voice, TypeSafe Jev text-only, Gemini copy-only |
-| Tooling         | Node tests, TypeScript (native + legacy), Oxlint, Oxfmt, Playwright UI and optional Python dataset/training tools                 |
+| Area            | Implementation                                                                                                                                                          |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application     | React 19, TypeScript, Vinext / Vite 8; compatible `next/*` imports on Cloudflare Workers                                                                                |
+| Interface       | Tailwind 4, Base UI / shadcn, Lucide and custom studio CSS                                                                                                              |
+| Persistence     | Neon PostgreSQL via parameterized queries and ordered SQL migrations; private R2 for images                                                                             |
+| Background work | Separate generation and publishing queues; scheduled cleanup and delivery reconciliation in `worker.ts`                                                                 |
+| Authentication  | WorkOS, approved-account checks, sealed sessions and owner-scoped APIs/assets                                                                                           |
+| AI              | Runware Sunburst images, gpt-6-astra Fast art direction, gpt-6-luna Fast chat, Grok Voice 3 (GPT-Live fallback), TypeSafe Jev, Grok 4.7 research; see [Models](#models) |
+| Tooling         | Node tests, TypeScript (native + legacy), Oxlint, Oxfmt, Playwright UI and optional Python dataset/training tools                                                       |
 
 | Directory / file                                                | Purpose                                                                                                          |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -47,12 +47,32 @@ The public root is a landing page, with a separate animated `/contact` screen. S
 | `components/landing/`, `components/auth/`, `components/studio/` | Public experience, account UI and studio                                                                         |
 | `hooks/`                                                        | Workspace, event persistence, agent, voice, keybind and viewport state                                           |
 | `lib/`                                                          | Document contracts, generation, providers, ownership, event/ticketing/payments/monitoring/voice/share and export |
-| `db/postgres/`                                                  | Authoritative checksummed migrations (production is verified through `0029`; `0030` and `0031` await release)   |
+| `db/postgres/`                                                  | Authoritative checksummed migrations (production is verified through `0029`; `0030` and `0031` await release)    |
 | `worker.ts`, `vite.config.ts`, `wrangler*.jsonc`                | Workers handlers, local emulation and deployment bindings                                                        |
 | `tests/`, `scripts/`                                            | Verification, deployment, migrations and offline quality tooling                                                 |
 | `docs/`                                                         | Architecture, provider contracts, status and historical research                                                 |
 
 This is not a stock Next.js server or a separate Express application. The Sites Vite plugin is legacy build plumbing; Cloudflare is the production target. Historical layered-document/reconstruction modules remain for compatibility and research, not the active poster-generation pipeline.
+
+## Models
+
+Each job uses the model below. These are the models production runs today ([wrangler.jsonc](wrangler.jsonc) and the code defaults); local defaults are in [.env.example](.env.example). Where a setting is listed, you can change it; the others are fixed in code.
+
+| Job                                                 | Model                                                                                | Setting                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| Event chat and the task agent behind chat and voice | `gpt-6-luna`, low reasoning, Fast                                                    | `STUDIO_AGENT_MODEL`, `STUDIO_AGENT_SERVICE_TIER`          |
+| Read-only helper agents (up to 3 per turn)          | `gpt-6-luna`, low reasoning, Fast                                                    | fixed                                                      |
+| Spoken conversation                                 | Grok Voice 3 (`grok-voice-latest`, voice `carina`)                                   | `XAI_VOICE_MODEL`, `XAI_REALTIME_VOICE`, or `XAI_AGENT_ID` |
+| Voice fallback without an xAI key                   | GPT-Live (`gpt-live-1`, voice `marin`)                                               | `OPENAI_VOICE_MODEL`, `OPENAI_REALTIME_VOICE`              |
+| Spoken navigation ("take me to the run of show")    | TypeSafe Jev, then `gpt-6-luna` low if Jev is unsure or off                          | fixed                                                      |
+| Looking at images shared during voice               | `gpt-6-luna`                                                                         | fixed                                                      |
+| Poster art direction (four concepts per new poster) | `gpt-6-astra`, medium reasoning, Fast                                                | `POSTER_PROMPT_MODEL`, `POSTER_PROMPT_SERVICE_TIER`        |
+| Poster images, edits and new sizes                  | Runware Sunburst High (`openai:gpt-image@2.5-sunburst`)                              | `RUNWARE_IMAGE_MODEL`, `RUNWARE_IMAGE_EDIT_MODEL`          |
+| Captions and copy                                   | `gpt-5.6-luna` when an OpenAI key is set; otherwise `gemini-3.8-flash`, low thinking | `COPY_PROVIDER`, `OPENAI_MODEL`, `GEMINI_COPY_MODEL`       |
+| Routing, branding checks, suggestions and search    | TypeSafe Jev (`jev-1.13.0`)                                                          | `TYPESAFE_MODEL`, `TYPESAFE_MODE`                          |
+| Public web research                                 | Grok 4.7 with web search, low reasoning                                              | fixed                                                      |
+
+Every GPT text request uses the Fast service tier (`OPENAI_SERVICE_TIER=fast`). Poster quality also depends on the private reference library (`POSTER_TASTE_RELEASE`); without it, posters generate without references. See [why the reference library is private](docs/POSTER-QUALITY.md#why-the-reference-library-is-private).
 
 ## Run locally with no keys
 
@@ -67,15 +87,15 @@ Open http://localhost:3100/#studio and choose **Continue with Google**. You can 
 
 Offline mode replaces each external service with a local stand-in:
 
-| Service | Offline behaviour |
-| --- | --- |
-| Database | PGlite, an embedded PostgreSQL. The same migrations apply unchanged. |
-| Sign-in | A local session for `organizer@example.com`. It works only on `localhost`. |
-| Posters | A plain poster with the event name, date and venue, drawn locally after a short delay. It runs through the real generation queue and storage. |
-| Chat, captions and poster planning | Fixed replies. A message about a poster starts one. A message about a plan or tasks adds tasks. |
-| Social accounts | Sandbox accounts that connect, publish, schedule and report metrics. They are labelled Sandbox. |
-| Voice, payments and email | Off. |
-| Maps | Off, so places are text only. To use the real 2D/3D picker, start with your own key: `GOOGLE_MAPS_BROWSER_KEY=… GOOGLE_MAPS_KEY_MODE=demo npm run dev:offline`. Maps load from Google in the browser. |
+| Service                            | Offline behaviour                                                                                                                                                                                     |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database                           | PGlite, an embedded PostgreSQL. The same migrations apply unchanged.                                                                                                                                  |
+| Sign-in                            | A local session for `organizer@example.com`. It works only on `localhost`.                                                                                                                            |
+| Posters                            | A plain poster with the event name, date and venue, drawn locally after a short delay. It runs through the real generation queue and storage.                                                         |
+| Chat, captions and poster planning | Fixed replies. A message about a poster starts one. A message about a plan or tasks adds tasks.                                                                                                       |
+| Social accounts                    | Sandbox accounts that connect, publish, schedule and report metrics. They are labelled Sandbox.                                                                                                       |
+| Voice, payments and email          | Off.                                                                                                                                                                                                  |
+| Maps                               | Off, so places are text only. To use the real 2D/3D picker, start with your own key: `GOOGLE_MAPS_BROWSER_KEY=… GOOGLE_MAPS_KEY_MODE=demo npm run dev:offline`. Maps load from Google in the browser. |
 
 The devcontainer works with a local Docker host. GitHub Codespaces is not supported, because the local sign-in works only on `localhost`.
 
@@ -95,29 +115,29 @@ npm run dev
 
 Open **http://localhost:3000**. Use `npm run dev`, not `next dev`. Vinext and Miniflare emulate both queues and private R2 locally. Images persist in ignored `.wrangler/state/`; never reset that directory in a working checkout.
 
-| Private configuration                                          | Purpose                                                               |
-| -------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `DATABASE_URL`                                                 | Restricted runtime connection to an isolated local database           |
-| `DATABASE_MIGRATION_URL`                                       | Owner connection to that same database, used only for migrations      |
-| `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_COOKIE_PASSWORD` | Test sign-in environment and a separate local cookie secret           |
-| `RUNWARE_API_KEY`                                              | Sunburst image generation (generate, edit and adaptations)            |
-| `OPENAI_API_KEY`                                               | Sol prompt commission, Luna chat and configured OpenAI text features  |
-| `OPENAI_SERVICE_TIER`                                          | Fast for every GPT text request                                       |
-| `POSTER_PROMPT_MODEL`, `POSTER_PROMPT_SERVICE_TIER`            | `gpt-6.1-sol` + `fast` for new posters/new ideas                      |
-| `STUDIO_AGENT_MODEL`, `STUDIO_AGENT_SERVICE_TIER`              | `gpt-6-luna` + `fast` general Studio assistant                        |
-| `OPENAI_VOICE_MODEL`, `OPENAI_REALTIME_VOICE`                  | GPT-Live WebRTC voice fallback (server exchanges SDP, key stays private) |
-| `XAI_API_KEY`, `XAI_VOICE_MODEL`, `XAI_REALTIME_VOICE`          | Grok Voice 3 WebSocket voice (`grok-voice-latest`, default voice `carina`; server mints ephemeral token) |
-| `XAI_AGENT_ID`                                                     | Optional preconfigured xAI Voice Agent (`agent_...`); console owns prompt/voice, app attaches native-task tool |
-| `GEMINI_API_KEY`                                               | Gemini caption/copy features                                          |
-| `TYPESAFE_API_KEY`                                             | Optional Jev text assistance                                          |
-| `SOCIAL_PROVIDER`, `ZERNIO_API_KEY`, `ZERNIO_PROFILE_ID`       | Zernio social connections (`sandbox` locally)                         |
-| `ZERNIO_WEBHOOK_SECRET`, `ZERNIO_SANDBOX_OWNER_ID`             | Zernio webhook verification and local sandbox identity                |
-| `GOOGLE_MAPS_BROWSER_KEY`, `GOOGLE_MAPS_KEY_MODE`              | Restricted browser Maps/Places key; demo locally, provisioned in prod |
-| `STRIPE_MODE`, `STRIPE_SECRET_KEY`, `STRIPE_CONNECT_CLIENT_ID` | Organizer-owned Stripe Standard OAuth (test/live separate)            |
-| `STRIPE_PUBLIC_BASE_URL`, `STRIPE_WEBHOOK_SECRET`              | Stripe callback/webhook origins and verification                      |
-| `STRIPE_TICKETS_ENABLED`                                       | Keep `false` until verified; checkout stays disabled otherwise        |
-| `POSTPROXY_API_KEY`, `SOCIAL_MEDIA_SIGNING_KEY`                | Legacy sandbox connections/publishing (readable only)                 |
-| `POSTPROXY_WEBHOOK_SECRET`                                     | Signature verification when a webhook is configured                   |
+| Private configuration                                          | Purpose                                                                                                        |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                                                 | Restricted runtime connection to an isolated local database                                                    |
+| `DATABASE_MIGRATION_URL`                                       | Owner connection to that same database, used only for migrations                                               |
+| `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_COOKIE_PASSWORD` | Test sign-in environment and a separate local cookie secret                                                    |
+| `RUNWARE_API_KEY`                                              | Sunburst image generation (generate, edit and adaptations)                                                     |
+| `OPENAI_API_KEY`                                               | Astra art direction, Luna chat and configured OpenAI text features                                             |
+| `OPENAI_SERVICE_TIER`                                          | Fast for every GPT text request                                                                                |
+| `POSTER_PROMPT_MODEL`, `POSTER_PROMPT_SERVICE_TIER`            | `gpt-6-astra` + `fast` for new posters/new ideas                                                               |
+| `STUDIO_AGENT_MODEL`, `STUDIO_AGENT_SERVICE_TIER`              | `gpt-6-luna` + `fast` general Studio assistant                                                                 |
+| `OPENAI_VOICE_MODEL`, `OPENAI_REALTIME_VOICE`                  | GPT-Live WebRTC voice fallback (server exchanges SDP, key stays private)                                       |
+| `XAI_API_KEY`, `XAI_VOICE_MODEL`, `XAI_REALTIME_VOICE`         | Grok Voice 3 WebSocket voice (`grok-voice-latest`, default voice `carina`; server mints ephemeral token)       |
+| `XAI_AGENT_ID`                                                 | Optional preconfigured xAI Voice Agent (`agent_...`); console owns prompt/voice, app attaches native-task tool |
+| `GEMINI_API_KEY`                                               | Gemini caption/copy features                                                                                   |
+| `TYPESAFE_API_KEY`                                             | Optional Jev text assistance                                                                                   |
+| `SOCIAL_PROVIDER`, `ZERNIO_API_KEY`, `ZERNIO_PROFILE_ID`       | Zernio social connections (`sandbox` locally)                                                                  |
+| `ZERNIO_WEBHOOK_SECRET`, `ZERNIO_SANDBOX_OWNER_ID`             | Zernio webhook verification and local sandbox identity                                                         |
+| `GOOGLE_MAPS_BROWSER_KEY`, `GOOGLE_MAPS_KEY_MODE`              | Restricted browser Maps/Places key; demo locally, provisioned in prod                                          |
+| `STRIPE_MODE`, `STRIPE_SECRET_KEY`, `STRIPE_CONNECT_CLIENT_ID` | Organizer-owned Stripe Standard OAuth (test/live separate)                                                     |
+| `STRIPE_PUBLIC_BASE_URL`, `STRIPE_WEBHOOK_SECRET`              | Stripe callback/webhook origins and verification                                                               |
+| `STRIPE_TICKETS_ENABLED`                                       | Keep `false` until verified; checkout stays disabled otherwise                                                 |
+| `POSTPROXY_API_KEY`, `SOCIAL_MEDIA_SIGNING_KEY`                | Legacy sandbox connections/publishing (readable only)                                                          |
+| `POSTPROXY_WEBHOOK_SECRET`                                     | Signature verification when a webhook is configured                                                            |
 
 Production's generation recipe is versioned in [wrangler.jsonc](wrangler.jsonc); local defaults live in [wrangler.local.jsonc](wrangler.local.jsonc) and [.env.example](.env.example). Local uses `SOCIAL_PROVIDER=zernio` with sandbox social publishing. Provider keys and environment files are server-only and Git-ignored. Hosted Worker secrets are configured separately from local files and build variables.
 
@@ -188,22 +208,22 @@ Posters are complete images: rendered lettering cannot be edited as native text.
 
 Public share links, portable editable-project bundles, CMYK prepress and native mobile binaries are not implemented. PNG export is RGB, including A4 at 300 dpi. Social actions/metrics/comments depend on platform and provider support. The current private reference collection does not establish a trained personal preference model or human-validated general quality; see the frozen experiments and limitations in the quality documentation.
 
-| Need                                          | Documentation                                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Find task entry points and invariants         | [Agent guide](AGENTS.md)                                                                                                 |
+| Need                                          | Documentation                                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Find task entry points and invariants         | [Agent guide](AGENTS.md)                                                                                                                   |
 | Event product, Studio contract and UI         | [Redesign](docs/REDESIGN.md), [Event product](docs/EVENT-PRODUCT.md), [Event Studio](docs/EVENT-STUDIO.md), [Studio UI](docs/STUDIO-UI.md) |
-| Ticketing parity and payments                 | [Eventbrite parity](docs/EVENTBRITE-PARITY.md), [Event payments](docs/EVENT-PAYMENTS.md)                                 |
-| Chat agents, loading and publishing           | [Chat agent](docs/CHAT-AGENT.md), [Loading states](docs/LOADING-STATES.md), [Zernio migration](docs/ZERNIO-MIGRATION.md) |
-| Architecture and verification                 | [Architecture](docs/ARCHITECTURE.md)                                                                                     |
-| Implemented features and limitations          | [Status](docs/STATUS.md)                                                                                                 |
-| Current inventory and audit findings          | [Luna codebase audit](docs/CODEBASE-AUDIT.md)                                                                            |
-| Database, ownership and environment isolation | [Storage](docs/STORAGE.md)                                                                                               |
-| Images, prompts and reference learning        | [Runware](docs/RUNWARE.md), [Poster quality](docs/POSTER-QUALITY.md)                                                     |
-| Branding and semantic assistance              | [TypeSafe](docs/TYPESAFE.md)                                                                                             |
-| Publishing, receipts, analytics and comments  | [Social publishing](docs/SOCIAL-PUBLISHING.md)                                                                           |
-| Clipboard, drops and message images           | [Image attachments](docs/T3-ATTACHMENTS.md)                                                                              |
-| Copy and event synchronization                | [Copy/event boundary](docs/COPY-INPUT-AND-EVENT-SYNC.md)                                                                 |
-| Asset attribution                             | [Assets](docs/ASSETS.md)                                                                                                 |
+| Ticketing parity and payments                 | [Eventbrite parity](docs/EVENTBRITE-PARITY.md), [Event payments](docs/EVENT-PAYMENTS.md)                                                   |
+| Chat agents, loading and publishing           | [Chat agent](docs/CHAT-AGENT.md), [Loading states](docs/LOADING-STATES.md), [Zernio migration](docs/ZERNIO-MIGRATION.md)                   |
+| Architecture and verification                 | [Architecture](docs/ARCHITECTURE.md)                                                                                                       |
+| Implemented features and limitations          | [Status](docs/STATUS.md)                                                                                                                   |
+| Current inventory and audit findings          | [Luna codebase audit](docs/CODEBASE-AUDIT.md)                                                                                              |
+| Database, ownership and environment isolation | [Storage](docs/STORAGE.md)                                                                                                                 |
+| Images, prompts and reference learning        | [Runware](docs/RUNWARE.md), [Poster quality](docs/POSTER-QUALITY.md)                                                                       |
+| Branding and semantic assistance              | [TypeSafe](docs/TYPESAFE.md)                                                                                                               |
+| Publishing, receipts, analytics and comments  | [Social publishing](docs/SOCIAL-PUBLISHING.md)                                                                                             |
+| Clipboard, drops and message images           | [Image attachments](docs/T3-ATTACHMENTS.md)                                                                                                |
+| Copy and event synchronization                | [Copy/event boundary](docs/COPY-INPUT-AND-EVENT-SYNC.md)                                                                                   |
+| Asset attribution                             | [Assets](docs/ASSETS.md)                                                                                                                   |
 
 `poster:ingest`, `poster:annotate`, `poster:compile`, `poster:benchmark` and `poster:evaluate` support offline quality research. Paid generation benchmarks are a separate, explicit workflow. Keep credentials, private corpora, images, model artifacts, browser evidence and experiment output under ignored local paths such as `work/`. Historical staging measurements remain evidence of those dated experiments, not instructions for a hosted environment.
 
